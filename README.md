@@ -5,7 +5,7 @@
 El sistema de gestion de empleados, estilo panel hecho para Firulais S.R.L. desarrollado por Carcamo y Asociados.
 
 <center><i>Desarrollado por:</i></center>
-{Logo de Carcamo y Asociados}
+![imagen_alt](https://github.com/Carcamo-y-asociados/Firulais-Panel/blob/12ac771fd7c6e61f7df12be7cb72b00a8786cf44/C%26A.png) 
 
 # Guía temporal para los asociados
 ## Descargar la poronga esta:
