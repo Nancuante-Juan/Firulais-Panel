@@ -1,4 +1,4 @@
-<h1 align="center"><img src="https://github.com/Carcamo-y-asociados/Firulais-Panel/blob/76ec4ec1f9d20dfbee5e0e15dafd99d0bd17a9df/assets/FP_Logo.svg" width="300" align="center" alt="Firulais Panel"/></h1>
+<h1 align="center"><img src="https://github.com/Carcamo-y-asociados/Firulais-Panel/blob/76ec4ec1f9d20dfbee5e0e15dafd99d0bd17a9df/assets/FP_Logo.svg" width="500" align="center" alt="Firulais Panel"/></h1>
 
 El sistema de gestion de empleados, estilo panel hecho para Firulais S.R.L. desarrollado por Carcamo y Asociados.
 </br>
@@ -7,7 +7,7 @@ El sistema de gestion de empleados, estilo panel hecho para Firulais S.R.L. desa
 
 
 <p align="center"><i>Desarrollado por:</i></p>
-<p align="center"><img src="https://github.com/Carcamo-y-asociados/Firulais-Panel/blob/76ec4ec1f9d20dfbee5e0e15dafd99d0bd17a9df/assets/CyA_Logo.svg" width="300" align="center"/></p>
+<p align="center"><img src="https://github.com/Carcamo-y-asociados/Firulais-Panel/blob/76ec4ec1f9d20dfbee5e0e15dafd99d0bd17a9df/assets/CyA_Logo.svg" width="200" align="center"/></p>
 
 
 # Guía temporal para los asociados
