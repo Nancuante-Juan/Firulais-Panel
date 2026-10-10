@@ -1,11 +1,11 @@
-<center><img src="https://github.com/Carcamo-y-asociados/Firulais-Panel/blob/76ec4ec1f9d20dfbee5e0e15dafd99d0bd17a9df/assets/FP_Logo.svg"></center>
+<img align="center" src="https://github.com/Carcamo-y-asociados/Firulais-Panel/blob/76ec4ec1f9d20dfbee5e0e15dafd99d0bd17a9df/assets/FP_Logo.svg">
 
-# Firulais Panel
+<h1 align="center">Firulais Panel</h1>
 
 El sistema de gestion de empleados, estilo panel hecho para Firulais S.R.L. desarrollado por Carcamo y Asociados.
 
-<center><i>Desarrollado por:</i></center>
-<center><img src="https://github.com/Carcamo-y-asociados/Firulais-Panel/blob/76ec4ec1f9d20dfbee5e0e15dafd99d0bd17a9df/assets/CyA_Logo.svg"></center>
+<i align="center">Desarrollado por:</i></br>
+<img align="center" src="https://github.com/Carcamo-y-asociados/Firulais-Panel/blob/76ec4ec1f9d20dfbee5e0e15dafd99d0bd17a9df/assets/CyA_Logo.svg">
 
 # Guía temporal para los asociados
 ## Descargar la poronga esta:
