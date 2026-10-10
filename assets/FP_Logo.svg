@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="300"
+   height="120"
+   viewBox="0 0 300 120"
+   version="1.1"
+   id="svg1"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <g
+     id="layer1">
+    <rect
+       style="fill:#ee2d26;fill-opacity:1"
+       id="rect4"
+       width="120"
+       height="120"
+       x="0"
+       y="0" />
+    <path
+       style="fill:#ffffff"
+       d="m 15,97.5 15,-15 v -15 h 15 l 15,-15 H 30 v -15 h 45 l 15,-15 H 15 Z"
+       id="path1" />
+    <path
+       d="m 105,22.5 -75,75 h 15 l 15,-15 H 83.199693 A 21.800307,21.800307 135 0 0 105,60.699693 Z m -15,30 v 8.416423 A 6.5835771,6.5835771 135 0 1 83.416423,67.5 H 75 Z"
+       id="path4"
+       style="fill:#ffffff" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:37.6989px;font-family:Prompt;-inkscape-font-specification:'Prompt, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;writing-mode:lr-tb;direction:ltr;fill:#757575;fill-opacity:1;stroke:none;stroke-width:1.52834;stroke-opacity:1;paint-order:markers stroke fill"
+       x="140.04962"
+       y="48.753174"
+       id="text3"><tspan
+         id="tspan3"
+         x="140.04962"
+         y="48.753174"
+         style="fill:#757575;fill-opacity:1;stroke:none;stroke-width:1.52834;stroke-opacity:1;paint-order:markers stroke fill">Firulais</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:37.5806px;font-family:Prompt;-inkscape-font-specification:'Prompt, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;writing-mode:lr-tb;direction:ltr;fill:#757575;fill-opacity:1;stroke:none;stroke-width:1.52353;stroke-opacity:1;paint-order:markers stroke fill"
+       x="140.06024"
+       y="82.5"
+       id="text4"><tspan
+         id="tspan4"
+         x="140.06024"
+         y="82.5"
+         style="fill:#757575;fill-opacity:1;stroke:none;stroke-width:1.52353;stroke-opacity:1;paint-order:markers stroke fill">Panel</tspan></text>
+  </g>
+</svg>
