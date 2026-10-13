@@ -37,6 +37,13 @@ Despues, deberán activar el servidor ¿Cómo? Ni puta idea, no sé usar Windows
 
 Para correrse sobre la pagina: 
 ```
-php -S localhost:8000 -c ./php.ini 
+php -S localhost:8000 -c ./config/php.ini 
 ```
 o usen Laragon, hagan lo que se les cante el orto, yo no soy el jefecito.
+
+# Queaseres en [TODO](_EXTRAS/TODO.md)
+
+# Anotaciones y consejos
+- [Cositas importantes](_EXTRAS/COSITAS%20INTERESANTES%20DE%20PHP.md)
+- [Código fuente que nos mando el profe](_EXTRAS/CRUD_PHP.md)
+- [Setup en Arch](_EXTRAS/Setup%20en%20arch.md)
