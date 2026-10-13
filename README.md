@@ -37,6 +37,6 @@ Despues, deberán activar el servidor ¿Cómo? Ni puta idea, no sé usar Windows
 
 Para correrse sobre la pagina: 
 ```
-php -S localhost:8000
+php -S localhost:8000 -c ./php.ini 
 ```
 o usen Laragon, hagan lo que se les cante el orto, yo no soy el jefecito.

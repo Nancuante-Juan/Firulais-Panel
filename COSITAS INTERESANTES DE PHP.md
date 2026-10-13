@@ -74,9 +74,20 @@ https://www.php.net/manual/es/tutorial.forms.php
 ```
 
 No hay nada especial en este formulario. Es un formulario HTML directo sin ninguna etiqueta especial. Cuando el usuario rellena este formulario y pulsa el botón de enviar, se invoca la página action.php. En este fichero escribiría algo como esto:
-
-Ejemplo #2 Mostrar datos de nuestro formulario
-
+```php
 Hola <?php echo htmlspecialchars($_POST['name']); ?>.
 Tiene <?php echo (int) $_POST['age']; ?> años.
+```
 
+## 7: config.php
+```php
+<?php
+return (object) array(
+    'host' => 'localhost',
+    'username' => 'root',
+    'pass' => 'password',
+    'database' => 'db'
+);
+?>
+```
+This allows you to use the object syntax when you include the php : ``$configs->host`` instead of ``$configs['host']``.
