@@ -6,7 +6,7 @@
     <body>
         <?php 
 			echo '<p>Hello World</p>'; 
-            echo phpinfo();
+            echo $_SERVER['HTTP_USER_AGENT'];
 		?>
     </body>
 </html>

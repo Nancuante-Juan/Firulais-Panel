@@ -1,9 +1,9 @@
 # Cositas interesantes de PHP
 
-## 0
+## 0: No hace falta cerrar el PHP
 Si un fichero termina con código PHP, es preferible no colocar la etiqueta de cierre al final del fichero. Esto permite evitar olvidar un espacio o una nueva línea después de la etiqueta de cierre de PHP, lo cual causaría efectos no deseados ya que PHP comenzará a mostrar la salida, lo cual no es a menudo el caso deseado. 
 
-## 1
+## 1: Mostrar contenido condicionalmente
 
 En este ejemplo, PHP ignorará los bloques donde la condición no se cumpla, incluso si están fuera de las etiquetas de apertura/cierre de PHP. PHP los ignorará según la condición ya que el intérprete PHP pasará los bloques que contienen lo que no se cumple por la condición.
 
@@ -17,7 +17,7 @@ Para mostrar grandes bloques de texto, es más eficiente salir del modo de anál
 <?php endif; ?>
 ```
 
-## 2
+## 2 Puedo meter php donde se me cante
 
 When the documentation says that the PHP parser ignores everything outside the <?php ... ?> tags, it means literally EVERYTHING. Including things you normally wouldn't consider "valid", such as the following:
 
@@ -44,3 +44,39 @@ Otherwise, it will be:
 ```
 
 Using this method, you can have HTML tags with optional attributes, depending on some PHP condition. Extremely flexible and useful!
+
+## 3: Comentarios
+PHP soporta los comentarios de tipo //, /* */ y #
+
+## 4: Variables reservas
+Todas las variables reservadas se encuentran en phpinfo();
+
+## 5: GET vs POST
+
+According to the HTTP specification, you should use the POST method when you're using the form to change the state of something on the server end. For example, if a page has a form to allow users to add their own comments, like this page here, the form should use POST. If you click "Reload" or "Refresh" on a page that you reached through a POST, it's almost always an error -- you shouldn't be posting the same comment twice -- which is why these pages aren't bookmarked or cached.
+
+You should use the GET method when your form is, well, getting something off the server and not actually changing anything.  For example, the form for a search engine should use GET, since searching a Web site should not be changing anything that the client might care about, and bookmarking or caching the results of a search-engine query is just as useful as bookmarking or caching a static HTML page.
+
+## 6: Formularios
+https://www.php.net/manual/es/tutorial.forms.php
+ Una de las características más poderosas de PHP es la forma en que maneja los formularios HTML. El concepto básico que es importante entender es que cualquier elemento de formulario estará automáticamente disponible para sus scripts PHP. Por favor, lea la sección del manual sobre Variables desde fuentes externas para obtener más información y ejemplos sobre el uso de formularios con PHP. Aquí hay un ejemplo de formulario HTML:
+
+```php
+<form action="action.php" method="post">
+    <label for="name">Su nombre:</label>
+    <input name="name" id="name" type="text">
+
+    <label for="age">Su edad:</label>
+    <input name="age" id="age" type="number">
+
+    <button type="submit">Enviar</button>
+</form>
+```
+
+No hay nada especial en este formulario. Es un formulario HTML directo sin ninguna etiqueta especial. Cuando el usuario rellena este formulario y pulsa el botón de enviar, se invoca la página action.php. En este fichero escribiría algo como esto:
+
+Ejemplo #2 Mostrar datos de nuestro formulario
+
+Hola <?php echo htmlspecialchars($_POST['name']); ?>.
+Tiene <?php echo (int) $_POST['age']; ?> años.
+
