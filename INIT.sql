@@ -1,7 +1,7 @@
 CREATE TABLE USUARIOS (
 	USU_id     INT PRIMARY KEY,
 	USU_nombre VARCHAR(70),
-	USU_contra VARCHAR(256),
+	USU_contra VARCHAR(512),
 	USU_rol    VARCHAR(30),
 	USU_sector VARCHAR(30)
 );

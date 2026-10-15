@@ -8,3 +8,6 @@
 .j_end {justify-self: end;}
 .w_full { width : 100%; }
 .h_full { height: 100%; }
+
+
+.fond1 {background-color: var(--color_fond1);}

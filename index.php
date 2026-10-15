@@ -12,3 +12,5 @@ switch ($APP_MENU) {
         echo "Error 404: La acción solicitada no existe.";
         break;
 }
+
+echo htmlspecialchars($_POST['contrasena_ingresada']);

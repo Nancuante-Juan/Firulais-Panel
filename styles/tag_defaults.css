@@ -6,6 +6,7 @@
 :root{
 	font-size  : 4.5mm; /* ZOOM DE LA PÁGINA*/
 
+	--texto_peque: 0.8rem;
 	--color_prima: #e7211a;
 	--color_secun: ;
 	--color_texto: #ffffff;
@@ -18,9 +19,11 @@
 	--espacio_partes: 1.2rem;
 	--espacio_simila: 0.2rem;
 	--espacio_paddin: 0.2rem;
-	--espacio_paddin_h: calc(var(--espacio_paddin)*16/9);
-	--redond_normal : 0.2rem;
-	--texto_peque: 0.8rem;
+	--espacio_paddin_h: calc(var(--espacio_paddin)*3);
+	--redondo_normal : 0.4rem;
+	--redondo_gordo  : 0.6rem;
+	--borde_hover: 0.1rem;
+	--borde_selec: 0.2rem;
 }
 
 body {
@@ -35,16 +38,20 @@ button {
 	background-color: var(--color_prima);
 	border: none;
 	font-size: 1rem;
-	border-radius: var(--redond_normal);
+	border-radius: var(--redondo_normal);
 	padding: var(--espacio_paddin);
+	transition-duration: 50ms;
+	transition-property: outline-width;
+	outline: solid var(--color_texto) 0rem;
 }
+button:focus-visible{ outline-width: var(--borde_hover); }
+button:hover        { outline-width: var(--borde_hover); }
+button:active       { outline-width: var(--borde_selec); }
 
-button:focus-visible{
-	outline: solid var(--color_texto) 0.1rem;
-}
 
 input {
-	border-radius: var(--redond_normal);
+	min-width: none;
+	border-radius: var(--redondo_normal);
 	background-color: var(--color_eleme);
 	border: none;
 	font-size: 1rem;
@@ -53,16 +60,17 @@ input {
 	padding-left: var(--espacio_paddin_h);
 	padding-right: var(--espacio_paddin_h);
 	--color_texto: #ffffff;
-	outline: none;
+	transition-duration: 50ms;
+	transition-property: outline-width;
+	outline: solid var(--color_texto) 0rem;
 }
-
-input:focus{
-	outline: solid var(--color_texto) 0.1rem;
-}
+input:hover { outline-width: var(--borde_hover); }
+input:focus { outline-width: var(--borde_selec); }
 
 label {
 	color: var(--color_text1);
 	font-size: var(--texto_peque);
+	padding-bottom: var(--espacio_simila);
 }
 
 img {
@@ -72,5 +80,6 @@ img {
 h1 {
 	margin-top: 0;
 	margin-bottom: 0;
-	line-height: 1rem;
+	font-size: 2rem;
+	line-height: 1.6rem;
 }
