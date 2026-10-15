@@ -44,6 +44,7 @@ o usen Laragon, hagan lo que se les cante el orto, yo no soy el jefecito.
 # Queaseres en [TODO](_EXTRAS/TODO.md)
 
 # Anotaciones y consejos
+- [Los comandos para iniciar la DB](INIT.sql)
 - [Cositas importantes](_EXTRAS/COSITAS%20INTERESANTES%20DE%20PHP.md)
 - [Código fuente que nos mando el profe](_EXTRAS/CRUD_PHP.md)
 - [Setup en Arch](_EXTRAS/Setup%20en%20arch.md)

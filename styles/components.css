@@ -1,0 +1,11 @@
+/*******************************/
+/* ELEMENTOS COMPUESTOS CUSTOM */
+/*******************************/
+
+.espacio_normal {
+	gap: var(--espacio_partes);
+}
+
+.espacio_similar {
+	gap: var(--espacio_simila);
+}

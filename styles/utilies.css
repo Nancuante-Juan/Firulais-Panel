@@ -1,0 +1,10 @@
+/****************************/
+/* UTILIDADES TIPO TAILWIND */
+/****************************/
+
+.h { display: flex; flex-direction: row; }
+.v { display: flex; flex-direction: column; }
+.j_cen {justify-self: center;}
+.j_end {justify-self: end;}
+.w_full { width : 100%; }
+.h_full { height: 100%; }

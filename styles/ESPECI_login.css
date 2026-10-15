@@ -1,0 +1,19 @@
+form {
+	min-width: 22rem;
+	width: 20vw;
+	max-width: 100vw;
+	padding: var(--espacio_margen);
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+
+.arte {
+	width: 100%;
+	min-height: 100dvh;
+}
+
+.logo {
+	position: absolute;
+	top: var(--espacio_margen);
+}

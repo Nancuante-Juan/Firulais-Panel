@@ -1,13 +1,14 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <title>Prueba de PHP</title>
-    </head>
-    <body>
-        <?php 
-			echo '<p>Hello World</p>'; 
-            echo $_SERVER['HTTP_USER_AGENT'];
-            echo phpinfo();
-		?>
-    </body>
-</html>
+<?php
+
+
+$APP_MENU = $_GET['action'] ?? 'index';
+
+switch ($APP_MENU) {
+    case 'index':
+        include 'views/login/index.php';
+        break;
+    default:
+        http_response_code(404);
+        echo "Error 404: La acción solicitada no existe.";
+        break;
+}

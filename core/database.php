@@ -1,10 +1,4 @@
 <?php
-
-// core/Database.php
-// Clase encargada de manejar la conexión a la base de datos.
-// Implementa el patrón de diseño "Singleton" para garantizar que solo exista UNA conexión activa durante toda la ejecución,
-// evitando abrir múltiples conexiones innecesarias que consumen recursos.
-
 require_once 'config/config.php';
 
 class Database
@@ -14,11 +8,7 @@ class Database
 
     // Propiedad que almacenará el objeto PDO (la conexión activa)
     private $connection;
-
-    /**
-     * Constructor privado: previene que se creen instancias desde fuera de la clase.
-     * Aquí es donde realmente establecemos la conexión con MySQL.
-     */
+    
     private function __construct()
     {
         try {
