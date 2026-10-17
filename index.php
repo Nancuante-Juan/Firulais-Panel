@@ -1,18 +1,26 @@
 <?php
-$APP_MENU = $_GET['action'] ?? 'index';
+require_once("core/DB.php");
+DB::establish_connection();
 
+
+
+$APP_MENU = $_GET['action'] ?? 'index';
 switch ($APP_MENU) {
     case 'index':
-        include 'views/login/index.php';
+        include 'views/usuarios/login.php';
         break;
     case 'try_login':
-        $hash = password_hash($_POST["contrasena_ingresada"], PASSWORD_BCRYPT/*, ['cost' => 14,]*/);
-        echo "Contraseña:" . $hash;
+        echo "USUARIO: ".$_POST["nombre_ingresado"]."<br />";
+        echo "CONTRAS: ".$_POST["contrasena_ingresada"]."<br />";
+        echo password_hash($_POST['contrasena_ingresada'], PASSWORD_BCRYPT)."<br />";
 
-        if (password_verify($_POST["contrasena_ingresada"], $hash)) {
-            echo " CONTRSEÑA CORRECTA";
+        $pass = DB::$CONN->prepare("SELECT usu_contra FROM USUARIOS WHERE usu_nombre = '".$_POST["nombre_ingresado"]."';");
+        $pass->execute();
+
+        if (password_verify($_POST["contrasena_ingresada"], $pass->fetch()['usu_contra'])) {
+            echo "CONTRASEÑA CORRECTA";
         } else {
-            echo "  NO HAY PENE";
+            echo "CONTRASEÑA INCORRECTA";
         }
         break;
     default:
