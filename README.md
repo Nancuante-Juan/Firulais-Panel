@@ -41,6 +41,14 @@ php -S localhost:8000 -c ./config/php.ini
 ```
 o usen Laragon, hagan lo que se les cante el orto, yo no soy el jefecito.
 
+## Para acceder a la DB:
+```bash
+psql firulais-panel -U ADMIN
+...
+\i RESET_DB.sql
+\i INIT.sql
+```
+
 # Queaseres en [TODO](_EXTRAS/TODO.md)
 
 # Anotaciones y consejos

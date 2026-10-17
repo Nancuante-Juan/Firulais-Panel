@@ -25,3 +25,12 @@ form {
 	padding: 2rem;
 	border-radius: var(--redondo_gordo);
 }
+
+.dev {
+	position: absolute;
+	bottom: 1rem;
+	right : 1rem;
+	color: var(--color_eleme);
+	font-size: var(--texto_peque);
+	opacity: 0.4;
+}

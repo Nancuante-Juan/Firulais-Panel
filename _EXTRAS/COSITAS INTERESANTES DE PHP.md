@@ -116,3 +116,16 @@ $z=$y || $x;
 $z will be TRUE, as expected, because the || operator has higher precedence than assignment:  The code is equivalent to $z=($y OR $x).
 
 This is why you should NEVER use the OR operator without explicit parentheses around the expression where it is being used. 
+
+
+## COPY FROM FILE .SQL
+
+You could also have used COPY to load large amounts of data from flat-text files. This is usually faster because the COPY command is optimized for this application while allowing less flexibility than INSERT. An example would be:
+
+COPY weather FROM '/home/user/weather.txt';
+
+where the file name for the source file must be available on the machine running the backend process, not the client, since the backend process reads the file directly. The data inserted above into the weather table could also be inserted from a file containing (values are separated by a tab character):
+
+San Francisco    46    50    0.25    1994-11-27
+San Francisco    43    57    0.0    1994-11-29
+Hayward    37    54    \N    1994-11-29

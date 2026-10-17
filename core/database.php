@@ -3,11 +3,11 @@ require_once 'config/config.php';
 
 class Database
 {
-    // Propiedad estática que almacenará la única instancia de esta clase
-    private static $instance = null;
 
-    // Propiedad que almacenará el objeto PDO (la conexión activa)
-    private $connection;
+    # Para prevenir que haya más de una instancia??¿
+    private static Database $instance;
+
+    private PDO $connection;
     
     private function __construct()
     {
@@ -57,14 +57,5 @@ class Database
     public function getConnection()
     {
         return $this->connection;
-    }
-
-    /**
-     * Método opcional para cerrar la conexión manualmente.
-     * Generalmente PHP la cierra al finalizar el script, pero puede ser útil en procesos largos.
-     */
-    public function closeConnection()
-    {
-        $this->connection = null;
     }
 }
