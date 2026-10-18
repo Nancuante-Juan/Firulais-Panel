@@ -1,0 +1,20 @@
+.filtro {
+	--margen: 3rem;
+	--margen_w: 6rem;
+	padding: var(--margen) var(--margen_w);
+	min-height: calc(100vh - var(--margen) * 2);
+	max-height: calc(100vh - var(--margen) * 2);
+	min-width : calc(100vw - var(--margen_w) * 2);
+	max-width : calc(100vw - var(--margen_w) * 2);
+	backdrop-filter: saturate(0%);
+}
+
+.pantalla{
+	min-height: calc(100vh - var(--margen) * 4);
+	max-height: calc(100vh - var(--margen) * 4);
+	min-width : calc(100vw - var(--margen_w) * 3);
+	max-width : calc(100vw - var(--margen_w) * 3);
+	background-color: var(--color_fond0);
+	border-radius   : var(--margen);
+	padding: var(--margen);
+}

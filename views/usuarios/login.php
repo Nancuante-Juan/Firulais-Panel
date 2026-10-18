@@ -26,22 +26,8 @@ include_once("core/walls.php");
 						<label for="contrasena_ingresada">Contraseña:</label>
 						<input id="contrasena_ingresada" name="contrasena_ingresada" type="password" required>
 					</div>
-				<button type="submit">Entrar</button>
+				<button type="submit" class="primario">Entrar</button>
 			</div>
-			<!--
-			<br />
-			<br />
-			<h1>Prueba paleta de colores</h1>
-			<div style="background-color: var(--color_fond0); padding: 3rem; border: solid #000;">
-				<div style="background-color: var(--color_fond1); padding: 3rem;">
-					<div style="background-color: var(--color_fond2); padding: 3rem;">
-						<div style="background-color: var(--color_eleme); height: 4rem; padding: 3rem;">
-							EJEMPLO. Obviamente esto despues lo quito
-						</div>
-					</div>
-				</div>
-			</div>
-			-->
 		</form>
 	</div>
 </body>

@@ -10,4 +10,5 @@
 .h_full { height: 100%; }
 
 
-.fond1 {background-color: var(--color_fond1);}
+.fond1 { background-color: var(--color_fond1); }
+.primario { background-color: var(--color_prima); }

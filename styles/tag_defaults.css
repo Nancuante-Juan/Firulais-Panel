@@ -34,47 +34,31 @@ body {
 }
 
 
-button {
-	background-color: var(--color_prima);
-	border: none;
-	font-size: 1rem;
-	border-radius: var(--redondo_normal);
-	padding: var(--espacio_paddin);
-	transition-duration: 50ms;
-	transition-property: outline-width;
+input, select, button {
+	border : none;
 	outline: solid var(--color_texto) 0rem;
-}
-button:focus-visible{ outline-width: var(--borde_hover); }
-button:hover        { outline-width: var(--borde_hover); }
-button:active       { outline-width: var(--borde_selec); }
-
-
-input {
+	font-size: 1rem;
 	min-width: none;
-	border-radius: var(--redondo_normal);
-	background-color: var(--color_eleme);
-	border: none;
-	font-size: 1rem;
-	padding-top: var(--espacio_paddin);
+	max-width: none;
+	padding-top   : var(--espacio_paddin);
 	padding-bottom: var(--espacio_paddin);
-	padding-left: var(--espacio_paddin_h);
-	padding-right: var(--espacio_paddin_h);
-	--color_texto: #ffffff;
+	padding-left  : var(--espacio_paddin_h);
+	padding-right : var(--espacio_paddin_h);
+	border-radius   : var(--redondo_normal);
+	background-color: var(--color_eleme);
 	transition-duration: 50ms;
 	transition-property: outline-width;
-	outline: solid var(--color_texto) 0rem;
 }
-input:hover { outline-width: var(--borde_hover); }
-input:focus { outline-width: var(--borde_selec); }
+input:hover, select:hover, button:hover { outline-width: var(--borde_hover);  z-index: 99; }
+select:focus  { outline-width: var(--borde_hover); z-index: 99; }
+input:focus   { outline-width: var(--borde_selec); z-index: 99; }
+button:active { outline-width: var(--borde_selec); z-index: 99; }
+button:focus-visible{ outline-width: var(--borde_hover); z-index: 99; }
 
 label {
 	color: var(--color_text1);
 	font-size: var(--texto_peque);
 	padding-bottom: var(--espacio_simila);
-}
-
-img {
-	object-fit: cover;
 }
 
 h1 {
@@ -83,3 +67,5 @@ h1 {
 	font-size: 2rem;
 	line-height: 1.6rem;
 }
+
+img { object-fit: cover; }
