@@ -31,15 +31,20 @@
 			<select name="" id="">
 				<option value="">Agrupar por sector</option>
 			</select>
-			<button class="primario">+ Añadir empleado</button>
+			<a class="primario" href="index?action=anadir_usuario">+ Añadir empleado</a>
 		</div>
 		<div class="view">
 			<div class="content">
-				<h1>Empleados</h1>
+				<div class="h gap_partes">
+					<h1 class="w_full">Empleados</h1>
+					<a href="">Administrar sectores</a>
+					<a href="">Administrar roles</a>
+				</div>
+
 				<div style="background-color: var(--color_fond0); padding: 3rem; border: solid #000;">
 					<div style="background-color: var(--color_fond1); padding: 3rem;">
 						<div style="background-color: var(--color_fond2); padding: 3rem;">
-							<div style="background-color: var(--color_eleme); height: 4rem; padding: 3rem;">
+							<div style="background-color: var(--color_eleme); height: 30rem; padding: 3rem;">
 								EJEMPLO. Obviamente esto despues lo quito
 							</div>
 						</div>

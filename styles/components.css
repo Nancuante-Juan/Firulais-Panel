@@ -131,9 +131,6 @@
 .topbar > input {
 	width: 100%;
 }
-.topbar > * {
-	white-space: nowrap;
-}
 
 .facha {
 	position: fixed;

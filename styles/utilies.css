@@ -4,11 +4,18 @@
 
 .h { display: flex; flex-direction: row; }
 .v { display: flex; flex-direction: column; }
-.j_cen {justify-self: center;}
-.j_end {justify-self: end;}
+.j_beetw {justify-content: space-between;}
+.j_cen {justify-content: center;}
+.j_end {justify-content: end;}
 .w_full { width : 100%; }
 .h_full { height: 100%; }
 
 
 .fond1 { background-color: var(--color_fond1); }
 .primario { background-color: var(--color_prima); }
+.col_exp2 { grid-column: span 2 / span 2 }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espacio_partes);}
+.grid_4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--espacio_partes);}
+.gap_partes{ gap: var(--espacio_partes); }
+.texto_peque {font-size: var(--texto_peque);}
+.error { font-size: var(--texto_peque); font-weight: 700; color: var(--color_error); }
