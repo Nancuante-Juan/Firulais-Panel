@@ -28,7 +28,7 @@ class MOD_sex {
 		MOD_sex::$com->bindParam(':hash', $hash);
 		MOD_sex::$com->execute();
 		$result = MOD_sex::$com->fetchAll();
-		if (gettype($result) == "array"){
+		if (is_array($result)){
 			return sizeof($result) > 0;
 		} else { return false; }
 	}
