@@ -16,7 +16,7 @@ form {
 }
 
 .logo {
-	position: absolute;
+	position: fixed;
 	bottom: 1rem;
 	left: 1rem;
 }
@@ -27,7 +27,7 @@ form {
 }
 
 .dev {
-	position: absolute;
+	position: fixed;
 	bottom: 1rem;
 	right : 1rem;
 	color: var(--color_eleme);

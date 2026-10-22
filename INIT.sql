@@ -1,5 +1,9 @@
 -- RESET
 DROP TABLE usuarios;
+DROP TABLE roles;
+DROP TABLE sectores;
+DROP TABLE sesiones;
+
 
 -- INIT
 CREATE TABLE usuarios (
@@ -7,8 +11,25 @@ CREATE TABLE usuarios (
 	USU_nombre VARCHAR(63) NOT NULL,
 	USU_nombre_completo VARCHAR(63) NOT NULL,
 	USU_contra VARCHAR(63) NOT NULL,
-	USU_rol    VARCHAR(30) NOT NULL,
-	USU_sector VARCHAR(30) NOT NULL
+	USU_rol    INT NOT NULL,
+	USU_sector INT NOT NULL
+);
+
+CREATE TABLE roles (
+	ROL_id     INT PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+	ROL_nombre VARCHAR(63) NOT NULL
+);
+
+CREATE TABLE sectores (
+	SECT_id     INT PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+	SECT_nombre VARCHAR(63) NOT NULL
+);
+
+CREATE TABLE sesiones (
+	SES_id     BIGINT PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+	SES_client VARCHAR(129) NOT NULL,
+	SES_expira TIMESTAMP DEFAULT current_timestamp + '1 hour' NOT NULL,
+	SES_usuari BIGINT NOT NULL
 );
 
 INSERT INTO usuarios VALUES (
@@ -16,7 +37,6 @@ INSERT INTO usuarios VALUES (
 	'ADMIN',
 	'ADMIN',
 	'$2y$12$zBJ2w69jSxxoKz3nHJ4jKOlXvAXopbLjXKr1rAM7FTjYkjcDXxiBy',
-	'ADMIN',
-	'ADMIN'
+	'0',
+	'0'
 );
-

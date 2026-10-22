@@ -1,9 +1,8 @@
 <?php
 require_once("core/DB.php");
 class MOD_usu {
-
-	private string $ultima_accion = "";
-	private PDOStatement $com;
+	private static string $ultima_accion = "";
+	private static PDOStatement $com;
 
 	private static function preparar(string $sql, string $operation): void{
 		if (MOD_usu::$ultima_accion != $operation){
@@ -45,7 +44,7 @@ class MOD_usu {
 		MOD_usu::$com->execute();
 	}
 
-	public static function usuario_especifico(int $nombre): array{
+	public static function usuario_especifico(string $nombre): mixed{
 		MOD_usu::preparar("SELECT * FROM usuarios WHERE USU_nombre = :nombre LIMIT 1;", "comp_contra");
 		MOD_usu::$com->bindParam(':nombre', $nombre);
 		MOD_usu::$com->execute();

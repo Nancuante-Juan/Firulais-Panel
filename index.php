@@ -1,34 +1,49 @@
 <?php
-require_once("core/DB.php");
+session_start();
+require_once "core/DB.php";
+require_once "controllers/sesiones_controller.php";
 DB::establish_connection();
 
 
+$APP_MENU = $_GET['action'];
+$URI = $_SERVER['REQUEST_URI'];
 
-$APP_MENU = $_GET['action'] ?? 'index';
-switch ($APP_MENU) {
-	case 'index':
-		require 'views/usuarios/login.php';
-		break;
-	case 'try_login':
-		echo "USUARIO: ".$_POST["nombre_ingresado"]."<br />";
-		echo "CONTRAS: ".$_POST["contrasena_ingresada"]."<br />";
-		echo password_hash($_POST['contrasena_ingresada'], PASSWORD_BCRYPT)."<br />";
+if ($URI == "php"){
+	phpinfo(); #NOTA: Borrar antes de mandar al profe
+	return;
+}
 
-		$pass = DB::$CONN->prepare("SELECT usu_contra FROM USUARIOS WHERE usu_nombre = '".$_POST["nombre_ingresado"]."';");
-		$pass->execute();
-
-		if (password_verify($_POST["contrasena_ingresada"], $pass->fetch()['usu_contra'])) {
-			echo "CONTRASEÑA CORRECTA";
-		} else {
-			echo "CONTRASEÑA INCORRECTA";
-		}
-		require("views/usuarios/lista_admin.php");
-		break;
-	case 'anadir_usuario':
-		require("views/usuarios/crear.php");
-		break;
-	default:
-		http_response_code(404);
-		echo "Error 404: La acción solicitada no existe.";
-		break;
+if (SEX::verificar_login()){
+	switch ($URI) {
+		case '/':
+			header('Location: /lista');
+			break;
+		case '/lista':
+			require "views/usuarios/lista_admin.php";
+			break;
+		case '/anadir_usuario':
+			require "views/usuarios/crear.php";
+			break;
+		default:
+			http_response_code(404);
+			$_SESSION["error"] =  "Error 404: La página solicitada no existe.";
+			header('Location: /lista');
+			break;
+	}
+} else {
+	switch ($URI) {
+		case '/':
+			SEX::iniciar();
+			require 'views/usuarios/login.php';
+			break;
+		case '/try_login':
+			require_once "controllers/usuarios_controller.php";
+			CONT_usu::intentar_iniciar();
+			break;
+		default:
+			http_response_code(404);
+			$_SESSION["error"] =  "Error 404: La página solicitada no existe.";
+			header('Location: /');
+			break;
+	}
 }

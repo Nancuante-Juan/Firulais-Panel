@@ -12,10 +12,10 @@ include_once("core/walls.php");
 	<div class="h">
 		<img src=<?= get_wall() ?>  class="arte">
 		<img src="assets/FP_Logo.svg" alt="Firulais Panel" width="160" class="logo">
-
+		
 		<img src="assets/CyA_MIN.svg" class="dev" alt="Carcamo y Asociados INC." width="50">
-
-		<form action="index?action=try_login" method="POST">
+		
+		<form action="try_login" method="POST">
 			<div class="v espacio_normal contenedor_espec fond1">
 				<h1>Inicia sesión</h1>
 					<div class="v">
@@ -28,7 +28,11 @@ include_once("core/walls.php");
 					</div>
 				<button type="submit" class="primario">Entrar</button>
 			</div>
+			<p class="error"><?= $_SESSION["error"] ?></p>
 		</form>
 	</div>
 </body>
 </html>
+
+<?php
+$_SESSION["error"] =  "";
