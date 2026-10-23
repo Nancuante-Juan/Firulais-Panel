@@ -7,6 +7,7 @@ include_once("core/walls.php");
 <head>
 	<link rel="stylesheet" href="styles/BASIC.css">
 	<link rel="stylesheet" href="styles/ESPECI_login.css">
+	<title>Iniciar sesión en FIRULAIS PANEL</title>
 </head>
 <body>
 	<div class="h">
@@ -20,7 +21,7 @@ include_once("core/walls.php");
 				<h1>Inicia sesión</h1>
 					<div class="v">
 						<label for="nombre_ingresado">Nombre de usuario:</label>
-						<input id="nombre_ingresado" name="nombre_ingresado" type="text" required autofocus>
+						<input id="nombre_ingresado" name="nombre_ingresado" type="text" value="<?= $_SESSION["temp_LOGnombre"]?>" required autofocus>
 					</div>
 					<div class="v">
 						<label for="contrasena_ingresada">Contraseña:</label>

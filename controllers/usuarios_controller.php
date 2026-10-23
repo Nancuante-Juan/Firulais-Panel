@@ -4,14 +4,13 @@ require_once "controllers/sesiones_controller.php";
 class CONT_usu {
 	private static function comprobar():void{
 		if (empty($_POST["nombre_ingresado"])){
-			$_SESSION["error"] = "ERROR: Ingrese un nombre de usuario.";
-			return;
+			$_SESSION["error"] = "ERROR: Ingrese un nombre de usuario."; return;
+		}
+		if (empty($_POST["contrasena_ingresada"])){
+			$_SESSION["error"] = "ERROR: Ingrese una contraseña."; return;
 		}
 
-		if (empty($_POST["contrasena_ingresada"])){
-			$_SESSION["error"] = "ERROR: Ingrese una contraseña.";
-			return;
-		}
+		$_SESSION["temp_LOGnombre"] = $_POST["nombre_ingresado"];
 
 		try {
 			$resul = MOD_usu::usuario_especifico($_POST["nombre_ingresado"]);

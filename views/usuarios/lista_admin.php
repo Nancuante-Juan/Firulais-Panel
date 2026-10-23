@@ -37,7 +37,6 @@
 			<div class="content">
 				<div class="h gap_partes">
 					<h1 class="w_full">Empleados</h1>
-					<a href="">Administrar sectores</a>
 					<a href="">Administrar roles</a>
 				</div>
 
