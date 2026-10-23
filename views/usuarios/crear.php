@@ -7,47 +7,54 @@ include_once("core/walls.php");
 	<link rel="stylesheet" href="styles/BASIC.css">
 	<link rel="stylesheet" href="styles/ESPECI_anadir.css">
 	<style> body { background-image: url(<?= get_wall() ?>); } </style>
+	<link rel="icon" href="assets/FP_Icon.svg">
+	<title>Añadir empleado a FIRULAIS PANEL</title>
 </head>
 <body>
 <div class="filtro">
 <form class="pantalla">
 	<div class="h j_beetw">
 		<h1>Añadir usuario</h1>
-		<a href="index" class="cerrar_btn"><img src="assets/icons/close.png" alt="X Cerrar"></a>
+		<a href="/" class="cerrar_btn"><img src="assets/icons/close.png" alt="X Cerrar"></a>
 	</div>
-	<div class="contenido">
-		<div class="seccion">
-			<h2>Información de ingreso para iniciar sesión</h2>
-			<div class="v gap_partes">
-				<div class="v">
-					<label for="nombre_ingresado">Nombre de usuario:</label>
-					<input id="nombre_ingresado" name="nombre_ingresado" type="text" required autofocus>
-				</div>
-				<div class="v">
-					<label for="contrasena_ingresada">Contraseña:</label>
-					<input id="contrasena_ingresada" name="contrasena_ingresada" type="password" required>
-				</div>
-			</div>
-		</div>
-		<div class="seccion">
-		<h2>Equipo y permisos</h2>
-			<div class="h gap_partes">
-				<div class="v gap_partes w_full">
+	<div class="h gap_margen">
+		<div class="v gap_margen w_full">
+			<div class="seccion">
+				<h2>Información de ingreso para iniciar sesión</h2>
+				<div class="v gap_partes">
 					<div class="v">
-						<label for="sector">Sector:</label>
-						<select name="sector" id="sector">
-							<option value="">ADMIN</option>
-							<option disabled>────────────────────</option>
-							<option value="">+ Nuevo sector</option>
-						</select>
+						<label for="nombre_ingresado">Nombre de usuario (generado aleatorimente según el nombre completo):</label>
+						<input id="nombre_ingresado" name="nombre_ingresado" type="text" disabled required>
 					</div>
 					<div class="v">
-						<label for="rol">Rol:</label>
-						<select name="rol" id="sector">
-							<option value="">ADMIN</option>
-   							<option disabled>────────────────────</option>
-							<option value="">+ Nuevo rol</option>
-						</select>
+						<label for="contrasena_ingresada">Contraseña:</label>
+						<div class="h gap_partes">
+							<input id="contrasena_ingresada" name="contrasena_ingresada" type="text" class="w_full" disabled required>
+							<button><img src="assets/icons/retry.png" style="width: 1.6rem;" alt="Reintentar"></button>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="h gap_partes">
+				<div class="seccion w_full">
+					<h2>Equipo y permisos</h2>
+					<div class="v gap_partes w_full">
+						<div class="v">
+							<label for="sector">Sector:</label>
+							<select name="sector" id="sector" autofocus>
+								<option value="">ADMIN</option>
+								<option disabled>────────────────────</option>
+								<option value="">+ Nuevo sector</option>
+							</select>
+						</div>
+						<div class="v">
+							<label for="rol">Rol:</label>
+							<select name="rol" id="sector">
+								<option value="">ADMIN</option>
+								<option disabled>────────────────────</option>
+								<option value="">+ Nuevo rol</option>
+							</select>
+						</div>
 					</div>
 				</div>
 				<div class="v w_full texto_peque">
@@ -55,11 +62,12 @@ include_once("core/walls.php");
 					-yoquese
 				</div>
 			</div>
+			
 		</div>
 
-		<div class="seccion col_exp2">
+		<div class="seccion w_full">
 			<h2>Datos personales</h2>
-			<div class="grid_4">
+			<div class="v gap_partes">
 				<div class="v">
 					<label for="nomb_comp">Apellido y nombre completo:</label>
 					<input id="nomb_comp" name="nomb_comp" type="text" required>
@@ -78,7 +86,7 @@ include_once("core/walls.php");
 				</div>
 				<div class="v">
 					<label for="correo">Correo electrónico:</label>
-					<input id="correo" name="correo" type="text" required>
+					<input id="correo" name="correo" type="email" required>
 				</div>
 			</div>
 		</div>

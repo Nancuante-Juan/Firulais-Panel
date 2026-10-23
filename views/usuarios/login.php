@@ -7,6 +7,7 @@ include_once("core/walls.php");
 <head>
 	<link rel="stylesheet" href="styles/BASIC.css">
 	<link rel="stylesheet" href="styles/ESPECI_login.css">
+	<link rel="icon" href="assets/FP_Icon.svg">
 	<title>Iniciar sesión en FIRULAIS PANEL</title>
 </head>
 <body>

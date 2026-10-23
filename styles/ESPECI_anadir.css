@@ -4,13 +4,13 @@ body {
 }
 
 .filtro {
-	--margen: 3rem;
-	--margen_w: 6rem;
+	--margen: 2rem;
+	--margen_w: 4rem;
 	min-height: 100vh;
 	max-height: 100vh;
 	min-width : 100vw;
 	max-width : 100vw;
-	backdrop-filter: saturate(0%) blur(4px);
+	backdrop-filter: saturate(0%) blur(4px) brightness(40%);
 	display: flex;
 	justify-content: center;
 	align-items: center;
@@ -25,7 +25,7 @@ body {
 	min-width : calc(100vw - var(--margen_w) * 3);
 	max-width : calc(100vw - var(--margen_w) * 3);
 	background-color: var(--color_fond0);
-	border-radius   : var(--margen);
+	border-radius   : 1rem;
 	padding: var(--margen);
 	overflow-x: hidden;
 	overflow-y: auto;

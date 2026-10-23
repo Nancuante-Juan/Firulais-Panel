@@ -2,6 +2,8 @@
 <html>
 <head>
 	<link rel="stylesheet" href="styles/BASIC.css">
+	<link rel="icon" href="assets/FP_Icon.svg">
+	<title>Empleados de FIRULAIS PANEL</title>
 </head>
 <body>
 <div class="h">
@@ -31,7 +33,7 @@
 			<select name="" id="">
 				<option value="">Agrupar por sector</option>
 			</select>
-			<a class="primario" href="index?action=anadir_usuario">+ Añadir empleado</a>
+			<a class="primario" href="anadir_usuario"><img src="assets/icons/add.png" alt="+"> Añadir empleado</a>
 		</div>
 		<div class="view">
 			<div class="content">

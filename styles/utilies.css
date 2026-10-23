@@ -8,6 +8,7 @@
 .j_cen {justify-content: center;}
 .j_end {justify-content: end;}
 .w_full { width : 100%; }
+.w_75\% { width : 75%; }
 .h_full { height: 100%; }
 
 
@@ -17,5 +18,6 @@
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espacio_partes);}
 .grid_4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--espacio_partes);}
 .gap_partes{ gap: var(--espacio_partes); }
+.gap_margen{ gap: var(--espacio_margen); }
 .texto_peque {font-size: var(--texto_peque);}
 .error { font-size: var(--texto_peque); font-weight: 700; color: var(--color_error); }
