@@ -1,17 +1,15 @@
 <?php
+$APP_MENU = $_GET['action'];
+$URI = $_SERVER['REQUEST_URI'];
+if ($URI == "/php"){
+	phpinfo(); #NOTA: Borrar antes de mandar al profe
+	return;
+}
 session_start();
 require_once "core/DB.php";
 require_once "controllers/sesiones_controller.php";
 DB::establish_connection();
 
-
-$APP_MENU = $_GET['action'];
-$URI = $_SERVER['REQUEST_URI'];
-
-if ($URI == "php"){
-	phpinfo(); #NOTA: Borrar antes de mandar al profe
-	return;
-}
 
 if (SEX::verificar_login()){
 	switch ($URI) {
