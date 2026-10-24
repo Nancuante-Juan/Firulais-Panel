@@ -23,14 +23,14 @@ include_once("core/walls.php");
 				<h2>Información de ingreso para iniciar sesión</h2>
 				<div class="v gap_partes">
 					<div class="v">
-						<label for="nombre_ingresado">Nombre de usuario (generado aleatorimente según el nombre completo):</label>
+						<label for="nombre_ingresado">Nombre de usuario (generado automáticamente según el nombre completo):</label>
 						<input id="nombre_ingresado" name="nombre_ingresado" type="text" disabled required>
 					</div>
 					<div class="v">
 						<label for="contrasena_ingresada">Contraseña:</label>
 						<div class="h gap_partes">
 							<input id="contrasena_ingresada" name="contrasena_ingresada" type="text" class="w_full" disabled required>
-							<button><img src="assets/icons/retry.png" style="width: 1.6rem;" alt="Reintentar"></button>
+							<button type="button" onclick="regenerar_contra()"><img src="assets/icons/retry.png" style="width: 1.6rem;" alt="Reintentar"></button>
 						</div>
 					</div>
 				</div>
@@ -57,7 +57,7 @@ include_once("core/walls.php");
 						</div>
 					</div>
 				</div>
-				<div class="v w_full texto_peque">
+				<div class="v w_full texto_peque color_min">
 					El usuario tendrá permiso a:<br/>
 					-yoquese
 				</div>
@@ -74,15 +74,15 @@ include_once("core/walls.php");
 				</div>
 				<div class="v">
 					<label for="dni">DNI:</label>
-					<input id="dni" name="dni" type="text" required>
+					<input id="dni" name="dni" type="text" inputmode="numeric" pattern="[0-9]*" required>
 				</div>
 				<div class="v">
 					<label for="cuil">CUIL:</label>
-					<input id="cuil" name="cuil" type="text" required>
+					<input id="cuil" name="cuil" type="text" inputmode="numeric" pattern="[0-9]*" required>
 				</div>
 				<div class="v">
 					<label for="telef">Teléfono:</label>
-					<input id="telef" name="telef" type="text" required>
+					<input id="telef" name="telef" type="tel" required>
 				</div>
 				<div class="v">
 					<label for="correo">Correo electrónico:</label>
@@ -91,8 +91,9 @@ include_once("core/walls.php");
 			</div>
 		</div>
 	</div>
-	<button type="submit" class="primario">Añadir</button>	
+	<button type="submit" class="primario">Añadir</button>
 </form>
 </div>
+<script src="scripts/gen_login.js"></script>
 </body>
 </html>

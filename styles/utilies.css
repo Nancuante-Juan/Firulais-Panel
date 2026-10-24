@@ -21,3 +21,4 @@
 .gap_margen{ gap: var(--espacio_margen); }
 .texto_peque {font-size: var(--texto_peque);}
 .error { font-size: var(--texto_peque); font-weight: 700; color: var(--color_error); }
+.color_min {color: var(--color_text1);}
