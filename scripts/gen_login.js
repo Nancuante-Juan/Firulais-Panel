@@ -3,13 +3,6 @@ const palabras = [
 ];
 
 const especial = ["1","2","3","4","5","6","7","8","9","0","!","#","%","(",")","?","-","_","+","*","=","","","","","","","","","","","",""];
-
-function regenerar_contra(){
-	input  = document.getElementById("contrasena_ingresada");
-	contra = obt_esp()+obt_esp()+obt_esp()+obt_pal()+obt_esp()+obt_esp()+obt_esp()+obt_pal()+obt_esp()+obt_esp()+obt_esp();
-	input.value = contra;
-}
-
 function obt_pal(){
 	return palabras[Math.floor(Math.random()*palabras.length)];
 }
@@ -17,4 +10,26 @@ function obt_esp(){
 	return especial[Math.floor(Math.random()*especial.length)];
 }
 
+function regenerar_contra(){
+	contra = obt_esp()+obt_esp()+obt_esp()+obt_pal()+obt_esp()+obt_esp()+obt_esp()+obt_pal()+obt_esp()+obt_esp()+obt_esp();
+	cont_input.value = contra;
+}
+
+function regerar_nombre(){
+	list = nom_com_input.value.split(" ");
+	nomb = obt_esp()+obt_esp();
+	list.forEach(element => {
+		nomb += element;
+		nomb += obt_esp()+obt_esp();
+	});
+	nom_input.value = nomb;
+}
+
+
+
+nom_input     = document.getElementById("nombre_ingresado");
+nom_com_input = document.getElementById("nomb_comp");
+nom_com_input.addEventListener("input",regerar_nombre);
+cont_input    = document.getElementById("contrasena_ingresada");
 regenerar_contra();
+regenerar_nombre();
