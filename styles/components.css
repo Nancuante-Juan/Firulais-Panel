@@ -22,8 +22,8 @@
 	align-items: center;
 	min-height: calc(100dvh - var(--logo_size));
 	max-height: calc(100dvh - var(--logo_size));
-	min-width: calc(100dvw - var(--logo_size));
-	max-width: calc(100dvw - var(--logo_size));
+	min-width:  calc(100dvw - var(--logo_size));
+	max-width:  calc(100dvw - var(--logo_size));
 	overflow-x: hidden;
 	overflow-y: auto;
 }
@@ -36,6 +36,29 @@
 
 
 
+
+
+/**********/
+/* GRUPOS */
+/**********/
+.grupo { gap: 0.1rem; }
+.grupo > * { border-radius: 0; }
+.grupo.h > *:first-child{
+	border-top-left-radius: var(--redondo_normal);
+	border-bottom-left-radius: var(--redondo_normal);
+}
+.grupo.h > *:last-child{
+	border-top-right-radius: var(--redondo_normal);
+	border-bottom-right-radius: var(--redondo_normal);
+}
+.grupo.v > *:first-child{
+	border-top-left-radius: var(--redondo_normal);
+	border-top-right-radius: var(--redondo_normal);
+}
+.grupo.v > *:last-child{
+	border-bottom-left-radius: var(--redondo_normal);
+	border-bottom-right-radius: var(--redondo_normal);
+}
 
 
 
@@ -136,11 +159,27 @@
 .facha {
 	position: fixed;
 	font-size: 10rem;
-	opacity: 0.2;
+	opacity: 0.14;
 	text-align: left;
 	font-weight: 900;
-	bottom: 18rem;
-	right: -24rem;
+	bottom: 0rem;
+	right: -4.2rem;
 	z-index: -5;
-	transform: rotate(-90deg);
+	writing-mode: vertical-rl;
+	text-orientation: sideways;
+	transform: rotate(-180deg);
+	white-space: nowrap;
+}
+
+.mensaje {
+	background-color: #fff;
+	color: #000;
+	position: fixed;
+	bottom: 1rem;
+	left: 50%;
+	transform: translate(-50%, 0);
+	border-radius: var(--redondo_normal);
+	padding-inline: var(--espacio_paddin_h);
+	padding-block:  var(--espacio_paddin);
+	animation: parpadeo 2000ms cubic-bezier(0, 0, 1, 1) normal;
 }

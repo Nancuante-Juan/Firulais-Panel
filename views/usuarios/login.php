@@ -28,11 +28,12 @@ include_once("core/walls.php");
 						<label for="contrasena_ingresada">Contraseña:</label>
 						<input id="contrasena_ingresada" name="contrasena_ingresada" type="password" required>
 					</div>
-				<button type="submit" class="primario">Entrar</button>
+				<button type="submit" class="primario">Entrar <img src="assets/icons/right.png"></button>
 			</div>
-			<p class="error"><?= $_SESSION["error"] ?></p>
 		</form>
 	</div>
+	<div class="facha">Inicia sesión</div>
+	<?= include("views/mensaje.php") ?>
 </body>
 </html>
 

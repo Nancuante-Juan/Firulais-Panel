@@ -12,6 +12,7 @@
 .h_full { height: 100%; }
 
 
+
 .fond1 { background-color: var(--color_fond1); }
 .primario { background-color: var(--color_prima); }
 .col_exp2 { grid-column: span 2 / span 2 }
@@ -20,20 +21,20 @@
 .gap_partes{ gap: var(--espacio_partes); }
 .gap_margen{ gap: var(--espacio_margen); }
 .texto_peque {font-size: var(--texto_peque);}
-.error { font-size: var(--texto_peque); font-weight: 700; color: var(--color_error); }
+.error { font-weight: 700; color: var(--color_error); }
 .color_min {color: var(--color_text1);}
+
+
 
 .icon_sobreizq{
 	margin-right: calc((var(--espacio_paddin) * 3 + 1.6rem) * -1);
 	height: 1.6rem;
 	z-index: 5;
 }
-
 .icon_sobreder{
 	margin-left: calc((var(--espacio_paddin) * 3 +  1.6rem) * -1);
 	height: 1.6rem;
 	z-index: 5;
 }
-
 .icon_debajizq{	padding-left:  calc(var(--espacio_paddin) * 2 + 1.6rem); }
 .icon_debajder{	padding-right: calc(var(--espacio_paddin) * 2 + 1.6rem); }
