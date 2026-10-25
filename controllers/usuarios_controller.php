@@ -108,6 +108,17 @@ class CONT_usu {
 		}
 	}
 
+	public static function borrar_intentos_anteriores():void{
+		$_SESSION["temp_LOGnombre"] = "";
+		$_SESSION["temp_LOGcontra"] = "";
+		$_SESSION["temp_LOGnom_co"] = "";
+		$_SESSION["temp_LOGrol"]    = "";
+		$_SESSION["temp_LOGdni"]    = "";
+		$_SESSION["temp_LOGcuil"]   = "";
+		$_SESSION["temp_LOGtelef"]  = "";
+		$_SESSION["temp_LOGcorreo"] = "";
+	}
+
 	public static function intentar_crear_usuario():void{
 		CONT_usu::crear_usuario();
 		header('Location: /anadir_usuario');

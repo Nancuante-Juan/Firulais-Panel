@@ -1,5 +1,10 @@
 <?php
 include_once("core/walls.php");
+
+if (str_contains($_SESSION["error"],"correctamente")){
+	require_once "controllers/usuarios_controller.php";
+	CONT_usu::borrar_intentos_anteriores();
+}
 ?>
 <!DOCTYPE html>
 <html>

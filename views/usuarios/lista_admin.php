@@ -43,15 +43,8 @@
 					<a href="">Administrar roles</a>
 				</div>
 
-				<div style="background-color: var(--color_fond0); padding: 3rem; border: solid #000;">
-					<div style="background-color: var(--color_fond1); padding: 3rem;">
-						<div style="background-color: var(--color_fond2); padding: 3rem;">
-							<div style="background-color: var(--color_eleme); height: 30rem; padding: 3rem;">
-								EJEMPLO. Obviamente esto despues lo quito
-							</div>
-						</div>
-					</div>
-				</div>
+				
+
 			</div>
 		</div>
 	</div>
