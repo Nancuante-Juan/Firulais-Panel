@@ -29,7 +29,8 @@
 	</div>
 	<div class="v">
 		<div class="topbar">
-			<input type="text" placeholder="Buscar...">
+			<img src="assets/icons/search.png" class="icon_sobreizq">
+			<input type="text" placeholder="Buscar..." class="icon_debajizq">
 			<select name="" id="">
 				<option value="">Agrupar por sector</option>
 			</select>
