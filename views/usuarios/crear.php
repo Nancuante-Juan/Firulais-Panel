@@ -12,7 +12,7 @@ include_once("core/walls.php");
 </head>
 <body>
 <div class="filtro">
-<form class="pantalla">
+<form action="TRY_anadir_usuario" method="post" class="pantalla">
 	<div class="h j_beetw">
 		<h1>Añadir usuario</h1>
 		<a href="/" class="cerrar_btn"><img src="assets/icons/close.png" alt="X Cerrar"></a>
@@ -20,16 +20,16 @@ include_once("core/walls.php");
 	<div class="h gap_margen">
 		<div class="v gap_margen w_full">
 			<div class="seccion">
-				<h2>Información de ingreso para iniciar sesión</h2>
+				<h2>Información para iniciar sesión</h2>
 				<div class="v gap_partes">
 					<div class="v">
-						<label for="nombre_ingresado">Nombre de usuario (generado automáticamente según el nombre completo):</label>
-						<input id="nombre_ingresado" name="nombre_ingresado" type="text" disabled required>
+						<label for="nombre_ingresado">Nombre de usuario (generado automáticamente):</label>
+						<input id="nombre_ingresado" name="nombre_ingresado" type="text" required>
 					</div>
 					<div class="v">
 						<label for="contrasena_ingresada">Contraseña:</label>
-						<div class="h gap_partes">
-							<input id="contrasena_ingresada" name="contrasena_ingresada" type="text" class="w_full" disabled required>
+						<div class="h grupo">
+							<input id="contrasena_ingresada" name="contrasena_ingresada" type="text" class="w_full" required>
 							<button type="button" onclick="regenerar_contra()"><img src="assets/icons/retry.png" style="width: 1.6rem;" alt="Reintentar"></button>
 						</div>
 					</div>
@@ -43,7 +43,7 @@ include_once("core/walls.php");
 							<label for="sector">Sector:</label>
 							<select name="sector" id="sector" autofocus>
 								<option value="">---Selecciona una opción---</option>
-								<option value="sadas">pene</option>
+								<option value="1">pene</option>
 
 								<option disabled>────────────────────</option>
 								<option value="+">+ Nuevo sector</option>
@@ -53,6 +53,7 @@ include_once("core/walls.php");
 							<label for="rol">Rol:</label>
 							<select name="rol" id="rol">
 								<option value="">---Primero seleccione un rol---</option>
+								<option value="1">pene</option>
 								<option disabled>────────────────────</option>
 								<option value="+">+ Nuevo rol</option>
 							</select>
@@ -72,23 +73,23 @@ include_once("core/walls.php");
 			<div class="v gap_partes">
 				<div class="v">
 					<label for="nomb_comp">Apellido y nombre completo:</label>
-					<input id="nomb_comp" name="nomb_comp" type="text" required>
+					<input id="nomb_comp" name="nomb_comp" type="text"  value="<?= $_SESSION["temp_LOGnom_co"] ?>" required>
 				</div>
 				<div class="v">
 					<label for="dni">DNI:</label>
-					<input id="dni" name="dni" type="text" inputmode="numeric" pattern="[0-9]*" required>
+					<input id="dni" name="dni" type="text" inputmode="numeric" pattern="[0-9]*" value="<?= $_SESSION["temp_LOGdni"] ?>" required>
 				</div>
 				<div class="v">
 					<label for="cuil">CUIL:</label>
-					<input id="cuil" name="cuil" type="text" inputmode="numeric" pattern="[0-9]*" required>
+					<input id="cuil" name="cuil" type="text" inputmode="numeric" pattern="[0-9]*" value="<?= $_SESSION["temp_LOGcuil"] ?>" required>
 				</div>
 				<div class="v">
 					<label for="telef">Teléfono:</label>
-					<input id="telef" name="telef" type="tel" required>
+					<input id="telef" name="telef" type="tel"  value="<?= $_SESSION["temp_LOGtelef"] ?>" required>
 				</div>
 				<div class="v">
 					<label for="correo">Correo electrónico:</label>
-					<input id="correo" name="correo" type="email" required>
+					<input id="correo" name="correo" type="email" value="<?= $_SESSION["temp_LOGcorreo"] ?>" required>
 				</div>
 			</div>
 		</div>
@@ -96,6 +97,8 @@ include_once("core/walls.php");
 	<button type="submit" class="primario">Añadir</button>
 </form>
 </div>
+<?= include("views/mensaje.php") ?>
+
 <script src="scripts/gen_login.js"></script>
 <script src="scripts/login_redir.js"></script>
 </body>

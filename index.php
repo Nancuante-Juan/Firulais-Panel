@@ -1,5 +1,4 @@
 <?php
-$APP_MENU = $_GET['action'];
 $URI = $_SERVER['REQUEST_URI'];
 if ($URI == "/php"){
 	phpinfo(); #NOTA: Borrar antes de mandar al profe
@@ -23,9 +22,17 @@ if (SEX::verificar_login()){
 			require "views/rol/crear.php"; break;
 		case '/anadir_sector':
 			require "views/sector/crear.php"; break;
+
+		################
+		### PROCESOS ###
+		################
+		case '/TRY_anadir_usuario':
+			require "controllers/usuarios_controller.php";
+			CONT_usu::intentar_crear_usuario();
+			break;
 		default:
 			http_response_code(404);
-			$_SESSION["error"] =  "Error 404: La página solicitada no existe.";
+			$_SESSION["error"] =  "ERROR 404: La página solicitada no existe.";
 			header('Location: /lista');
 			break;
 	}
@@ -41,7 +48,7 @@ if (SEX::verificar_login()){
 			break;
 		default:
 			http_response_code(404);
-			$_SESSION["error"] =  "Error 404: La página solicitada no existe.";
+			$_SESSION["error"] =  "ERROR 404: La página solicitada no existe, o expiro la sesión.";
 			header('Location: /');
 			break;
 	}
