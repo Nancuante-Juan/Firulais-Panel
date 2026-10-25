@@ -11,3 +11,4 @@
 <div class="mensaje <?= $color ?>">
 	<?= $_SESSION["error"] ?>
 </div>
+<?php return; ?>
