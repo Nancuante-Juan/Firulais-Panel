@@ -14,14 +14,15 @@ DB::establish_connection();
 if (SEX::verificar_login()){
 	switch ($URI) {
 		case '/':
-			header('Location: /lista');
-			break;
+			header('Location: /lista'); break;
 		case '/lista':
-			require "views/usuarios/lista_admin.php";
-			break;
+			require "views/usuarios/lista_admin.php"; break;
 		case '/anadir_usuario':
-			require "views/usuarios/crear.php";
-			break;
+			require "views/usuarios/crear.php"; break;
+		case '/anadir_rol':
+			require "views/rol/crear.php"; break;
+		case '/anadir_sector':
+			require "views/sector/crear.php"; break;
 		default:
 			http_response_code(404);
 			$_SESSION["error"] =  "Error 404: La página solicitada no existe.";

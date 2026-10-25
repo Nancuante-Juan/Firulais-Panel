@@ -15,7 +15,7 @@ function regenerar_contra(){
 	cont_input.value = contra;
 }
 
-function regerar_nombre(){
+function regenerar_nombre(){
 	list = nom_com_input.value.split(" ");
 	nomb = obt_esp()+obt_esp();
 	list.forEach(element => {
@@ -29,7 +29,7 @@ function regerar_nombre(){
 
 nom_input     = document.getElementById("nombre_ingresado");
 nom_com_input = document.getElementById("nomb_comp");
-nom_com_input.addEventListener("input",regerar_nombre);
+nom_com_input.addEventListener("input",regenerar_nombre);
 cont_input    = document.getElementById("contrasena_ingresada");
 regenerar_contra();
 regenerar_nombre();

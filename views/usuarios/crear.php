@@ -42,17 +42,19 @@ include_once("core/walls.php");
 						<div class="v">
 							<label for="sector">Sector:</label>
 							<select name="sector" id="sector" autofocus>
-								<option value="">ADMIN</option>
+								<option value="">---Selecciona una opción---</option>
+								<option value="sadas">pene</option>
+
 								<option disabled>────────────────────</option>
-								<option value="">+ Nuevo sector</option>
+								<option value="+">+ Nuevo sector</option>
 							</select>
 						</div>
 						<div class="v">
 							<label for="rol">Rol:</label>
-							<select name="rol" id="sector">
-								<option value="">ADMIN</option>
+							<select name="rol" id="rol">
+								<option value="">---Primero seleccione un rol---</option>
 								<option disabled>────────────────────</option>
-								<option value="">+ Nuevo rol</option>
+								<option value="+">+ Nuevo rol</option>
 							</select>
 						</div>
 					</div>
@@ -95,5 +97,6 @@ include_once("core/walls.php");
 </form>
 </div>
 <script src="scripts/gen_login.js"></script>
+<script src="scripts/login_redir.js"></script>
 </body>
 </html>
