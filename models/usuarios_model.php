@@ -1,37 +1,28 @@
 <?php
 require_once("core/DB.php");
 class MOD_usu {
-	private static string $ultima_accion = "";
-	private static PDOStatement $com;
 
-	private static function preparar(string $sql, string $operation): void{
-		if (MOD_usu::$ultima_accion != $operation){
-			MOD_usu::$com = DB::$CONN->prepare($sql);
-		}
-		MOD_usu::$ultima_accion = $operation;
-	}
-
-	public static function listar(): array{
-		MOD_usu::preparar("SELECT * FROM usuarios;", "listar");
-		MOD_usu::$com->execute();
-		return MOD_usu::$com->fetchAll();
+	public static function listar(): mixed {
+		DB::preparar("SELECT * FROM usuarios u JOIN roles r ON u.USU_rol = r.ROL_id JOIN sectores s ON r.ROL_sector = s.SECT_id ORDER BY USU_rol;", "listar");
+		DB::$com->execute();
+		return DB::$com->fetchAll();
 	}
 
 	public static function anadir(string $nomb, string $contra, string $rol, string $nomb_comp, int $dni, int $cuil, int $tel, string $correo) : void{
-		MOD_usu::preparar("INSERT INTO usuarios VALUES (DEFAULT, :nomb, :contra, :rol, :nomb_comp, :dni, :cuil, :tel, :correo);", "anadir");
-		MOD_usu::$com->bindParam(':nomb',     $nomb);
-		MOD_usu::$com->bindParam(':contra',   $contra);
-		MOD_usu::$com->bindParam(':rol',      $rol);
-		MOD_usu::$com->bindParam(':nomb_comp',$nomb_comp);
-		MOD_usu::$com->bindParam(':dni',      $dni);
-		MOD_usu::$com->bindParam(':cuil',     $cuil);
-		MOD_usu::$com->bindParam(':tel',      $tel);
-		MOD_usu::$com->bindParam(':correo',   $correo);
-		MOD_usu::$com->execute();
+		DB::preparar("INSERT INTO usuarios VALUES (DEFAULT, :nomb, :contra, :rol, :nomb_comp, :dni, :cuil, :tel, :correo);", "anadir");
+		DB::$com->bindParam(':nomb',     $nomb);
+		DB::$com->bindParam(':contra',   $contra);
+		DB::$com->bindParam(':rol',      $rol);
+		DB::$com->bindParam(':nomb_comp',$nomb_comp);
+		DB::$com->bindParam(':dni',      $dni);
+		DB::$com->bindParam(':cuil',     $cuil);
+		DB::$com->bindParam(':tel',      $tel);
+		DB::$com->bindParam(':correo',   $correo);
+		DB::$com->execute();
 	}
 
 	public static function modificar(int $id, string $nomb, string $contra, string $rol, string $nomb_comp, int $dni, int $cuil, int $tel, string $correo): void {
-		MOD_usu::preparar("UPDATE usuarios SET
+		DB::preparar("UPDATE usuarios SET
 			USU_nombre = :nomb,
 			USU_contra = :contra,
 			USU_rol    = :rol,
@@ -41,23 +32,23 @@ class MOD_usu {
 			USU_tel    = :tel,
 			USU_correo = :correo, 
 			WHERE USU_id = :id ;", "modificar");
-		MOD_usu::$com->bindParam(':id', $id);
-		MOD_usu::$com->bindParam(':nomb',     $nomb);
-		MOD_usu::$com->bindParam(':contra',   $contra);
-		MOD_usu::$com->bindParam(':rol',      $rol);
-		MOD_usu::$com->bindParam(':nomb_comp',$nomb_comp);
-		MOD_usu::$com->bindParam(':dni',      $dni);
-		MOD_usu::$com->bindParam(':cuil',     $cuil);
-		MOD_usu::$com->bindParam(':tel',      $tel);
-		MOD_usu::$com->bindParam(':correo',   $correo);
-		MOD_usu::$com->execute();
+		DB::$com->bindParam(':id', $id);
+		DB::$com->bindParam(':nomb',     $nomb);
+		DB::$com->bindParam(':contra',   $contra);
+		DB::$com->bindParam(':rol',      $rol);
+		DB::$com->bindParam(':nomb_comp',$nomb_comp);
+		DB::$com->bindParam(':dni',      $dni);
+		DB::$com->bindParam(':cuil',     $cuil);
+		DB::$com->bindParam(':tel',      $tel);
+		DB::$com->bindParam(':correo',   $correo);
+		DB::$com->execute();
 	}
 
 	public static function usuario_especifico(string $nombre): mixed{
-		MOD_usu::preparar("SELECT * FROM usuarios WHERE USU_nombre = :nombre LIMIT 1;", "comp_contra");
-		MOD_usu::$com->bindParam(':nombre', $nombre);
-		MOD_usu::$com->execute();
-		return MOD_usu::$com->fetch();
+		DB::preparar("SELECT * FROM usuarios WHERE USU_nombre = :nombre LIMIT 1;", "comp_contra");
+		DB::$com->bindParam(':nombre', $nombre);
+		DB::$com->execute();
+		return DB::$com->fetch();
 	}
 
 }

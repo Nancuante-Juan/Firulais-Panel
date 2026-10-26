@@ -16,4 +16,15 @@ class DB {
 			die("No se pudo conectar a la base de datos: " . $e->getMessage());
 		}
 	}
+
+
+
+	private static string $ultima_accion = "";
+	public  static PDOStatement $com;
+	public static function preparar(string $sql, string $operation): void{
+		if (DB::$ultima_accion != $operation){
+			DB::$com = DB::$CONN->prepare($sql);
+		}
+		DB::$ultima_accion = $operation;
+	}
 }

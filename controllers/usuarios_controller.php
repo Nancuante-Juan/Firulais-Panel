@@ -89,8 +89,6 @@ class CONT_usu {
 			$_SESSION["error"] = "ERROR: El teléfono ingresado no es un número"; return;
 		}
 
-
-
 		try {
 			MOD_usu::anadir(
 				$_POST["nombre_ingresado"],
@@ -122,5 +120,32 @@ class CONT_usu {
 	public static function intentar_crear_usuario():void{
 		CONT_usu::crear_usuario();
 		header('Location: /anadir_usuario');
+	}
+
+	public static function listar(): void{
+		try {
+			$lista = MOD_usu::listar();
+			foreach ($lista as $elem){
+				echo "
+				<div class='item'>
+					<div class='vtext'>
+						<div>".$elem["usu_nombre_completo"]."</div>
+						<div class='texto_peque color_min'>".$elem["usu_dni"]." (".$elem["usu_cuil"].")</div>
+					</div>
+					<div class='vtext tert'>
+						<div>".$elem["rol_nombre"]."</div>
+						<div class='texto_peque color_min'>".$elem["sect_nombre"]."</div>
+					</div>
+					<div class='grupo h'>
+						<a href='tel:+".$elem["usu_tel"]."'><img src='assets/icons/call.png'></a>
+						<a href='mailto:".$elem["usu_correo"]."'><img src='assets/icons/mail.png'></a>
+					</div>
+					<a><img src='assets/icons/edit.png'></a>
+				</div>";
+			}
+		} catch (Exception $e) {
+			$_SESSION["error"] = "ERROR: No se pudo acceder a la DB.".$e;
+			return;
+		}
 	}
 }

@@ -43,7 +43,13 @@
 					<a href="">Administrar roles</a>
 				</div>
 
-				
+				<div class="lista">
+					<?php 
+						require_once "controllers/usuarios_controller.php";
+						CONT_usu::listar();
+					?>
+
+				</div>
 
 			</div>
 		</div>
