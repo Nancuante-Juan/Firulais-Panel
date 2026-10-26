@@ -1,8 +1,10 @@
 <?php
 include_once("core/walls.php");
+require_once "controllers/sectores_controller.php";
+require_once "controllers/usuarios_controller.php";
+require_once "controllers/roles_controller.php";
 
 if (str_contains($_SESSION["error"],"correctamente")){
-	require_once "controllers/usuarios_controller.php";
 	CONT_usu::borrar_intentos_anteriores();
 }
 ?>
@@ -48,8 +50,9 @@ if (str_contains($_SESSION["error"],"correctamente")){
 							<label for="sector">Sector:</label>
 							<select name="sector" id="sector" autofocus>
 								<option value="">---Selecciona una opción---</option>
-								<option value="1">pene</option>
-
+								<?php 
+									CONT_sect::listar_como_opciones();
+								?>
 								<option disabled>────────────────────</option>
 								<option value="+">+ Nuevo sector</option>
 							</select>
@@ -58,7 +61,9 @@ if (str_contains($_SESSION["error"],"correctamente")){
 							<label for="rol">Rol:</label>
 							<select name="rol" id="rol">
 								<option value="">---Primero seleccione un rol---</option>
-								<option value="1">pene</option>
+								<?php 
+									CONT_roles::listar_como_opciones();
+								?>
 								<option disabled>────────────────────</option>
 								<option value="+">+ Nuevo rol</option>
 							</select>
@@ -106,5 +111,9 @@ if (str_contains($_SESSION["error"],"correctamente")){
 
 <script src="scripts/gen_login.js"></script>
 <script src="scripts/login_redir.js"></script>
+<script>
+	var array = <?php echo json_encode(CONT_roles::listar()); ?>;
+	console.log (array);
+</script>
 </body>
 </html>

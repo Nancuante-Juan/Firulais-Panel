@@ -34,13 +34,15 @@
 	max-width: 50rem;
 	display: flex;
 	flex-direction: column;
-	gap: var(--espacio_partes);
+	gap: var(--espacio_margen);
 }
 
 .lista {
 	display: flex;
 	flex-direction: column;
 	gap: 0.1rem;
+	background-color: var(--color_fond0);
+	border-radius: var(--redondo_gordo);
 }
 .item {
 	display:     flex;
@@ -57,7 +59,7 @@
 	flex-direction: column;
 	width: 100%;
 }
-.item > .vtext.tert { width: 50%; }
+.item > .vtext.tert { width: 25%; }
 .item > img   { height: 2rem; }
 .item:first-child{
 	border-top-left-radius: var(--redondo_gordo);
@@ -67,6 +69,12 @@
 	border-bottom-left-radius: var(--redondo_gordo);
 	border-bottom-right-radius: var(--redondo_gordo);
 }
+.item > a { opacity: 0; }
+.item > * > a { opacity: 0; }
+.item:hover > a { opacity: 1; }
+.item:hover > * > a { opacity: 1; }
+.item:focus-within > a { opacity: 1; }
+.item:focus-within > * > a { opacity: 1; }
 
 
 /**********/
@@ -111,7 +119,7 @@
 }
 .navbar > img { width: 100%; }
 .navbar > button {
-	width: 100%;
+	width: calc(100% - 0.2rem);
 	height: 100%;
 	background-color: var(--color_fond2);
 	font-weight: 400;
@@ -136,6 +144,7 @@
 	background-color: var(--color_eleme);
 	border-inline: 0.2rem solid #0000;
 	border-left: 0.2rem solid #fff;
+	width: calc(100% - 0.4rem);
 }
 .navtitles{
 	display: flex;
@@ -187,13 +196,16 @@
 	width: 100%;
 }
 
+/*********/
+/* OTROS */
+/*********/
 .facha {
 	position: fixed;
 	font-size: 10rem;
 	opacity: 0.14;
 	text-align: left;
 	font-weight: 900;
-	bottom: 0rem;
+	bottom: -1rem;
 	right: -4.2rem;
 	z-index: -5;
 	writing-mode: vertical-rl;
@@ -201,7 +213,6 @@
 	transform: rotate(-180deg);
 	white-space: nowrap;
 }
-
 .mensaje {
 	background-color: #fff;
 	color: #000;

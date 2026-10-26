@@ -1,6 +1,6 @@
-Tareas por hacer en caso de que alguien me quiera ayudar:
-
-- [ ] Hacer sistema de login.
-	- [ ] El sistema de login debería tener Password Hashing
-
-- [ ] Planficar los requisitos del sistema apropiadamente.
+- Los checkeos de los input text deberían estar en una utilidad
+	- Se debería bloquear que los usuarios puedan escribir más de 62 caracteres
+- Intentar añadir sectores
+- Interfaz para añadir roles
+	- Intentar añadir roles
+- Poder buscar empleados y usar los filtros de la barra superior

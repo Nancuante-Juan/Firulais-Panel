@@ -16,6 +16,8 @@ if (SEX::verificar_login()){
 			header('Location: /lista'); break;
 		case '/lista':
 			require "views/usuarios/lista_admin.php"; break;
+		case '/lista_roles':
+			require "views/rol/lista_roles.php"; break;
 		case '/anadir_usuario':
 			require "views/usuarios/crear.php"; break;
 		case '/anadir_rol':
@@ -29,6 +31,10 @@ if (SEX::verificar_login()){
 		case '/TRY_anadir_usuario':
 			require "controllers/usuarios_controller.php";
 			CONT_usu::intentar_crear_usuario();
+			break;
+		case '/TRY_anadir_sector':
+			require "controllers/sectores_controller.php";
+			CONT_sect::intentar_crear_sector();
 			break;
 		default:
 			http_response_code(404);

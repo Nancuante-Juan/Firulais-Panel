@@ -2,30 +2,36 @@
 /* UTILIDADES TIPO TAILWIND */
 /****************************/
 
+/* FLEX */
 .h { display: flex; flex-direction: row; }
 .v { display: flex; flex-direction: column; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espacio_partes);}
+.grid_4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--espacio_partes);}
+.col_exp2 { grid-column: span 2 / span 2 }
 .j_beetw {justify-content: space-between;}
 .j_cen {justify-content: center;}
 .j_end {justify-content: end;}
+.a_cen {align-items: center;}
+
+
+/* MEDIDAS */
 .w_full { width : 100%; }
 .w_75\% { width : 75%; }
 .h_full { height: 100%; }
-
-
-
-.fond1 { background-color: var(--color_fond1); }
-.primario { background-color: var(--color_prima); }
-.col_exp2 { grid-column: span 2 / span 2 }
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espacio_partes);}
-.grid_4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--espacio_partes);}
 .gap_partes{ gap: var(--espacio_partes); }
 .gap_margen{ gap: var(--espacio_margen); }
+
+
+/* COLORES */
+.fond1 { background-color: var(--color_fond1); }
+.primario { background-color: var(--color_prima); }
+.secundario { background-color: var(--color_secun); }
 .texto_peque {font-size: var(--texto_peque);}
 .error { font-weight: 700; color: var(--color_error); }
 .color_min {color: var(--color_text1);}
 
 
-
+/* ICONOS */
 .icon_sobreizq{
 	margin-right: calc((var(--espacio_paddin) * 3 + 1.6rem) * -1);
 	height: 1.6rem;

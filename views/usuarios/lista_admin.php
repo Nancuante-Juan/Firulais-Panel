@@ -40,7 +40,7 @@
 			<div class="content">
 				<div class="h gap_partes">
 					<h1 class="w_full">Empleados</h1>
-					<a href="">Administrar roles</a>
+					<a href="/lista_roles"><img src="assets/icons/permissions.png"> Administrar roles</a>
 				</div>
 
 				<div class="lista">
@@ -48,7 +48,6 @@
 						require_once "controllers/usuarios_controller.php";
 						CONT_usu::listar();
 					?>
-
 				</div>
 
 			</div>

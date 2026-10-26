@@ -8,7 +8,7 @@
 
 	--texto_peque: 0.8rem;
 	--color_prima: #e7211a;
-	--color_secun: ;
+	--color_secun: #e7921a;
 	--color_texto: #ffffff;
 	--color_text1: #9f9b9b;
 	--color_fond0: #221a1b;
@@ -52,6 +52,8 @@ input, select, button, a {
 	padding-right : var(--espacio_paddin_h);
 	border-radius   : var(--redondo_normal);
 	background-color: var(--color_eleme);
+	height: 1.6rem;
+	box-sizing: content-box;
 	white-space: nowrap;
 }
 input:hover, select:hover, button:hover, a:hover { outline-width: var(--borde_hover);  z-index: 3; }
