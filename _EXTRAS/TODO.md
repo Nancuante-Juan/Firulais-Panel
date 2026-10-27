@@ -1,4 +1,3 @@
-- Se deberían poder ver los sectores que no tengan roles
 - Interfaz para añadir roles
 	- Intentar añadir roles
 - Editar usuarios roles y empleados

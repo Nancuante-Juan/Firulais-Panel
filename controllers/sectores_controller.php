@@ -46,8 +46,16 @@ class CONT_sect {
 		$_SESSION["temp_SECubicac"] = "";
 	}
 
-	public static function intentar_crear_usuario():void{
-		CONT_usu::crear_usuario();
-		header('Location: /anadir_usuario');
+	public static function listar(): array {
+		try {
+			$list = MOD_sect::listar();
+			if (empty($list)){
+				$list = [];
+			}
+			return $list;
+		} catch (Exception $e) {
+			$_SESSION["error"] = "ERROR: No se pudo acceder a la DB.<br/>".$e;
+			return [];
+		}
 	}
 }

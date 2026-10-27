@@ -2,8 +2,17 @@
 require_once("core/DB.php");
 class MOD_rol {
 
+
 	public static function listar(): mixed {
-		DB::preparar("SELECT * FROM roles ORDER BY rol_sector, rol_nombre;", "listar_roles");
+		DB::preparar("	SELECT * FROM roles ORDER BY rol_sector, rol_nombre;", "listar_roles");
+		DB::$com->execute();
+		return DB::$com->fetchAll();
+	}
+
+	public static function listar_por_sector(): mixed {
+		DB::preparar("SELECT * FROM roles r 
+					JOIN sectores s ON r.rol_sector = s.sect_id 
+					ORDER BY sect_nombre, rol_nombre;", "listar_roles_y_sectores");
 		DB::$com->execute();
 		return DB::$com->fetchAll();
 	}
