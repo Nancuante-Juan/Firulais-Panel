@@ -1,8 +1,8 @@
 -- RESET
+DROP TABLE sesiones;
 DROP TABLE usuarios;
 DROP TABLE roles;
 DROP TABLE sectores;
-DROP TABLE sesiones;
 
 
 -- INIT

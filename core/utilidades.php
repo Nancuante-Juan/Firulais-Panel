@@ -6,10 +6,92 @@
 class UTIL {
 	private static array $prohibido = ['"', "'", ':', ';'];
 
+
+
+
+	
 	public static function esta_sucio(string $text):bool{
 		foreach(UTIL::$prohibido as $elem) {
 			if (str_contains($text,$elem)) { return true; }
 		}
 		return false;
+	}
+
+
+
+
+
+	public static function revisar_string(string $text, string $tipo, bool $es_necesario = true, int $longitud = 62): bool {
+		if (empty($text)){
+			if (!$es_necesario){
+				return true;
+			}
+
+			$_SESSION["error"] = "ERROR: ingrese ".$tipo.".<br/>";
+			return false;
+		}
+
+		if (UTIL::esta_sucio($text)){
+			$_SESSION["error"] = "ERROR: ".$tipo." contiene carácteres restringidos como: \" ' : ;<br/>"; 
+			return false;
+		}
+
+		if (strlen($text) > $longitud){
+			$_SESSION["error"] = "ERROR: ".$tipo." es demasiado largo, solo se admiten ".$longitud." carácteres.<br/>"; 
+			return false;
+		}
+
+		return true;
+	}
+
+
+
+
+
+	public static function revisar_int (string $text, string $tipo, array $longitud = [], bool $es_necesario = true) {
+		if (empty($text)){
+			if (!$es_necesario){ 
+				return true; 
+			}
+
+			$_SESSION["error"] = "ERROR: ingrese ".$tipo.".<br/>";
+			return false;
+		}
+
+
+		$num = str_replace(".","",$text);
+		$num = str_replace(",","",$num);
+		$num = str_replace("+","",$num);
+
+		if (intval($num) == 0){
+			$_SESSION["error"] .= "ERROR: ".$tipo." no es un número.<br/>";
+			return false;
+		}
+
+		if ($longitud = []){
+			return true;
+		}
+
+		foreach($longitud as $elem){
+			if (strlen((string)$num) == $elem){
+				$_SESSION["error"] .= "ERROR: ".$tipo." no es valido.<br/>";
+				return true;
+			}
+		}
+		return false;
+	}
+
+	public static function corregir_tel (string $text) :int {
+		# se asume que ya se ha verificado que el texto sea un número valido con una longitud valida.
+		$tel = intval($text);
+
+		if (strlen($text) == 6){
+			$tel = 542966 . $tel;
+		}
+		if (strlen($text) == 10){
+			$tel = 54 . $tel;
+		}
+
+		return $tel;
 	}
 }

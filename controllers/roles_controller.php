@@ -10,7 +10,7 @@ class CONT_roles {
 				echo "<option value='".$elem["rol_id"]."'>".$elem["rol_nombre"]."</option>";
 			}
 		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: No se pudo acceder a la DB.".$e;
+			$_SESSION["error"] = "ERROR: No se pudo acceder a la DB.<br/>".$e;
 			return;
 		}
 	}
@@ -19,7 +19,7 @@ class CONT_roles {
 		try {
 			return MOD_rol::listar();
 		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: No se pudo acceder a la DB.".$e;
+			$_SESSION["error"] = "ERROR: No se pudo acceder a la DB.<br/>".$e;
 			return [];
 		}
 	}
@@ -52,7 +52,7 @@ class CONT_roles {
 			}
 			echo "</div></div>";
 		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: No se pudo acceder a la DB.".$e;
+			$_SESSION["error"] = "ERROR: No se pudo acceder a la DB.<br/>".$e;
 			return;
 		}
 	}

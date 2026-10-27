@@ -10,55 +10,40 @@ class CONT_sect {
 				echo "<option value='".$elem["sect_id"]."'>".$elem["sect_nombre"]."</option>";
 			}
 		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: No se pudo acceder a la DB.".$e;
+			$_SESSION["error"] = "ERROR: No se pudo acceder a la DB.<br/>".$e;
 			return;
 		}
 	}
 
 	public static function intentar_crear_sector(): void {
-		$_SESSION["temp_LOGnombre_sector"] = $_POST["nombre_sector"];
-		$_SESSION["temp_LOGubicac_sector"] = $_POST["contrasena_ingresada"];
+		CONT_sect::crear_sector();
+		header('Location: /anadir_sector');	
+	}
 
+	public static function crear_sector(){
+		$_SESSION["temp_SECnombre"] = $_POST["nombre_sector"];
+		$_SESSION["temp_SECubicac"] = $_POST["ubicacion"];
 
-		if (empty($_POST["nombre_ingresado"])){
-			$_SESSION["error"] = "ERROR: Ingrese un nombre de usuario."; return;
-		}
-		if (empty($_POST["contrasena_ingresada"])){
-			$_SESSION["error"] = "ERROR: Ingrese una contraseña."; return;
-		}
-		if (UTIL::esta_sucio($_POST["nombre_ingresado"])){
-			$_SESSION["error"] = "ERROR: El nombre contiene carácteres restringidos como: \" ' : ;"; return;
-		}
-		if (UTIL::esta_sucio($_POST["nomb_comp"])){
-			$_SESSION["error"] = "ERROR: El nombre completo contiene carácteres restringidos como: \" ' : ;"; return;
-		}
+		$_SESSION["error"] = "";
+		UTIL::revisar_string($_POST["nombre_sector"], "el nombre");
+		UTIL::revisar_string($_POST["ubicacion"], "la ubicación", false);
+
+		if ($_SESSION["error"] != "") { return; }
 
 		try {
-			MOD_usu::anadir(
-				$_POST["nombre_ingresado"],
-				password_hash($_POST['contrasena_ingresada'], PASSWORD_BCRYPT),
-				$_POST["rol"],
-				$_POST["nomb_comp"],
-				$_POST["dni"],
-				$_POST["cuil"],
-				$_POST["telef"],
-				$_POST["correo"],
+			MOD_sect::anadir(
+				$_POST["nombre_sector"],
+				$_POST["ubicacion"]
 			);
-			$_SESSION["error"] = "Se ha añadido el usuario correctamente :D";
+			$_SESSION["error"] = "Se ha añadido el sector correctamente :D";
 		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: No se pudo acceder a la DB.".$e;
+			$_SESSION["error"] = "ERROR: No se pudo acceder a la DB.<br/>".$e;
 		}
 	}
 
 	public static function borrar_intentos_anteriores():void{
-		$_SESSION["temp_LOGnombre"] = "";
-		$_SESSION["temp_LOGcontra"] = "";
-		$_SESSION["temp_LOGnom_co"] = "";
-		$_SESSION["temp_LOGrol"]    = "";
-		$_SESSION["temp_LOGdni"]    = "";
-		$_SESSION["temp_LOGcuil"]   = "";
-		$_SESSION["temp_LOGtelef"]  = "";
-		$_SESSION["temp_LOGcorreo"] = "";
+		$_SESSION["temp_SECnombre"] = "";
+		$_SESSION["temp_SECubicac"] = "";
 	}
 
 	public static function intentar_crear_usuario():void{

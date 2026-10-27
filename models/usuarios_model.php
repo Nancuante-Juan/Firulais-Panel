@@ -3,13 +3,13 @@ require_once("core/DB.php");
 class MOD_usu {
 
 	public static function listar(): mixed {
-		DB::preparar("SELECT * FROM usuarios u JOIN roles r ON u.USU_rol = r.ROL_id JOIN sectores s ON r.ROL_sector = s.SECT_id ORDER BY USU_rol;", "listar");
+		DB::preparar("SELECT * FROM usuarios u JOIN roles r ON u.USU_rol = r.ROL_id JOIN sectores s ON r.ROL_sector = s.SECT_id ORDER BY USU_rol;", "listar_usuarios");
 		DB::$com->execute();
 		return DB::$com->fetchAll();
 	}
 
 	public static function anadir(string $nomb, string $contra, string $rol, string $nomb_comp, int $dni, int $cuil, int $tel, string $correo) : void{
-		DB::preparar("INSERT INTO usuarios VALUES (DEFAULT, :nomb, :contra, :rol, :nomb_comp, :dni, :cuil, :tel, :correo);", "anadir");
+		DB::preparar("INSERT INTO usuarios VALUES (DEFAULT, :nomb, :contra, :rol, :nomb_comp, :dni, :cuil, :tel, :correo);", "anadir_usuarios");
 		DB::$com->bindParam(':nomb',     $nomb);
 		DB::$com->bindParam(':contra',   $contra);
 		DB::$com->bindParam(':rol',      $rol);
@@ -31,7 +31,7 @@ class MOD_usu {
 			USU_cuil   = :cuil,
 			USU_tel    = :tel,
 			USU_correo = :correo, 
-			WHERE USU_id = :id ;", "modificar");
+			WHERE USU_id = :id ;", "modificar_usuarios");
 		DB::$com->bindParam(':id', $id);
 		DB::$com->bindParam(':nomb',     $nomb);
 		DB::$com->bindParam(':contra',   $contra);

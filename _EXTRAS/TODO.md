@@ -1,6 +1,5 @@
-- Los checkeos de los input text deberían estar en una utilidad
-	- Se debería bloquear que los usuarios puedan escribir más de 62 caracteres
-- Intentar añadir sectores
+- Se deberían poder ver los sectores que no tengan roles
 - Interfaz para añadir roles
 	- Intentar añadir roles
+- Editar usuarios roles y empleados
 - Poder buscar empleados y usar los filtros de la barra superior

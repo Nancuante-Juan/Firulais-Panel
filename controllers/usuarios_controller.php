@@ -6,15 +6,8 @@ class CONT_usu {
 	private static function comprobar():void{
 		$_SESSION["temp_LOGnombre"] = $_POST["nombre_ingresado"];
 
-		if (empty($_POST["nombre_ingresado"])){
-			$_SESSION["error"] = "ERROR: Ingrese un nombre de usuario."; return;
-		}
-		if (empty($_POST["contrasena_ingresada"])){
-			$_SESSION["error"] = "ERROR: Ingrese una contraseña."; return;
-		}
-		if (UTIL::esta_sucio($_POST["nombre_ingresado"])){
-			$_SESSION["error"] = "ERROR: El nombre contiene carácteres restringidos como: \" ' : ;"; return;
-		}
+		if (!UTIL::revisar_string($_POST["nombre_ingresado"], "el nombre de usuario")){ return; }
+		if (!UTIL::revisar_string($_POST["contrasena_ingresada"], "la contraseña")){ return; }
 
 		try {
 			$resul = MOD_usu::usuario_especifico($_POST["nombre_ingresado"]);
@@ -32,7 +25,7 @@ class CONT_usu {
 			SEX::establecer($resul["usu_id"]);
 
 		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: No se pudo acceder a la DB.".$e;
+			$_SESSION["error"] = "ERROR: No se pudo acceder a la DB.<br/>".$e;
 		}
 	}
 
@@ -42,6 +35,7 @@ class CONT_usu {
 	}
 
 	public static function crear_usuario(): void {
+		$_SESSION["error"] = "";
 		$_SESSION["temp_LOGnombre"] = $_POST["nombre_ingresado"];
 		$_SESSION["temp_LOGcontra"] = $_POST["contrasena_ingresada"];
 		$_SESSION["temp_LOGnom_co"] = $_POST["nomb_comp"];
@@ -52,42 +46,18 @@ class CONT_usu {
 		$_SESSION["temp_LOGcorreo"] = $_POST["correo"];
 
 
-		if (empty($_POST["nombre_ingresado"])){
-			$_SESSION["error"] = "ERROR: Ingrese un nombre de usuario."; return;
-		}
-		if (empty($_POST["contrasena_ingresada"])){
-			$_SESSION["error"] = "ERROR: Ingrese una contraseña."; return;
-		}
-		if (empty($_POST["nomb_comp"])){
-			$_SESSION["error"] = "ERROR: Ingrese el nombre completo del usuario."; return;
-		}
-		if (empty($_POST["rol"])){
-			$_SESSION["error"] = "ERROR: Dele un rol al usuario."; return;
-		}
-		if (empty($_POST["dni"])){
-			$_SESSION["error"] = "ERROR: Ingrese el DNI del usuario."; return;
-		}
-		if (empty($_POST["cuil"])){
-			$_SESSION["error"] = "ERROR: Ingrese el CUIL del usuario."; return;
-		}
-		if (UTIL::esta_sucio($_POST["nombre_ingresado"])){
-			$_SESSION["error"] = "ERROR: El nombre contiene carácteres restringidos como: \" ' : ;"; return;
-		}
-		if (UTIL::esta_sucio($_POST["nomb_comp"])){
-			$_SESSION["error"] = "ERROR: El nombre completo contiene carácteres restringidos como: \" ' : ;"; return;
-		}
-		if (UTIL::esta_sucio($_POST["correo"])){
-			$_SESSION["error"] = "ERROR: El correo contiene carácteres restringidos como: \" ' : ;"; return;
-		}
-		if (intval(str_replace(".","",$_POST["dni"])) == 0){
-			$_SESSION["error"] = "ERROR: El DNI ingresado no es un número"; return;
-		}
-		if (intval(str_replace(".","",$_POST["cuil"])) == 0){
-			$_SESSION["error"] = "ERROR: El CUIL ingresado no es un número"; return;
-		}
-		if (intval(str_replace(".","",$_POST["telef"])) == 0){
-			$_SESSION["error"] = "ERROR: El teléfono ingresado no es un número"; return;
-		}
+		UTIL::revisar_string($_POST["nombre_ingresado"], "el nombre de usuario");
+		UTIL::revisar_string($_POST["contrasena_ingresada"], "la contraseña");
+		UTIL::revisar_string($_POST["nomb_comp"], "el nombre completo");
+		UTIL::revisar_string($_POST["correo"], "el correo", false, 255);
+
+		if (empty($_POST["rol"])){ $_SESSION["error"] .= "ERROR: dele un rol al usuario.<br/>"; }
+		UTIL::revisar_int($_POST["dni"], "el DNI", [8]);
+		UTIL::revisar_int($_POST["cuil"], "el CUIL", [11]);
+		UTIL::revisar_int($_POST["telef"], "el teléfono", [6,10,11,12,13,14], false);
+		$telefono = UTIL::corregir_tel($_POST["telef"]);
+
+		if ($_SESSION["error"] != "") { return; }
 
 		try {
 			MOD_usu::anadir(
@@ -97,12 +67,12 @@ class CONT_usu {
 				$_POST["nomb_comp"],
 				$_POST["dni"],
 				$_POST["cuil"],
-				$_POST["telef"],
+				$telefono,
 				$_POST["correo"],
 			);
 			$_SESSION["error"] = "Se ha añadido el usuario correctamente :D";
 		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: No se pudo acceder a la DB.".$e;
+			$_SESSION["error"] = "ERROR: No se pudo acceder a la DB.<br/>".$e;
 		}
 	}
 
@@ -137,14 +107,14 @@ class CONT_usu {
 						<div class='texto_peque color_min'>".$elem["sect_nombre"]."</div>
 					</div>
 					<div class='grupo h'>
-						<a href='tel:+".$elem["usu_tel"]."'><img src='assets/icons/call.png'></a>
-						<a href='mailto:".$elem["usu_correo"]."'><img src='assets/icons/mail.png'></a>
+						<a href='tel:+".$elem["usu_tel"]."' title='+".$elem["usu_tel"]."'><img src='assets/icons/call.png'></a>
+						<a href='mailto:".$elem["usu_correo"]."' title='".$elem["usu_correo"]."'><img src='assets/icons/mail.png'></a>
 					</div>
 					<a><img src='assets/icons/edit.png'></a>
 				</div>";
 			}
 		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: No se pudo acceder a la DB.".$e;
+			$_SESSION["error"] = "ERROR: No se pudo acceder a la DB.<br/>".$e;
 			return;
 		}
 	}

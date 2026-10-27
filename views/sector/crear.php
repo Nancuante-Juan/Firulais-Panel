@@ -1,5 +1,9 @@
 <?php
-include_once("core/walls.php");
+include_once "core/walls.php";
+require_once "controllers/sectores_controller.php";
+if (str_contains($_SESSION["error"], "correctamente")){
+	CONT_sect::borrar_intentos_anteriores();
+}
 ?>
 <!DOCTYPE html>
 <html>
@@ -20,15 +24,17 @@ include_once("core/walls.php");
 	<div class="v gap_partes">
 		<div class="v">
 			<label for="nombre_sector">Nombre:</label>
-			<input id="nombre_sector" name="nombre_sector" type="text" required>
+			<input id="nombre_sector" name="nombre_sector" type="text" value="<?=  $_SESSION["temp_SECnombre"]?>" required>
 		</div>
 		<div class="v">
 			<label for="ubicacion">Ubicación:</label>
-			<input id="ubicacion" name="ubicacion" type="text" required>
+			<input id="ubicacion" name="ubicacion" type="text" value="<?=  $_SESSION["temp_SECubicac"]?>" required>
 		</div>
 	</div>
 	<button type="submit" class="primario">Añadir</button>
+	<div class="facha">Añadir sector</div>
 </form>
 </div>
+<?= include("views/mensaje.php") ?>
 </body>
 </html>
