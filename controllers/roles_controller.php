@@ -83,4 +83,36 @@ class CONT_roles {
 			return;
 		}
 	}
+
+	private static function crear():void{
+		$_SESSION["error"] = "";
+		$_SESSION["temp_ROLnombre"] = $_POST["nombre_rol"];
+		$_SESSION["temp_ROLsector"] = $_POST["sector_rol"];
+
+		UTIL::revisar_string($_POST["nombre_rol"], "el nombre");
+		UTIL::revisar_int($_POST["sector_rol"], "el sector");
+
+		if ($_SESSION["error"] != "") { return; }
+
+		try {
+			MOD_rol::anadir(
+				$_POST["nombre_rol"],
+				$_POST["sector_rol"]
+			);
+			$_SESSION["error"] = "Se ha añadido el rol correctamente :D";
+		} catch (Exception $e) {
+			$_SESSION["error"] = "ERROR: No se pudo acceder a la DB.<br/>".$e;
+		}
+	}
+
+	
+	public static function borrar_intentos_anteriores():void{
+		$_SESSION["temp_ROLnombre"] = "";
+		$_SESSION["temp_ROLsector"] = "";
+	}
+
+	public static function intentar_crear_rol():void{
+		CONT_roles::crear();
+		header('Location: /anadir_rol');
+	}
 }

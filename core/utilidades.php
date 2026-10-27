@@ -21,7 +21,7 @@ class UTIL {
 
 
 
-	public static function revisar_string(string $text, string $tipo, bool $es_necesario = true, int $longitud = 62): bool {
+	public static function revisar_string(mixed $text, string $tipo, bool $es_necesario = true, int $longitud = 62): bool {
 		if (empty($text)){
 			if (!$es_necesario){
 				return true;
@@ -48,7 +48,7 @@ class UTIL {
 
 
 
-	public static function revisar_int (string $text, string $tipo, array $longitud = [], bool $es_necesario = true) {
+	public static function revisar_int (mixed $text, string $tipo, array $longitud = [], bool $es_necesario = true) {
 		if (empty($text)){
 			if (!$es_necesario){ 
 				return true; 

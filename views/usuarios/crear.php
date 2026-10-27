@@ -105,7 +105,7 @@ if (str_contains($_SESSION["error"],"correctamente")){
 		</div>
 	</div>
 	<button type="submit" class="primario">Añadir</button>
-	<div class="facha">Añadir usuario</div>
+	<div class="facha">Añadir rol</div>
 </form>
 </div>
 <?= include("views/mensaje.php") ?>

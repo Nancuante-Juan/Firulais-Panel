@@ -36,6 +36,10 @@ if (SEX::verificar_login()){
 			require "controllers/sectores_controller.php";
 			CONT_sect::intentar_crear_sector();
 			break;
+		case '/TRY_anadir_rol':
+			require "controllers/roles_controller.php";
+			CONT_roles::intentar_crear_rol();
+			break;
 		default:
 			http_response_code(404);
 			$_SESSION["error"] =  "ERROR 404: La página solicitada no existe.";

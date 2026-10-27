@@ -2,7 +2,6 @@
 require_once("core/DB.php");
 class MOD_rol {
 
-
 	public static function listar(): mixed {
 		DB::preparar("	SELECT * FROM roles ORDER BY rol_sector, rol_nombre;", "listar_roles");
 		DB::$com->execute();
@@ -15,6 +14,13 @@ class MOD_rol {
 					ORDER BY sect_nombre, rol_nombre;", "listar_roles_y_sectores");
 		DB::$com->execute();
 		return DB::$com->fetchAll();
+	}
+
+	public static function anadir(string $nombre, int $sector){
+		DB::preparar("INSERT INTO roles VALUES (DEFAULT, :nomb, :sect);", "anadir_rol");
+		DB::$com->bindParam(':nomb', $nombre);
+		DB::$com->bindParam(':sect', $sector);
+		DB::$com->execute();
 	}
 
 }

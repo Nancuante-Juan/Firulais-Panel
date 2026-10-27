@@ -29,12 +29,16 @@ class CONT_usu {
 		}
 	}
 
+
+
 	public static function intentar_iniciar():void {
 		CONT_usu::comprobar();
 		header('Location: /');
 	}
 
-	public static function crear_usuario(): void {
+
+
+	private static function crear(): void {
 		$_SESSION["error"] = "";
 		$_SESSION["temp_LOGnombre"] = $_POST["nombre_ingresado"];
 		$_SESSION["temp_LOGcontra"] = $_POST["contrasena_ingresada"];
@@ -49,7 +53,7 @@ class CONT_usu {
 		UTIL::revisar_string($_POST["nombre_ingresado"], "el nombre de usuario");
 		UTIL::revisar_string($_POST["contrasena_ingresada"], "la contraseña");
 		UTIL::revisar_string($_POST["nomb_comp"], "el nombre completo");
-		UTIL::revisar_string($_POST["correo"], "el correo", false, 255);
+		UTIL::revisar_string($_POST["correo"], "el correo", false, 254);
 
 		if (empty($_POST["rol"])){ $_SESSION["error"] .= "ERROR: dele un rol al usuario.<br/>"; }
 		UTIL::revisar_int($_POST["dni"], "el DNI", [8]);
@@ -76,6 +80,8 @@ class CONT_usu {
 		}
 	}
 
+
+
 	public static function borrar_intentos_anteriores():void{
 		$_SESSION["temp_LOGnombre"] = "";
 		$_SESSION["temp_LOGcontra"] = "";
@@ -87,11 +93,15 @@ class CONT_usu {
 		$_SESSION["temp_LOGcorreo"] = "";
 	}
 
+
+
 	public static function intentar_crear_usuario():void{
-		CONT_usu::crear_usuario();
+		CONT_usu::crear();
 		header('Location: /anadir_usuario');
 	}
 
+
+	
 	public static function listar(): void{
 		try {
 			$lista = MOD_usu::listar();

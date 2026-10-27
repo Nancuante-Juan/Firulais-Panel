@@ -16,11 +16,11 @@ class CONT_sect {
 	}
 
 	public static function intentar_crear_sector(): void {
-		CONT_sect::crear_sector();
+		CONT_sect::crear();
 		header('Location: /anadir_sector');	
 	}
 
-	public static function crear_sector(){
+	private static function crear(){
 		$_SESSION["temp_SECnombre"] = $_POST["nombre_sector"];
 		$_SESSION["temp_SECubicac"] = $_POST["ubicacion"];
 

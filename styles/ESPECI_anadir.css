@@ -36,6 +36,10 @@ body {
 	max-width : 20rem;
 }
 
+.pantalla.p_rol{
+	max-width : 40rem;
+}
+
 .cerrar_btn{
 	margin: -0.4rem;
 	width : 2rem;
