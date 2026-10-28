@@ -1,5 +1,5 @@
 <?php
-$URI = $_SERVER['REQUEST_URI'];
+$URI = explode("?", $_SERVER['REQUEST_URI'])[0];
 if ($URI == "/php"){
 	phpinfo(); #NOTA: Borrar antes de mandar al profe
 	return;

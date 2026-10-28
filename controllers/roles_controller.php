@@ -46,7 +46,7 @@ class CONT_roles {
 							<h2>".$elem["sect_nombre"]."</h2>
 							<div class='color_min texto_peque'>".$elem["sect_ubicac"]."</div>
 						</div>
-						<a><img src='assets/icons/edit.png'></a>
+						<a href='anadir_sector?e=".$elem["sect_id"]."'><img src='assets/icons/edit.png'></a>
 					</div>
 					<div class='lista'>";
 					$sectores_ya_mostrados[] = ($elem["sect_id"]);
@@ -58,7 +58,7 @@ class CONT_roles {
 					<div class='vtext'>
 						<div>".$elem["rol_nombre"]."</div>
 					</div>
-					<a><img src='assets/icons/edit.png'></a>
+					<a href='anadir_rol?e=".$elem["rol_id"]."'><img src='assets/icons/edit.png'></a>
 				</div>";
 			}
 			echo "</div></div>";
@@ -75,7 +75,7 @@ class CONT_roles {
 						<h2>".$elem["sect_nombre"]."</h2>
 						<div class='color_min texto_peque'>".$elem["sect_ubicac"]."</div>
 					</div>
-					<a><img src='assets/icons/edit.png'></a>
+					<a href='anadir_sector?e=".$elem["sect_id"]."'><img src='assets/icons/edit.png'></a>
 				</div>";
 			}
 		} catch (Exception $e) {

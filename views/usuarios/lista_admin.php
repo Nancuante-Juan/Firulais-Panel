@@ -36,7 +36,7 @@
 		</div>
 		<div class="view">
 			<div class="content">
-				<div class="h gap_partes">
+				<div class="h gap_partes a_cen">
 					<h1 class="w_full">Empleados</h1>
 					<a href="/lista_roles"><img src="assets/icons/permissions.png"> Administrar roles y sectores</a>
 				</div>

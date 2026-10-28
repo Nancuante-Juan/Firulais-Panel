@@ -37,7 +37,7 @@
 		</div>
 		<div class="view">
 			<div class="content">
-				<div class="h gap_partes">
+				<div class="h gap_partes a_cen">
 					<h1 class="w_full">Sectores y roles</h1>
 					<a href="/lista"><img src="assets/icons/people.png">Volver a empleados</a>
 				</div>

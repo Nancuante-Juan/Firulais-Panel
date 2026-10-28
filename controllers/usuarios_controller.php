@@ -162,7 +162,7 @@ class CONT_usu {
 						<a href='tel:+".$elem["usu_tel"]."' title='+".$elem["usu_tel"]."'><img src='assets/icons/call.png'></a>
 						<a href='mailto:".$elem["usu_correo"]."' title='".$elem["usu_correo"]."'><img src='assets/icons/mail.png'></a>
 					</div>
-					<a><img src='assets/icons/edit.png'></a>
+					<a href='anadir_usuario?e=".$elem["usu_id"]."'><img src='assets/icons/edit.png'></a>
 				</div>";
 			}
 			
