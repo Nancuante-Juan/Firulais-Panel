@@ -135,3 +135,7 @@ where the file name for the source file must be available on the machine running
 San Francisco    46    50    0.25    1994-11-27
 San Francisco    43    57    0.0    1994-11-29
 Hayward    37    54    \N    1994-11-29
+
+
+# para hacer llamadas
+https://sebhastian.com/call-php-function-from-javascript/
