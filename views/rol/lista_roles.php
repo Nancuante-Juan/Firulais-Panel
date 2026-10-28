@@ -11,7 +11,6 @@
 		<div class="navbar">
 			<img src="assets/FP_Icon.svg" alt="FP">
 			<button class="nav_seleccionado"><img src="assets/icons/people.png" alt="Empleados"></button>
-			<button><img src="assets/icons/chat.png" alt="Chat"></button>
 			<button><img src="assets/icons/todo.png" alt="Quehaceres"></button>
 			<button><img src="assets/icons/stats.png" alt="Estadísticas"></button>
 			<button><img src="assets/icons/settings.png" alt="Configuración"></button>
@@ -20,7 +19,6 @@
 			<div class="navtitles">
 				<div class="logo">Firulais Panel</div>
 				<div>Empleados</div>
-				<div>Chat</div>
 				<div>Quehaceres</div>
 				<div>Estadisticas</div>
 				<div>Configuración</div>

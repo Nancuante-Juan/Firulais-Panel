@@ -1,4 +1,3 @@
-- Los usuarios se deberían agrupar por sector
 - No se debería poder crear un usuario con un nombre ya existente
 - Editar usuarios, roles y empleados
 	- poder borrarlos

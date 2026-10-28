@@ -11,7 +11,6 @@
 		<div class="navbar">
 			<img src="assets/FP_Icon.svg" alt="FP">
 			<button class="nav_seleccionado"><img src="assets/icons/people.png" alt="Empleados"></button>
-			<button><img src="assets/icons/chat.png" alt="Chat"></button>
 			<button><img src="assets/icons/todo.png" alt="Quehaceres"></button>
 			<button><img src="assets/icons/stats.png" alt="Estadísticas"></button>
 			<button><img src="assets/icons/settings.png" alt="Configuración"></button>
@@ -20,7 +19,6 @@
 			<div class="navtitles">
 				<div class="logo">Firulais Panel</div>
 				<div>Empleados</div>
-				<div>Chat</div>
 				<div>Quehaceres</div>
 				<div>Estadisticas</div>
 				<div>Configuración</div>
@@ -40,15 +38,13 @@
 			<div class="content">
 				<div class="h gap_partes">
 					<h1 class="w_full">Empleados</h1>
-					<a href="/lista_roles"><img src="assets/icons/permissions.png"> Administrar roles</a>
+					<a href="/lista_roles"><img src="assets/icons/permissions.png"> Administrar roles y sectores</a>
 				</div>
 
-				<div class="lista">
-					<?php 
-						require_once "controllers/usuarios_controller.php";
-						CONT_usu::listar();
-					?>
-				</div>
+				<?php 
+					require_once "controllers/usuarios_controller.php";
+					CONT_usu::listar_por_sector_en_lista();
+				?>
 
 			</div>
 		</div>
