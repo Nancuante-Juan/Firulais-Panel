@@ -8,7 +8,10 @@
 		$color = " error";
 	}
 ?>
+
 <div class="mensaje <?= $color ?>">
 	<?= $_SESSION["error"] ?>
 </div>
-<?php return; ?>
+
+<?php 	
+	$_SESSION["error"] =  "";

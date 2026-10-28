@@ -54,5 +54,6 @@
 	</div>
 </div>
 <div class="facha">Sectores y roles</div>
+<?php include("views/mensaje.php"); ?>
 </body>
 </html>

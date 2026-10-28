@@ -33,9 +33,6 @@ include_once("core/walls.php");
 		</form>
 	</div>
 	<div class="facha">Inicia sesión</div>
-	<?= include("views/mensaje.php") ?>
+	<?php include("views/mensaje.php"); ?>
 </body>
 </html>
-
-<?php
-$_SESSION["error"] =  "";

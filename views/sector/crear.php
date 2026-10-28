@@ -35,6 +35,6 @@ if (str_contains($_SESSION["error"], "correctamente")){
 	<div class="facha">Añadir sector</div>
 </form>
 </div>
-<?= include("views/mensaje.php") ?>
+<?php include("views/mensaje.php"); ?>
 </body>
 </html>

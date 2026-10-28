@@ -55,7 +55,7 @@ if (str_contains($_SESSION["error"], "correctamente")){
 	<div class="facha">Añadir rol</div>
 </form>
 </div>
-<?= include("views/mensaje.php") ?>
+<?php include("views/mensaje.php"); ?>
 <script>
 sector_select = document.getElementById("sector");
 sector_select.addEventListener("input",sector_selected);

@@ -8,16 +8,12 @@ class UTIL {
 
 
 
-
-	
 	public static function esta_sucio(string $text):bool{
 		foreach(UTIL::$prohibido as $elem) {
 			if (str_contains($text,$elem)) { return true; }
 		}
 		return false;
 	}
-
-
 
 
 
@@ -43,8 +39,6 @@ class UTIL {
 
 		return true;
 	}
-
-
 
 
 
@@ -80,6 +74,8 @@ class UTIL {
 		}
 		return false;
 	}
+
+
 
 	public static function corregir_tel (string $text) :int {
 		# se asume que ya se ha verificado que el texto sea un número valido con una longitud valida.

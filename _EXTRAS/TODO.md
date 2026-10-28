@@ -1,4 +1,3 @@
-- Los mensajes de error deberían separarse por página.
 - Editar usuarios roles y empleados
 	- Reescribir por completo la forma en que se almacenan los datos temporales a JavaScript
 - Poder buscar empleados y usar los filtros de la barra superior

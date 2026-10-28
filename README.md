@@ -26,7 +26,7 @@ git clone https://github.com/Carcamo-y-asociados/Firulais-Panel.git
 ## Como correrse bien rico:
 Descarguen php y postgre: No tengo ni puta idea de como funciona esa mierda en Windows pero asumo que
 ```
-winget install php postgresql
+winget search php postgresql
 ```
 
 El proyecto esta pensado para PHP 8.5 y Postgre 18.6, pero tal vez corra en otras versiones yo que sé, pero en el servidor esas deberían ser las versiones intaladas. Al hacer los servidores acuerdense de documentar TODO, y hacerlo en un formato similar al que yo use.

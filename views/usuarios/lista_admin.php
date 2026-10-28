@@ -55,5 +55,6 @@
 	</div>
 </div>
 <div class="facha">Empleados</div>
+<?php include("views/mensaje.php"); ?>
 </body>
 </html>

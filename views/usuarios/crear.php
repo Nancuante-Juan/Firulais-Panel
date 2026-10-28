@@ -108,7 +108,7 @@ if (str_contains($_SESSION["error"],"correctamente")){
 	<div class="facha">Añadir rol</div>
 </form>
 </div>
-<?= include("views/mensaje.php") ?>
+<?php include("views/mensaje.php"); ?>
 
 <script src="scripts/gen_login.js"></script>
 <script src="scripts/login_redir.js"></script>
