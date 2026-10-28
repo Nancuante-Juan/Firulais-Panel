@@ -33,10 +33,10 @@ class CONT_roles {
 		try {
 			$sectores_ya_mostrados = [];
 			$lista = MOD_rol::listar_por_sector();
-			$prev_sector = "";
+			$prev_sector = -1;
 			foreach ($lista as $elem){
-				if ($prev_sector != $elem["sect_nombre"]){
-					if ($prev_sector != ""){
+				if ($prev_sector != $elem["sect_id"]){
+					if ($prev_sector != -1){
 						echo "</div></div>";
 					}
 					echo "
@@ -49,8 +49,8 @@ class CONT_roles {
 						<a><img src='assets/icons/edit.png'></a>
 					</div>
 					<div class='lista'>";
-					$sectores_ya_mostrados[] = ($elem["sect_nombre"]);
-					$prev_sector = $elem["sect_nombre"];
+					$sectores_ya_mostrados[] = ($elem["sect_id"]);
+					$prev_sector = $elem["sect_id"];
 				}
 
 				echo "
@@ -67,7 +67,7 @@ class CONT_roles {
 			# SECTORES SIN MOSTRAR
 			$lista_sectores = CONT_sect::listar();
 			foreach ($lista_sectores as $elem){
-				if (in_array($elem["sect_nombre"], $sectores_ya_mostrados)) { continue; }
+				if (in_array($elem["sect_id"], $sectores_ya_mostrados)) { continue; }
 
 				echo "
 				<div class='h gap_partes a_cen'>
