@@ -24,7 +24,7 @@ if (str_contains($_SESSION["error"], "correctamente")){
 	<div class="v gap_partes">
 		<div class="v">
 			<label for="nombre_sector">Nombre:</label>
-			<input id="nombre_sector" name="nombre_sector" type="text" value="<?=  $_SESSION["temp_SECnombre"]?>" required>
+			<input id="nombre_sector" name="nombre_sector" type="text" value="<?=  $_SESSION["temp_SECnombre"]?>" autofocus required>
 		</div>
 		<div class="v">
 			<label for="ubicacion">Ubicación:</label>

@@ -28,11 +28,11 @@ if (str_contains($_SESSION["error"], "correctamente")){
 			<div class="h gap_partes">
 				<div class="v w_full">
 					<label for="nombre_rol">Nombre:</label>
-					<input id="nombre_rol" name="nombre_rol" type="text" value="<?= $_SESSION["temp_ROlnombre"]?>" required>
+					<input id="nombre_rol" name="nombre_rol" type="text" value="<?= $_SESSION["temp_ROlnombre"]?>" autofocus required>
 				</div>
 				<div class="v w_full">
 					<label for="sector_rol">Sector:</label>
-					<select name="sector_rol" id="sector_rol" value="<?= $_SESSION["temp_ROLsector"]?>" autofocus>
+					<select name="sector_rol" id="sector_rol" value="<?= $_SESSION["temp_ROLsector"]?>" required>
 						<option value="">---Selecciona una opción---</option>
 						<?php 
 							CONT_sect::listar_como_opciones();
