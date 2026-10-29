@@ -4,6 +4,12 @@ require_once "controllers/sectores_controller.php";
 require_once "controllers/usuarios_controller.php";
 require_once "controllers/roles_controller.php";
 
+$e_id = -99;
+$editando = isset($_GET["e"]);
+if ($editando){
+	$e_id = $_GET["e"];
+} 
+
 if (str_contains($_SESSION["error"],"correctamente")){
 	CONT_usu::borrar_intentos_anteriores();
 }
@@ -21,7 +27,7 @@ if (str_contains($_SESSION["error"],"correctamente")){
 <div class="filtro">
 <form action="TRY_anadir_usuario" method="post" class="pantalla">
 	<div class="h j_beetw">
-		<h1>Añadir usuario</h1>
+		<h1><?= $editando ? "Modificar usuario" : "Añadir usuario"?></h1>
 		<a href="/" class="cerrar_btn"><img src="assets/icons/close.png" alt="X Cerrar"></a>
 	</div>
 	<div class="h gap_margen">
@@ -105,7 +111,7 @@ if (str_contains($_SESSION["error"],"correctamente")){
 		</div>
 	</div>
 	<button type="submit" class="primario">Añadir</button>
-	<div class="facha">Añadir rol</div>
+	<div class="facha"><?= $editando ? "Modificar usuario" : "Añadir usuario"?></div>
 </form>
 </div>
 <?php include("views/mensaje.php"); ?>

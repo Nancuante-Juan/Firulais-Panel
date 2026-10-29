@@ -11,7 +11,7 @@ class CONT_roles {
 				echo "<option value='".$elem["rol_id"]."'>".$elem["rol_nombre"]."</option>";
 			}
 		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: No se pudo acceder a la DB.<br/>".$e;
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
 			return;
 		}
 	}
@@ -24,7 +24,7 @@ class CONT_roles {
 			}
 			return $list;
 		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: No se pudo acceder a la DB.<br/>".$e;
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
 			return [];
 		}
 	}
@@ -79,7 +79,7 @@ class CONT_roles {
 				</div>";
 			}
 		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: No se pudo acceder a la DB.<br/>".$e;
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
 			return;
 		}
 	}
@@ -94,6 +94,14 @@ class CONT_roles {
 
 		if ($_SESSION["error"] != "") { return; }
 
+		#revisar si el rol ya existe
+		$resul = MOD_rol::rol_especifico($_POST["nombre_rol"]);
+		if (!empty($resul)){
+			$_SESSION["error"] = "ERROR: el rol ya existe.";
+			return;
+		}
+
+
 		try {
 			MOD_rol::anadir(
 				$_POST["nombre_rol"],
@@ -101,7 +109,7 @@ class CONT_roles {
 			);
 			$_SESSION["error"] = "Se ha añadido el rol correctamente :D";
 		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: No se pudo acceder a la DB.<br/>".$e;
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
 		}
 	}
 

@@ -10,7 +10,7 @@ class CONT_sect {
 				echo "<option value='".$elem["sect_id"]."'>".$elem["sect_nombre"]."</option>";
 			}
 		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: No se pudo acceder a la DB.<br/>".$e;
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
 			return;
 		}
 	}
@@ -30,6 +30,14 @@ class CONT_sect {
 
 		if ($_SESSION["error"] != "") { return; }
 
+		#verificar si el sector ya existe
+		$resul = MOD_sect::sector_especifico($_POST["nombre_sector"]);
+		if (!empty($resul)){
+			$_SESSION["error"] = "ERROR: el sector ya existe.";
+			return;
+		}
+
+
 		try {
 			MOD_sect::anadir(
 				$_POST["nombre_sector"],
@@ -37,7 +45,7 @@ class CONT_sect {
 			);
 			$_SESSION["error"] = "Se ha añadido el sector correctamente :D";
 		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: No se pudo acceder a la DB.<br/>".$e;
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
 		}
 	}
 
@@ -54,7 +62,7 @@ class CONT_sect {
 			}
 			return $list;
 		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: No se pudo acceder a la DB.<br/>".$e;
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
 			return [];
 		}
 	}

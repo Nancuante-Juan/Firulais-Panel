@@ -23,4 +23,11 @@ class MOD_rol {
 		DB::$com->execute();
 	}
 
+	public static function rol_especifico(string $nombre): mixed{
+		DB::preparar("SELECT * FROM roles WHERE ROL_nombre = :nombre LIMIT 1;", "rol_espec");
+		DB::$com->bindParam(':nombre', $nombre);
+		DB::$com->execute();
+		return DB::$com->fetch();
+	}
+
 }

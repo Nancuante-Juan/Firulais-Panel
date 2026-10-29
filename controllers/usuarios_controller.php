@@ -13,19 +13,19 @@ class CONT_usu {
 			$resul = MOD_usu::usuario_especifico($_POST["nombre_ingresado"]);
 			
 			if (empty($resul)){
-				$_SESSION["error"] = "ERROR: El usuario no existe.";
+				$_SESSION["error"] = "ERROR: el usuario no existe.";
 				return;
 			} 
 
 			if (!password_verify($_POST["contrasena_ingresada"], $resul['usu_contra'])) {
-				$_SESSION["error"] = "ERROR: Contraseña incorrecta.";
+				$_SESSION["error"] = "ERROR: contraseña incorrecta.";
 				return;
 			}
 
 			SEX::establecer($resul["usu_id"]);
 
 		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: No se pudo acceder a la DB.<br/>".$e;
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
 		}
 	}
 
@@ -63,6 +63,13 @@ class CONT_usu {
 
 		if ($_SESSION["error"] != "") { return; }
 
+		#verfica que el usuairo no exista
+		$resul = MOD_usu::usuario_especifico($_POST["nombre_ingresado"]);
+		if (!empty($resul)){
+			$_SESSION["error"] = "ERROR: el usuario ya existe.";
+			return;
+		}
+
 		try {
 			MOD_usu::anadir(
 				$_POST["nombre_ingresado"],
@@ -76,7 +83,7 @@ class CONT_usu {
 			);
 			$_SESSION["error"] = "Se ha añadido el usuario correctamente :D";
 		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: No se pudo acceder a la DB.<br/>".$e;
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
 		}
 	}
 
@@ -126,7 +133,7 @@ class CONT_usu {
 			}
 			echo "</div>";
 		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: No se pudo acceder a la DB.<br/>".$e;
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
 			return;
 		}
 	}
@@ -168,7 +175,7 @@ class CONT_usu {
 			
 			echo "</div></div>";
 		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: No se pudo acceder a la DB.<br/>".$e;
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
 			return;
 		}
 	}

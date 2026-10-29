@@ -14,4 +14,12 @@ class MOD_sect {
 		DB::$com->bindParam(':ubic', $ubicacion);
 		DB::$com->execute();
 	}
+
+	public static function sector_especifico(string $nombre): mixed{
+		DB::preparar("SELECT * FROM sectores WHERE SECT_nombre = :nombre LIMIT 1;", "sector_espec");
+		DB::$com->bindParam(':nombre', $nombre);
+		DB::$com->execute();
+		return DB::$com->fetch();
+	}
+
 }
