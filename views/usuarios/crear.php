@@ -8,10 +8,6 @@ $e_id = -99;
 $editando = isset($_GET["e"]);
 if ($editando){
 	$e_id = $_GET["e"];
-} 
-
-if (str_contains($_SESSION["error"],"correctamente")){
-	CONT_usu::borrar_intentos_anteriores();
 }
 ?>
 <!DOCTYPE html>
@@ -26,8 +22,9 @@ if (str_contains($_SESSION["error"],"correctamente")){
 <body>
 <div class="filtro">
 <form action="TRY_anadir_usuario" method="post" class="pantalla">
-	<div class="h j_beetw">
-		<h1><?= $editando ? "Modificar usuario" : "Añadir usuario"?></h1>
+	<div class="h a_cen" style="gap:1.6rem;">
+		<h1 class="w_full"><?= $editando ? "Modificar usuario" : "Añadir usuario"?></h1>
+		<?= $editando ? "<button type='button' class='cerrar_btn'><img src='assets/icons/delete.png' alt='Eliminar'></button>" : ""?>
 		<a href="/" class="cerrar_btn"><img src="assets/icons/close.png" alt="X Cerrar"></a>
 	</div>
 	<div class="h gap_margen">
@@ -36,14 +33,14 @@ if (str_contains($_SESSION["error"],"correctamente")){
 				<h2>Información para iniciar sesión</h2>
 				<div class="v gap_partes">
 					<div class="v">
-						<label for="nombre_ingresado">Nombre de usuario (generado automáticamente):</label>
-						<input id="nombre_ingresado" name="nombre_ingresado" type="text" required>
+						<label for="usu_nombre">Nombre de usuario (generado automáticamente):</label>
+						<input id="usu_nombre" name="usu_nombre" type="text" required>
 					</div>
 					<div class="v">
-						<label for="contrasena_ingresada">Contraseña:</label>
+						<label for="usu_contra">Contraseña:</label>
 						<div class="h grupo">
-							<input id="contrasena_ingresada" name="contrasena_ingresada" type="text" class="w_full" required>
-							<button type="button" onclick="regenerar_contra()"><img src="assets/icons/retry.png" style="width: 1.6rem;" alt="Reintentar"></button>
+							<input id="usu_contra" name="usu_contra" type="text" class="w_full" required>
+							<button type="button" id="pass_btn"><img src="assets/icons/retry.png" style="width: 1.6rem;" alt="Reintentar"></button>
 						</div>
 					</div>
 				</div>
@@ -53,8 +50,8 @@ if (str_contains($_SESSION["error"],"correctamente")){
 					<h2>Equipo y permisos</h2>
 					<div class="v gap_partes w_full">
 						<div class="v">
-							<label for="sector">Sector:</label>
-							<select name="sector" id="sector" autofocus>
+							<label for="usu_sector">Sector:</label>
+							<select name="usu_sector" id="usu_sector" autofocus>
 								<option value="">---Selecciona una opción---</option>
 								<?php 
 									CONT_sect::listar_como_opciones();
@@ -64,8 +61,8 @@ if (str_contains($_SESSION["error"],"correctamente")){
 							</select>
 						</div>
 						<div class="v">
-							<label for="rol">Rol:</label>
-							<select name="rol" id="rol">
+							<label for="usu_rol">Rol:</label>
+							<select name="usu_rol" id="usu_rol">
 								<option value="">---Primero seleccione un rol---</option>
 								<?php 
 									CONT_roles::listar_como_opciones();
@@ -88,39 +85,116 @@ if (str_contains($_SESSION["error"],"correctamente")){
 			<h2>Datos personales</h2>
 			<div class="v gap_partes">
 				<div class="v">
-					<label for="nomb_comp">Apellido y nombre completo:</label>
-					<input id="nomb_comp" name="nomb_comp" type="text"  value="<?= $_SESSION["temp_LOGnom_co"] ?>" required>
+					<label for="usu_nomb_comp">Apellido y nombre completo:</label>
+					<input id="usu_nomb_comp" name="usu_nomb_comp" type="text" required>
 				</div>
 				<div class="v">
-					<label for="dni">DNI:</label>
-					<input id="dni" name="dni" type="text" inputmode="numeric" pattern="[0-9]*" value="<?= $_SESSION["temp_LOGdni"] ?>" required>
+					<label for="usu_dni">DNI:</label>
+					<input id="usu_dni" name="usu_dni" type="text" inputmode="numeric" pattern="[0-9]*" required>
 				</div>
 				<div class="v">
-					<label for="cuil">CUIL:</label>
-					<input id="cuil" name="cuil" type="text" inputmode="numeric" pattern="[0-9]*" value="<?= $_SESSION["temp_LOGcuil"] ?>" required>
+					<label for="usu_cuil">CUIL:</label>
+					<input id="usu_cuil" name="usu_cuil" type="text" inputmode="numeric" pattern="[0-9]*" required>
 				</div>
 				<div class="v">
-					<label for="telef">Teléfono:</label>
-					<input id="telef" name="telef" type="tel"  value="<?= $_SESSION["temp_LOGtelef"] ?>" required>
+					<label for="usu_telef">Teléfono:</label>
+					<input id="usu_telef" name="usu_telef" type="tel" required>
 				</div>
 				<div class="v">
-					<label for="correo">Correo electrónico:</label>
-					<input id="correo" name="correo" type="email" value="<?= $_SESSION["temp_LOGcorreo"] ?>" required>
+					<label for="usu_correo">Correo electrónico:</label>
+					<input id="usu_correo" name="usu_correo" type="email" required>
 				</div>
 			</div>
 		</div>
 	</div>
-	<button type="submit" class="primario">Añadir</button>
+	<div class="h j_end">
+		<button type="submit" class="primario">
+			<img src="assets/icons/accept.png">
+			<?= $editando ? "Modificar" : "Añadir"?>
+		</button>
+	</div>
 	<div class="facha"><?= $editando ? "Modificar usuario" : "Añadir usuario"?></div>
 </form>
 </div>
-<?php include("views/mensaje.php"); ?>
 
-<script src="scripts/gen_login.js"></script>
-<script src="scripts/login_redir.js"></script>
-<script>
-	var array = <?php echo json_encode(CONT_roles::listar()); ?>;
-	console.log (array);
+<script type="module">
+	import * as almac from "./scripts/almacenamiento.js";
+	import * as gen from "./scripts/genrandom.js"
+
+	const editando = <?= json_encode($editando) ?>;
+
+	const campos = ["usu_nombre", "usu_contra", "usu_sector", "usu_rol", "usu_nomb_comp", "usu_dni", "usu_cuil", "usu_telef", "usu_correo"];
+	var components = [];
+
+	for(const elem of campos){
+		var comp = document.getElementById(elem);
+		comp.addEventListener("input",guardar);
+		components.push(comp);
+
+		if (!editando){
+			comp.value = almac.obtener_datos(elem);
+		}
+	}
+
+	function guardar(){
+		var i = 0;
+		for(const elem of components){
+			almac.guardar_datos(campos[i],elem.value);
+			i++;
+		}
+	}
+
+	function resetear(){
+		for(const elem of campos){
+			almac.guardar_datos(elem,"");
+		}
+	}
+
+	if (<?= json_encode(str_contains($_SESSION["error"], "correctamente")) ?>){ resetear(); }
+
+	
+	/************************/
+	/* GENERACION ALEATORIA */
+	/************************/
+
+	function gen_contra(){
+		components[1].value = gen.regenerar_contra();
+	}
+	function gen_nombre(){
+		components[0].value = gen.regenerar_nombre(components[4].value);
+	}
+	document.getElementById("pass_btn").addEventListener("click",gen_contra)
+	if (!editando) { 
+		gen_contra();
+		components[4].addEventListener("input",gen_nombre);
+	}
+
+
+
+	/***************/
+	/* SELECCIONES */
+	/***************/
+	components[2].addEventListener("input",sector_selected);
+	components[3].addEventListener("input",rol_selected);
+
+	function sector_selected(){
+		components[3].disabled = components[2].value === "";
+		if (components[2].value === "+") {
+			window.location.href = "/anadir_sector";
+			return;
+		}
+	}
+
+	function rol_selected(){
+		if (components[3].value === "+") {
+			window.location.href = "/anadir_rol";
+			return;
+		}
+	}
+
+	sector_selected();
 </script>
+
+<?php include("views/mensaje.php"); ?>
 </body>
 </html>

@@ -29,7 +29,7 @@ class CONT_roles {
 		}
 	}
 
-	public static function listar_por_sectores_en_lista(){
+	public static function listar_por_sectores_en_lista(): void{
 		try {
 			$sectores_ya_mostrados = [];
 			$lista = MOD_rol::listar_por_sector();

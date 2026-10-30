@@ -59,7 +59,7 @@
 	flex-direction: column;
 	width: 100%;
 }
-.item > .vtext.tert { width: 25%; }
+.item > .vtext.tert { width: 30%; }
 .item > img   { height: 2rem; }
 .item:first-child{
 	border-top-left-radius: var(--redondo_gordo);

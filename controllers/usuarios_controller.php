@@ -40,31 +40,22 @@ class CONT_usu {
 
 	private static function crear(): void {
 		$_SESSION["error"] = "";
-		$_SESSION["temp_LOGnombre"] = $_POST["nombre_ingresado"];
-		$_SESSION["temp_LOGcontra"] = $_POST["contrasena_ingresada"];
-		$_SESSION["temp_LOGnom_co"] = $_POST["nomb_comp"];
-		$_SESSION["temp_LOGrol"]    = $_POST["rol"];
-		$_SESSION["temp_LOGdni"]    = $_POST["dni"];
-		$_SESSION["temp_LOGcuil"]   = $_POST["cuil"];
-		$_SESSION["temp_LOGtelef"]  = $_POST["telef"];
-		$_SESSION["temp_LOGcorreo"] = $_POST["correo"];
 
+		UTIL::revisar_string($_POST["usu_nombre"], "el nombre de usuario");
+		UTIL::revisar_string($_POST["usu_contra"], "la contraseña");
+		UTIL::revisar_string($_POST["usu_nomb_comp"], "el nombre completo");
+		UTIL::revisar_string($_POST["usu_correo"], "el correo", false, 254);
 
-		UTIL::revisar_string($_POST["nombre_ingresado"], "el nombre de usuario");
-		UTIL::revisar_string($_POST["contrasena_ingresada"], "la contraseña");
-		UTIL::revisar_string($_POST["nomb_comp"], "el nombre completo");
-		UTIL::revisar_string($_POST["correo"], "el correo", false, 254);
-
-		if (empty($_POST["rol"])){ $_SESSION["error"] .= "ERROR: dele un rol al usuario.<br/>"; }
-		UTIL::revisar_int($_POST["dni"], "el DNI", [8]);
-		UTIL::revisar_int($_POST["cuil"], "el CUIL", [11]);
-		UTIL::revisar_int($_POST["telef"], "el teléfono", [6,10,11,12,13,14], false);
-		$telefono = UTIL::corregir_tel($_POST["telef"]);
+		if (empty($_POST["usu_rol"])){ $_SESSION["error"] .= "ERROR: dele un rol al usuario.<br/>"; }
+		UTIL::revisar_int($_POST["usu_dni"], "el DNI", [8]);
+		UTIL::revisar_int($_POST["usu_cuil"], "el CUIL", [11]);
+		UTIL::revisar_int($_POST["usu_telef"], "el teléfono", [6,10,11,12,13,14], false);
+		$telefono = UTIL::corregir_tel($_POST["usu_telef"]);
 
 		if ($_SESSION["error"] != "") { return; }
 
 		#verfica que el usuairo no exista
-		$resul = MOD_usu::usuario_especifico($_POST["nombre_ingresado"]);
+		$resul = MOD_usu::usuario_especifico($_POST["usu_nombre"]);
 		if (!empty($resul)){
 			$_SESSION["error"] = "ERROR: el usuario ya existe.";
 			return;
@@ -72,34 +63,21 @@ class CONT_usu {
 
 		try {
 			MOD_usu::anadir(
-				$_POST["nombre_ingresado"],
-				password_hash($_POST['contrasena_ingresada'], PASSWORD_BCRYPT),
-				$_POST["rol"],
-				$_POST["nomb_comp"],
-				$_POST["dni"],
-				$_POST["cuil"],
+				$_POST["usu_nombre"],
+				password_hash($_POST['usu_contra'], PASSWORD_BCRYPT),
+				$_POST["usu_rol"],
+				$_POST["usu_nomb_comp"],
+				$_POST["usu_dni"],
+				$_POST["usu_cuil"],
 				$telefono,
-				$_POST["correo"],
+				$_POST["usu_correo"],
 			);
 			$_SESSION["error"] = "Se ha añadido el usuario correctamente :D";
 		} catch (Exception $e) {
 			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
 		}
 	}
-
-
-
-	public static function borrar_intentos_anteriores():void{
-		$_SESSION["temp_LOGnombre"] = "";
-		$_SESSION["temp_LOGcontra"] = "";
-		$_SESSION["temp_LOGnom_co"] = "";
-		$_SESSION["temp_LOGrol"]    = "";
-		$_SESSION["temp_LOGdni"]    = "";
-		$_SESSION["temp_LOGcuil"]   = "";
-		$_SESSION["temp_LOGtelef"]  = "";
-		$_SESSION["temp_LOGcorreo"] = "";
-	}
-
+	
 
 
 	public static function intentar_crear_usuario():void{

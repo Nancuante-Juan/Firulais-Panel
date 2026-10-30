@@ -1,7 +1,5 @@
-- No se debería poder crear un usuario con un nombre ya existente
 - Editar usuarios, roles y empleados
 	- poder borrarlos
-	- Reescribir por completo la forma en que se almacenan los datos temporales a JavaScript
 - El telefono, DNI y cuil se debría formatear para que sean más fáciles de leer (o sea que denerían haber espacios cada tres caracteres)
 - Poder buscar empleados y usar los filtros de orden de la barra superior
 - Sistema de permisos (ME QUIERO MATAR)

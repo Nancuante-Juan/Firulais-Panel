@@ -10,26 +10,16 @@ function obt_esp(){
 	return especial[Math.floor(Math.random()*especial.length)];
 }
 
-function regenerar_contra(){
-	contra = obt_esp()+obt_esp()+obt_esp()+obt_pal()+obt_esp()+obt_esp()+obt_esp()+obt_pal()+obt_esp()+obt_esp()+obt_esp();
-	cont_input.value = contra;
+export function regenerar_contra(){
+	return obt_esp()+obt_esp()+obt_esp()+obt_pal()+obt_esp()+obt_esp()+obt_esp()+obt_pal()+obt_esp()+obt_esp()+obt_esp();
 }
 
-function regenerar_nombre(){
-	list = nom_com_input.value.split(" ");
-	nomb = obt_esp()+obt_esp();
+export function regenerar_nombre(nom_com){
+	var list = String(nom_com).split(" ");
+	var nomb = obt_esp()+obt_esp();
 	list.forEach(element => {
 		nomb += element;
 		nomb += obt_esp()+obt_esp();
 	});
-	nom_input.value = nomb;
+	return nomb;
 }
-
-
-
-nom_input     = document.getElementById("nombre_ingresado");
-nom_com_input = document.getElementById("nomb_comp");
-nom_com_input.addEventListener("input",regenerar_nombre);
-cont_input    = document.getElementById("contrasena_ingresada");
-regenerar_contra();
-regenerar_nombre();

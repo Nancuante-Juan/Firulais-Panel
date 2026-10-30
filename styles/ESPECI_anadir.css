@@ -42,8 +42,8 @@ body {
 
 .cerrar_btn{
 	margin: -0.4rem;
-	width : 2rem;
-	height: 2rem;
+	min-width : 2rem;
+	min-height: 2rem;
 	display: flex;
 	align-items: center;
 	justify-content : center;

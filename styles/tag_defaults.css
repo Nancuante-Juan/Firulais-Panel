@@ -44,8 +44,6 @@ input, select, button, a {
 	text-decoration: none;
 	outline: solid var(--color_texto) 0rem;
 	font-size: 1rem;
-	min-width: none;
-	max-width: none;
 	padding-top   : var(--espacio_paddin);
 	padding-bottom: var(--espacio_paddin);
 	padding-left  : var(--espacio_paddin_h);
