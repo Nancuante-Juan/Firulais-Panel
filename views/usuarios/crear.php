@@ -1,13 +1,39 @@
 <?php
-include_once("core/walls.php");
+include_once "core/walls.php";
 require_once "controllers/sectores_controller.php";
 require_once "controllers/usuarios_controller.php";
 require_once "controllers/roles_controller.php";
 
-$e_id = -99;
 $editando = isset($_GET["e"]);
+$e_id = -99;
+$e_dat = [
+	"usu_id"      => "",
+	"usu_nombre"  => "",
+	"usu_contra"  => "",
+	"usu_rol"     => "",
+	"usu_nombre_completo" => "",
+	"usu_dni"     => "",
+	"usu_cuil"    => "",
+	"usu_tel"     => "",
+	"usu_correo"  => "",
+	"rol_id"      => "",
+	"rol_nombre"  => "",
+	"rol_sector"  => "",
+	"sect_id"     => "",
+	"sect_nombre" => "",
+	"sect_ubicac" => ""
+];
+
+$result_url = "TRY_anadir_usuario";
 if ($editando){
-	$e_id = $_GET["e"];
+	$e_id  = $_GET["e"];
+	$result_url = "TRY_modificar_usuario?e=".$e_id;
+	$e_dat = CONT_usu::recuperar_usuario($e_id);
+	if ($e_dat == []){
+		$_SESSION["error"] = "ERROR: el usuario no existe.";
+		header('Location: /lista');
+		return;
+	}
 }
 ?>
 <!DOCTYPE html>
@@ -21,25 +47,51 @@ if ($editando){
 </head>
 <body>
 <div class="filtro">
-<form action="TRY_anadir_usuario" method="post" class="pantalla">
+<form action="<?= $result_url ?>" method="post" class="pantalla">
 	<div class="h a_cen" style="gap:1.6rem;">
 		<h1 class="w_full"><?= $editando ? "Modificar usuario" : "Añadir usuario"?></h1>
 		<?= $editando ? "<button type='button' class='cerrar_btn'><img src='assets/icons/delete.png' alt='Eliminar'></button>" : ""?>
 		<a href="/" class="cerrar_btn"><img src="assets/icons/close.png" alt="X Cerrar"></a>
 	</div>
 	<div class="h gap_margen">
+		<div class="seccion w_full">
+			<h2>Datos personales</h2>
+			<div class="v gap_partes">
+				<div class="v">
+					<label for="usu_nomb_comp">Apellido y nombre completo:</label>
+					<input id="usu_nomb_comp" name="usu_nomb_comp" type="text" value="<?= $e_dat["usu_nombre_completo"] ?>" required autofocus>
+				</div>
+				<div class="v">
+					<label for="usu_dni">DNI:</label>
+					<input id="usu_dni" name="usu_dni" type="text" inputmode="numeric" pattern="[0-9]*" value="<?= $e_dat["usu_dni"] ?>" required>
+				</div>
+				<div class="v">
+					<label for="usu_cuil">CUIL:</label>
+					<input id="usu_cuil" name="usu_cuil" type="text" inputmode="numeric" pattern="[0-9]*" value="<?= $e_dat["usu_cuil"] ?>" required>
+				</div>
+				<div class="v">
+					<label for="usu_telef">Teléfono:</label>
+					<input id="usu_telef" name="usu_telef" type="tel" value="<?= $e_dat["usu_tel"] ?>" required>
+				</div>
+				<div class="v">
+					<label for="usu_correo">Correo electrónico:</label>
+					<input id="usu_correo" name="usu_correo" type="email" value="<?= $e_dat["usu_correo"] ?>" required>
+				</div>
+			</div>
+		</div>
+		
 		<div class="v gap_margen w_full">
 			<div class="seccion">
 				<h2>Información para iniciar sesión</h2>
 				<div class="v gap_partes">
 					<div class="v">
 						<label for="usu_nombre">Nombre de usuario (generado automáticamente):</label>
-						<input id="usu_nombre" name="usu_nombre" type="text" required>
+						<input id="usu_nombre" name="usu_nombre" type="text" value="<?= $e_dat["usu_nombre"] ?>" required>
 					</div>
 					<div class="v">
 						<label for="usu_contra">Contraseña:</label>
 						<div class="h grupo">
-							<input id="usu_contra" name="usu_contra" type="text" class="w_full" required>
+							<input id="usu_contra" name="usu_contra" type="text" class="w_full" placeholder="<?= $e_dat["usu_contra"] != '' ? 'La contraseña no se ha modificado' : '' ?>">
 							<button type="button" id="pass_btn"><img src="assets/icons/retry.png" style="width: 1.6rem;" alt="Reintentar"></button>
 						</div>
 					</div>
@@ -51,10 +103,10 @@ if ($editando){
 					<div class="v gap_partes w_full">
 						<div class="v">
 							<label for="usu_sector">Sector:</label>
-							<select name="usu_sector" id="usu_sector" autofocus>
+							<select name="usu_sector" id="usu_sector" required>
 								<option value="">---Selecciona una opción---</option>
 								<?php 
-									CONT_sect::listar_como_opciones();
+									CONT_sect::listar_como_opciones($e_dat["rol_sector"]);
 								?>
 								<option disabled>────────────────────</option>
 								<option value="+">+ Nuevo sector</option>
@@ -62,10 +114,10 @@ if ($editando){
 						</div>
 						<div class="v">
 							<label for="usu_rol">Rol:</label>
-							<select name="usu_rol" id="usu_rol">
+							<select name="usu_rol" id="usu_rol" required>
 								<option value="">---Primero seleccione un rol---</option>
 								<?php 
-									CONT_roles::listar_como_opciones();
+									CONT_roles::listar_como_opciones($e_dat["usu_rol"]);
 								?>
 								<option disabled>────────────────────</option>
 								<option value="+">+ Nuevo rol</option>
@@ -79,32 +131,6 @@ if ($editando){
 				</div>
 			</div>
 			
-		</div>
-
-		<div class="seccion w_full">
-			<h2>Datos personales</h2>
-			<div class="v gap_partes">
-				<div class="v">
-					<label for="usu_nomb_comp">Apellido y nombre completo:</label>
-					<input id="usu_nomb_comp" name="usu_nomb_comp" type="text" required>
-				</div>
-				<div class="v">
-					<label for="usu_dni">DNI:</label>
-					<input id="usu_dni" name="usu_dni" type="text" inputmode="numeric" pattern="[0-9]*" required>
-				</div>
-				<div class="v">
-					<label for="usu_cuil">CUIL:</label>
-					<input id="usu_cuil" name="usu_cuil" type="text" inputmode="numeric" pattern="[0-9]*" required>
-				</div>
-				<div class="v">
-					<label for="usu_telef">Teléfono:</label>
-					<input id="usu_telef" name="usu_telef" type="tel" required>
-				</div>
-				<div class="v">
-					<label for="usu_correo">Correo electrónico:</label>
-					<input id="usu_correo" name="usu_correo" type="email" required>
-				</div>
-			</div>
 		</div>
 	</div>
 	<div class="h j_end">
@@ -123,16 +149,16 @@ if ($editando){
 
 	const editando = <?= json_encode($editando) ?>;
 
-	const campos = ["usu_nombre", "usu_contra", "usu_sector", "usu_rol", "usu_nomb_comp", "usu_dni", "usu_cuil", "usu_telef", "usu_correo"];
+	const campos = ["usu_nomb_comp", "usu_dni", "usu_cuil", "usu_telef", "usu_correo", "usu_nombre", "usu_contra", "usu_sector", "usu_rol"];
 	var components = [];
 
 	for(const elem of campos){
 		var comp = document.getElementById(elem);
-		comp.addEventListener("input",guardar);
 		components.push(comp);
 
 		if (!editando){
 			comp.value = almac.obtener_datos(elem);
+			comp.addEventListener("input",guardar);
 		}
 	}
 
@@ -158,15 +184,15 @@ if ($editando){
 	/************************/
 
 	function gen_contra(){
-		components[1].value = gen.regenerar_contra();
+		components[campos.indexOf("usu_contra")].value = gen.regenerar_contra();
 	}
 	function gen_nombre(){
-		components[0].value = gen.regenerar_nombre(components[4].value);
+		components[campos.indexOf("usu_nombre")].value = gen.regenerar_nombre(components[campos.indexOf("usu_nomb_comp")].value);
 	}
 	document.getElementById("pass_btn").addEventListener("click",gen_contra)
 	if (!editando) { 
 		gen_contra();
-		components[4].addEventListener("input",gen_nombre);
+		components[campos.indexOf("usu_nomb_comp")].addEventListener("input",gen_nombre);
 	}
 
 
@@ -174,19 +200,19 @@ if ($editando){
 	/***************/
 	/* SELECCIONES */
 	/***************/
-	components[2].addEventListener("input",sector_selected);
-	components[3].addEventListener("input",rol_selected);
+	components[campos.indexOf("usu_sector")].addEventListener("input",sector_selected);
+	components[campos.indexOf("usu_rol")].addEventListener("input",rol_selected);
 
 	function sector_selected(){
-		components[3].disabled = components[2].value === "";
-		if (components[2].value === "+") {
+		components[campos.indexOf("usu_rol")].disabled = components[campos.indexOf("usu_sector")].value === "";
+		if (components[campos.indexOf("usu_sector")].value === "+") {
 			window.location.href = "/anadir_sector";
 			return;
 		}
 	}
 
 	function rol_selected(){
-		if (components[3].value === "+") {
+		if (components[campos.indexOf("usu_rol")].value === "+") {
 			window.location.href = "/anadir_rol";
 			return;
 		}

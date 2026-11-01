@@ -23,17 +23,17 @@ class UTIL {
 				return true;
 			}
 
-			$_SESSION["error"] = "ERROR: ingrese ".$tipo.".<br/>";
+			$_SESSION["error"] .= "ERROR: ingrese ".$tipo.".<br/>";
 			return false;
 		}
 
 		if (UTIL::esta_sucio($text)){
-			$_SESSION["error"] = "ERROR: ".$tipo." contiene carácteres restringidos como: \" ' : ;<br/>"; 
+			$_SESSION["error"] .= "ERROR: ".$tipo." contiene carácteres restringidos como: \" ' : ;<br/>"; 
 			return false;
 		}
 
 		if (strlen($text) > $longitud){
-			$_SESSION["error"] = "ERROR: ".$tipo." es demasiado largo, solo se admiten ".$longitud." carácteres.<br/>"; 
+			$_SESSION["error"] .= "ERROR: ".$tipo." es demasiado largo, solo se admiten ".$longitud." carácteres.<br/>"; 
 			return false;
 		}
 
@@ -48,7 +48,7 @@ class UTIL {
 				return true; 
 			}
 
-			$_SESSION["error"] = "ERROR: ingrese ".$tipo.".<br/>";
+			$_SESSION["error"] .= "ERROR: ingrese ".$tipo.".<br/>";
 			return false;
 		}
 

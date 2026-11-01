@@ -50,7 +50,6 @@ class CONT_usu {
 		UTIL::revisar_int($_POST["usu_dni"], "el DNI", [8]);
 		UTIL::revisar_int($_POST["usu_cuil"], "el CUIL", [11]);
 		UTIL::revisar_int($_POST["usu_telef"], "el teléfono", [6,10,11,12,13,14], false);
-		$telefono = UTIL::corregir_tel($_POST["usu_telef"]);
 
 		if ($_SESSION["error"] != "") { return; }
 
@@ -60,6 +59,8 @@ class CONT_usu {
 			$_SESSION["error"] = "ERROR: el usuario ya existe.";
 			return;
 		}
+		
+		$telefono = UTIL::corregir_tel($_POST["usu_telef"]);
 
 		try {
 			MOD_usu::anadir(
@@ -106,7 +107,7 @@ class CONT_usu {
 						<a href='tel:+".$elem["usu_tel"]."' title='+".$elem["usu_tel"]."'><img src='assets/icons/call.png'></a>
 						<a href='mailto:".$elem["usu_correo"]."' title='".$elem["usu_correo"]."'><img src='assets/icons/mail.png'></a>
 					</div>
-					<a><img src='assets/icons/edit.png'></a>
+					<a href='anadir_usuario?e=".$elem["usu_id"]."'><img src='assets/icons/edit.png'></a>
 				</div>";
 			}
 			echo "</div>";
@@ -155,6 +156,71 @@ class CONT_usu {
 		} catch (Exception $e) {
 			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
 			return;
+		}
+	}
+
+	public static function recuperar_usuario(int $u_id):array{
+		try {
+			$resul = MOD_usu::usuario_complejo_especifico($u_id);
+			if (empty($resul)) { return []; }
+			return $resul;
+		} catch (Exception $e) {
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
+			return [];
+		}
+	}
+
+	public static function intentar_modificar_usuario():void{
+		$_SESSION["error"] = "";
+		
+		UTIL::revisar_int($_GET["e"], "el ID del usuario");
+		$resul = MOD_usu::usuario_complejo_especifico($_GET["e"]);
+		if (empty($resul)){ $_SESSION["error"] .= "ERROR: el usuario no existe."; }
+		
+		UTIL::revisar_string($_POST["usu_nombre"], "el nombre de usuario");
+		UTIL::revisar_string($_POST["usu_contra"], "la contraseña", false);
+		UTIL::revisar_string($_POST["usu_nomb_comp"], "el nombre completo");
+		UTIL::revisar_string($_POST["usu_correo"], "el correo", false, 254);
+
+		if (empty($_POST["usu_rol"])){ $_SESSION["error"] .= "ERROR: dele un rol al usuario.<br/>"; }
+		UTIL::revisar_int($_POST["usu_dni"], "el DNI", [8]);
+		UTIL::revisar_int($_POST["usu_cuil"], "el CUIL", [11]);
+		UTIL::revisar_int($_POST["usu_telef"], "el teléfono", [6,10,11,12,13,14], false);
+
+		if ($_SESSION["error"] != "") { header('Location: /anadir_usuario?e='.$_GET["e"]); return; }
+		
+		$telefono = UTIL::corregir_tel($_POST["usu_telef"]);
+		
+		try {
+			if (empty($_POST['usu_contra'])) { 
+				MOD_usu::modificar_sin_contraseña(
+					intval($_GET["e"]),
+					$_POST["usu_nombre"],
+					$_POST["usu_rol"],
+					$_POST["usu_nomb_comp"],
+					$_POST["usu_dni"],
+					$_POST["usu_cuil"],
+					$telefono,
+					$_POST["usu_correo"],
+				);
+			} else {
+				MOD_usu::modificar(
+					intval($_GET["e"]),
+					$_POST["usu_nombre"],
+					password_hash($_POST["usu_contra"], PASSWORD_BCRYPT),
+					$_POST["usu_rol"],
+					$_POST["usu_nomb_comp"],
+					$_POST["usu_dni"],
+					$_POST["usu_cuil"],
+					$telefono,
+					$_POST["usu_correo"],
+				);
+			}
+			$_SESSION["error"] = "Se ha modificado a el usuario ".$_POST["usu_nomb_comp"]." correctamente :D";
+			header('Location: /lista');
+		} catch (Exception $e) {
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
+			header('Location: /anadir_usuario?e='.$_GET["e"]);
 		}
 	}
 }

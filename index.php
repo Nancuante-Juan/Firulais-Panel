@@ -15,6 +15,7 @@ if (SEX::verificar_login()){
 		case '/':
 			header('Location: /lista'); break;
 		case '/lista':
+			echo $_POST["usu_nombre"];
 			require "views/usuarios/lista_admin.php"; break;
 		case '/lista_roles':
 			require "views/rol/lista_roles.php"; break;
@@ -31,6 +32,10 @@ if (SEX::verificar_login()){
 		case '/TRY_anadir_usuario':
 			require "controllers/usuarios_controller.php";
 			CONT_usu::intentar_crear_usuario();
+			break;
+		case '/TRY_modificar_usuario':
+			require "controllers/usuarios_controller.php";
+			CONT_usu::intentar_modificar_usuario();
 			break;
 		case '/TRY_anadir_sector':
 			require "controllers/sectores_controller.php";

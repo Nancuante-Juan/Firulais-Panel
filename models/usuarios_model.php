@@ -30,11 +30,32 @@ class MOD_usu {
 			USU_dni    = :dni,
 			USU_cuil   = :cuil,
 			USU_tel    = :tel,
-			USU_correo = :correo, 
-			WHERE USU_id = :id ;", "modificar_usuarios");
-		DB::$com->bindParam(':id', $id);
+			USU_correo = :correo
+			WHERE USU_id = :id;", "modificar_usuarios");
+		DB::$com->bindParam(':id',       $id);
 		DB::$com->bindParam(':nomb',     $nomb);
 		DB::$com->bindParam(':contra',   $contra);
+		DB::$com->bindParam(':rol',      $rol);
+		DB::$com->bindParam(':nomb_comp',$nomb_comp);
+		DB::$com->bindParam(':dni',      $dni);
+		DB::$com->bindParam(':cuil',     $cuil);
+		DB::$com->bindParam(':tel',      $tel);
+		DB::$com->bindParam(':correo',   $correo);
+		DB::$com->execute();
+	}
+
+	public static function modificar_sin_contraseña(int $id, string $nomb, string $rol, string $nomb_comp, int $dni, int $cuil, int $tel, string $correo): void {
+		DB::preparar("UPDATE usuarios SET
+			USU_nombre = :nomb,
+			USU_rol    = :rol,
+			USU_nombre_completo = :nomb_comp,
+			USU_dni    = :dni,
+			USU_cuil   = :cuil,
+			USU_tel    = :tel,
+			USU_correo = :correo
+			WHERE USU_id = :id;", "modificar_usuarios_sin_contra");
+		DB::$com->bindParam(':id',       $id);
+		DB::$com->bindParam(':nomb',     $nomb);
 		DB::$com->bindParam(':rol',      $rol);
 		DB::$com->bindParam(':nomb_comp',$nomb_comp);
 		DB::$com->bindParam(':dni',      $dni);
@@ -51,4 +72,10 @@ class MOD_usu {
 		return DB::$com->fetch();
 	}
 
+	public static function usuario_complejo_especifico(int $id) : mixed{
+		DB::preparar("SELECT * FROM usuarios u JOIN roles r ON u.USU_rol = r.ROL_id JOIN sectores s ON r.ROL_sector = s.SECT_id WHERE USU_id = :id LIMIT 1;", "listar_usuario_esp");
+		DB::$com->bindParam(':id', $id);
+		DB::$com->execute();
+		return DB::$com->fetch();
+	}
 }

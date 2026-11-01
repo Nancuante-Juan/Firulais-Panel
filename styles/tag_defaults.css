@@ -61,6 +61,7 @@ button:active, a:active { outline-width: var(--borde_selec); z-index: 3; }
 button:focus-visible, a:focus-visible{ outline-width: var(--borde_hover); z-index: 3; }
 input:disabled, select:disabled, button:disabled, a:disabled { opacity: 0.8; filter: saturate(0%) brightness(80%);}
 input:disabled:hover, select:disabled:hover, button:disabled:hover, a:disabled:hover { outline-width: 0rem;}
+input::placeholder{ color: var(--color_text1); }
 
 input > img, select > img, button > img, a > img {
 	height: 1.6rem;
