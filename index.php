@@ -20,11 +20,11 @@ if (SEX::verificar_login()){
 		case '/lista_roles':
 			require "views/rol/lista_roles.php"; break;
 		case '/anadir_usuario':
-			require "views/usuarios/crear.php"; break;
+			require "views/usuarios/crear_usuario.php"; break;
 		case '/anadir_rol':
-			require "views/rol/crear.php"; break;
+			require "views/rol/crear_rol.php"; break;
 		case '/anadir_sector':
-			require "views/sector/crear.php"; break;
+			require "views/sector/crear_sector.php"; break;
 
 		################
 		### PROCESOS ###
