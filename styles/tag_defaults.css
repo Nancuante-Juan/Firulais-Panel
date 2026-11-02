@@ -55,6 +55,7 @@ input, select, button, a {
 	box-sizing: content-box;
 	white-space: nowrap;
 }
+input { font-weight: 400; }
 input:hover, select:hover, button:hover, a:hover { outline-width: var(--borde_hover);  z-index: 3; }
 select:focus  { outline-width: var(--borde_hover); z-index: 3; }
 input:focus   { outline-width: var(--borde_selec); z-index: 3; }
