@@ -64,6 +64,7 @@ if (SEX::verificar_login()){
 			break;
 	}
 } else {
+	echo "<script>localStorage.clear();</script>";
 	switch ($URI) {
 		case '/':
 			SEX::iniciar();
