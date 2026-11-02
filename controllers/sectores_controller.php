@@ -19,33 +19,30 @@ class CONT_sect {
 		}
 	}
 
+
+
 	public static function intentar_crear_sector(): void {
 		CONT_sect::crear();
 		header('Location: /anadir_sector');	
 	}
 
-	private static function crear(){
-		$_SESSION["temp_SECnombre"] = $_POST["nombre_sector"];
-		$_SESSION["temp_SECubicac"] = $_POST["ubicacion"];
-
+	private static function crear(): void{
 		$_SESSION["error"] = "";
-		UTIL::revisar_string($_POST["nombre_sector"], "el nombre");
-		UTIL::revisar_string($_POST["ubicacion"], "la ubicación", false);
-
+		UTIL::revisar_string($_POST["sect_nombre"], "el nombre");
+		UTIL::revisar_string($_POST["sect_ubicac"], "la ubicación", false);
 		if ($_SESSION["error"] != "") { return; }
 
 		#verificar si el sector ya existe
-		$resul = MOD_sect::sector_especifico($_POST["nombre_sector"]);
+		$resul = MOD_sect::sector_especifico($_POST["sect_nombre"]);
 		if (!empty($resul)){
 			$_SESSION["error"] = "ERROR: el sector ya existe.";
 			return;
 		}
 
-
 		try {
 			MOD_sect::anadir(
-				$_POST["nombre_sector"],
-				$_POST["ubicacion"]
+				$_POST["sect_nombre"],
+				$_POST["sect_ubicac"]
 			);
 			$_SESSION["error"] = "Se ha añadido el sector correctamente :D";
 		} catch (Exception $e) {
@@ -53,10 +50,7 @@ class CONT_sect {
 		}
 	}
 
-	public static function borrar_intentos_anteriores():void{
-		$_SESSION["temp_SECnombre"] = "";
-		$_SESSION["temp_SECubicac"] = "";
-	}
+
 
 	public static function listar(): array {
 		try {
@@ -68,6 +62,83 @@ class CONT_sect {
 		} catch (Exception $e) {
 			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
 			return [];
+		}
+	}
+
+
+
+	public static function recuperar_sector(int $s_id):array{
+		try {
+			$resul = MOD_sect::sector_especifico_por_id($s_id);
+			if (empty($resul)) { return []; }
+			return $resul;
+		} catch (Exception $e) {
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
+			return [];
+		}
+	}
+
+	public static function intentar_modificar_sector():void{
+		CONT_sect::modificar_sector();
+		if ((str_contains($_SESSION["error"], "correctamente"))) {
+			header('Location:/lista_roles');
+		} else {
+			header('Location:/anadir_sector?e='.$_GET["e"]);
+		}
+	}
+
+
+
+	private static function modificar_sector():void {
+		$_SESSION["error"] = "";
+
+		UTIL::revisar_int($_GET["e"], "el ID del sector");
+		if ($_SESSION["error"] != "") { return; }
+		
+		$resul = MOD_sect::sector_especifico_por_id($_GET["e"]);
+		if (empty($resul)){ $_SESSION["error"] .= "ERROR: el sector no existe."; }
+		UTIL::revisar_string($_POST["sect_nombre"], "el nombre del sector");
+		UTIL::revisar_string($_POST["sect_ubicac"], "la ubicación", false);
+		if ($_SESSION["error"] != "") { return; }
+		
+		try {
+			MOD_sect::modificar(
+				intval($_GET["e"]),
+				$_POST["sect_nombre"],
+				$_POST["sect_ubicac"],
+			);
+			$_SESSION["error"] = "Se ha modificado el sector ".$_POST["sect_nombre"]." correctamente :D";
+		} catch (Exception $e) {
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
+		}
+	}
+
+
+	public static function intentar_borrar_sector():void {
+		CONT_sect::borrar_sector();
+		header('Location: /lista_roles');
+	}
+
+	private static function borrar_sector():void {
+		$_SESSION["error"] = "";
+		
+		UTIL::revisar_int($_GET["e"], "el ID del sector");
+		if ($_SESSION["error"] != "") { return; }
+		
+		$resul = MOD_sect::sector_especifico_por_id($_GET["e"]);
+		if (empty($resul)){ $_SESSION["error"] .= "ERROR: el sector no existe."; }
+		if ($_SESSION["error"] != "") { return; }
+
+		require_once "models/roles_model.php";
+		$resul2 = MOD_rol::roles_con_sector($_GET["e"]);
+		if (!empty($resul2)){ $_SESSION["error"] .= "ERROR: siguen habiendo roles dentro de este sector."; }
+		if ($_SESSION["error"] != "") { return; }
+		
+		try {
+			MOD_sect::borrar( intval($_GET["e"]) );
+			$_SESSION["error"] = "Se ha eliminado el sector ".$resul["sect_nombre"]." :C";
+		} catch (Exception $e) {
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
 		}
 	}
 }

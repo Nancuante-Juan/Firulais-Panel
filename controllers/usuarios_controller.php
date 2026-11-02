@@ -175,6 +175,15 @@ class CONT_usu {
 	}
 
 	public static function intentar_modificar_usuario():void{
+		CONT_usu::modificar_usuario();
+		if ((str_contains($_SESSION["error"], "correctamente"))) {
+			header('Location:/lista');
+		} else {
+			header('Location:/anadir_usuario?e='.$_GET["e"]);
+		}
+	}
+
+	private static function modificar_usuario():void{
 		$_SESSION["error"] = "";
 		
 		UTIL::revisar_int($_GET["e"], "el ID del usuario");

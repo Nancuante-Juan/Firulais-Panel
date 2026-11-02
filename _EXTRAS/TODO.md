@@ -1,4 +1,4 @@
-- Editar usuarios, roles y empleados
+- Editar roles
 	- poder borrarlos
 - El telefono, DNI y cuil se debría formatear para que sean más fáciles de leer (o sea que denerían haber espacios cada tres caracteres)
 - Poder buscar empleados y usar los filtros de orden de la barra superior

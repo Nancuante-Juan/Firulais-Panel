@@ -24,12 +24,13 @@ $e_dat = [
 	"sect_ubicac" => ""
 ];
 
+$prev_error = $_SESSION["error"];
+$_SESSION["error"] = "";
 $result_url = "TRY_anadir_usuario";
 if ($editando){
 	$e_id  = $_GET["e"];
 	UTIL::revisar_int($e_id, "el ID del usuario");
 	if ($_SESSION["error"] != ""){
-		$_SESSION["error"] = "ERROR: el usuario no es válido.";
 		header('Location: /lista');
 		return;
 	}
@@ -49,13 +50,13 @@ if ($editando){
 	<link rel="stylesheet" href="styles/ESPECI_anadir.css">
 	<style> body { background-image: url(<?= get_wall() ?>); } </style>
 	<link rel="icon" href="assets/FP_Icon.svg">
-	<title>Añadir empleado a FIRULAIS PANEL</title>
+	<title><?= $editando ? "Modificar" : "Añadir"?> usuario de FIRULAIS PANEL</title>
 </head>
 <body>
 <div class="filtro">
 <form action="<?= $result_url ?>" method="post" class="pantalla">
 	<div class="h a_cen" style="gap:1.6rem;">
-		<h1 class="w_full"><?= $editando ? "Modificar usuario" : "Añadir usuario"?></h1>
+		<h1 class="w_full"><?= $editando ? "Modificar" : "Añadir"?> usuario</h1>
 		<?= $editando ? "<button type='button' class='cerrar_btn' id='dlt_popup_show'><img src='assets/icons/delete.png' alt='Eliminar'></button>" : ""?>
 		<a href="/" class="cerrar_btn"><img src="assets/icons/close.png" alt="X Cerrar"></a>
 	</div>
@@ -163,7 +164,8 @@ if ($editando){
 
 <script type="module">
 	import * as almac from "./scripts/almacenamiento.js";
-	import * as gen from "./scripts/genrandom.js"
+	import * as gen from "./scripts/genrandom.js";
+	import "./scripts/delete_popup.js";
 
 	const editando = <?= json_encode($editando) ?>;
 
@@ -237,47 +239,11 @@ if ($editando){
 	}
 
 	sector_selected();
-
-
-
-	/****************/
-	/* POPUP BORRAR */
-	/****************/
-	const dlt_popup = document.getElementById("dlt_popup");
-	var dlt_popup_shown = false;
-	function dlt_popup_show(){
-		if (dlt_popup_shown === true) {return;}
-		dlt_popup_shown = true;
-		dlt_popup.classList.replace("ocultar","mostrar");
-		dlt_popup.animate([
-			{
-				visibility: "visible",
-				opacity: "0"
-			},
-			{
-				opacity: "1"
-			}
-		],{ fill: "forwards", duration: 200,});
-	}
-	function dlt_popup_hide(){
-		if (dlt_popup_shown === false) {return;}
-		dlt_popup_shown = false;
-		dlt_popup.classList.replace("mostrar","ocultar");
-		dlt_popup.animate([
-			{
-				visibility: "visible",
-				opacity: "1"
-			},
-			{
-				opacity: "0",
-				visibility: "hidden",
-			}
-		],{ fill: "forwards", duration: 200,});
-	}
-	document.getElementById("dlt_popup_show").addEventListener("click",dlt_popup_show);
-	document.getElementById("dlt_popup_hide").addEventListener("click",dlt_popup_hide);
 </script>
 
-<?php include("views/mensaje.php"); ?>
+<?php
+	$_SESSION["error"] = $prev_error;
+	include("views/mensaje.php");
+?>
 </body>
 </html>

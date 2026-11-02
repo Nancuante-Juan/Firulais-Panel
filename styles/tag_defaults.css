@@ -2,7 +2,7 @@
 /* Components HTML por defecto modificados para que no sean tan feos */
 /*********************************************************************/
 
-* {	font-family: 'Prompt', sans-serif; color: var(--color_texto); user-select: none;}
+* {	font-family: 'Prompt', sans-serif; color: var(--color_texto); user-select: none; word-wrap: break-word;}
 :root{
 	font-size  : 4.5mm; /* ZOOM DE LA PÁGINA*/
 

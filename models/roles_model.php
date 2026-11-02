@@ -3,7 +3,7 @@ require_once("core/DB.php");
 class MOD_rol {
 
 	public static function listar(): mixed {
-		DB::preparar("	SELECT * FROM roles ORDER BY rol_sector, rol_nombre;", "listar_roles");
+		DB::preparar("SELECT * FROM roles ORDER BY rol_sector, rol_nombre;", "listar_roles");
 		DB::$com->execute();
 		return DB::$com->fetchAll();
 	}
@@ -30,4 +30,10 @@ class MOD_rol {
 		return DB::$com->fetch();
 	}
 
+	public static function roles_con_sector(int $sect_id){
+		DB::preparar("SELECT * FROM roles WHERE rol_sector = :sect_id;", "listar_roles_con_sector");
+		DB::$com->bindParam(':sect_id', $sect_id);
+		DB::$com->execute();
+		return DB::$com->fetchAll();
+	}
 }

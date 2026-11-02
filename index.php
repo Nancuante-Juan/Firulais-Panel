@@ -45,6 +45,14 @@ if (SEX::verificar_login()){
 			require "controllers/sectores_controller.php";
 			CONT_sect::intentar_crear_sector();
 			break;
+		case '/TRY_modificar_sector':
+			require "controllers/sectores_controller.php";
+			CONT_sect::intentar_modificar_sector();
+			break;
+		case '/TRY_borrar_sector':
+			require "controllers/sectores_controller.php";
+			CONT_sect::intentar_borrar_sector();
+			break;
 		case '/TRY_anadir_rol':
 			require "controllers/roles_controller.php";
 			CONT_roles::intentar_crear_rol();

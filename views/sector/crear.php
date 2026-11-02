@@ -1,8 +1,32 @@
 <?php
 include_once "core/walls.php";
 require_once "controllers/sectores_controller.php";
-if (str_contains($_SESSION["error"], "correctamente")){
-	CONT_sect::borrar_intentos_anteriores();
+
+$editando = isset($_GET["e"]);
+$e_id = -99;
+$e_dat = [
+	"sect_id"     => "",
+	"sect_nombre" => "",
+	"sect_ubicac" => ""
+];
+
+$prev_error = $_SESSION["error"];
+$_SESSION["error"] = "";
+$result_url = "TRY_anadir_sector";
+if ($editando){
+	$e_id  = $_GET["e"];
+	UTIL::revisar_int($e_id, "el ID del sector");
+	if ($_SESSION["error"] != ""){
+		header('Location: /lista_roles');
+		return;
+	}
+	$result_url = "TRY_modificar_sector?e=".$e_id;
+	$e_dat = CONT_sect::recuperar_sector($e_id);
+	if ($e_dat == []){
+		$_SESSION["error"] = "ERROR: el sector no existe.";
+		header('Location: /lista_roles');
+		return;
+	}
 }
 ?>
 <!DOCTYPE html>
@@ -12,29 +36,92 @@ if (str_contains($_SESSION["error"], "correctamente")){
 	<link rel="stylesheet" href="styles/ESPECI_anadir.css">
 	<style> body { background-image: url(<?= get_wall() ?>); } </style>
 	<link rel="icon" href="assets/FP_Icon.svg">
-	<title>Añadir sector a FIRULAIS PANEL</title>
+	<title><?= $editando ? "Modificar" : "Añadir"?> sector de FIRULAIS PANEL</title>
 </head>
 <body>
 <div class="filtro">
-<form action="TRY_anadir_sector" method="post" class="pantalla p_sector">
-	<div class="h j_beetw">
-		<h1>Añadir sector</h1>
+<form action="<?= $result_url ?>" method="post" class="pantalla p_sector">
+	<div class="h a_cen" style="gap:1.6rem;">
+		<h1 class="w_full"><?= $editando ? "Modificar" : "Añadir"?> sector</h1>
+		<?= $editando ? "<button type='button' class='cerrar_btn' id='dlt_popup_show'><img src='assets/icons/delete.png' alt='Eliminar'></button>" : ""?>
 		<a href="/lista_roles" class="cerrar_btn"><img src="assets/icons/close.png" alt="X Cerrar"></a>
 	</div>
 	<div class="v gap_partes">
 		<div class="v">
-			<label for="nombre_sector">Nombre:</label>
-			<input id="nombre_sector" name="nombre_sector" type="text" value="<?=  $_SESSION["temp_SECnombre"]?>" autofocus required>
+			<label for="sect_nombre">Nombre:</label>
+			<input id="sect_nombre" name="sect_nombre" type="text" value="<?= $e_dat["sect_nombre"] ?>" autofocus required>
 		</div>
 		<div class="v">
-			<label for="ubicacion">Ubicación:</label>
-			<input id="ubicacion" name="ubicacion" type="text" value="<?=  $_SESSION["temp_SECubicac"]?>" required>
+			<label for="sect_ubicac">Ubicación:</label>
+			<input id="sect_ubicac" name="sect_ubicac" type="text" value="<?= $e_dat["sect_ubicac"] ?>" required>
 		</div>
 	</div>
-	<button type="submit" class="primario">Añadir</button>
-	<div class="facha">Añadir sector</div>
+	<div class="h gap_partes j_end">
+		<button type="submit" class="primario">
+			<img src="assets/icons/accept.png">
+			<?= $editando ? "Modificar" : "Añadir"?>
+		</button>
+	</div>
+	<div class="facha"><?= $editando ? "Modificar" : "Añadir"?> sector</div>
 </form>
 </div>
-<?php include("views/mensaje.php"); ?>
+
+
+<script type="module">
+	import * as almac from "./scripts/almacenamiento.js";
+	import * as gen from "./scripts/genrandom.js";
+	import "./scripts/delete_popup.js";
+
+	const editando = <?= json_encode($editando) ?>;
+
+	const campos = ["sect_nombre", "sect_ubicac"];
+	var components = [];
+
+	for(const elem of campos){
+		var comp = document.getElementById(elem);
+		components.push(comp);
+
+		if (!editando){
+			comp.value = almac.obtener_datos(elem);
+			comp.addEventListener("input",guardar);
+		}
+	}
+
+	function guardar(){
+		var i = 0;
+		for(const elem of components){
+			almac.guardar_datos(campos[i],elem.value);
+			i++;
+		}
+	}
+
+	function resetear(){
+		for(const elem of campos){
+			almac.guardar_datos(elem,"");
+		}
+	}
+
+	if (<?= json_encode(str_contains($_SESSION["error"], "correctamente")) ?>){ resetear(); }
+</script>
+
+
+
+<div class="popup ocultar" id="dlt_popup">
+	<div>
+		<h1>¿Deseas borrar al sector <?= $e_dat["sect_nombre"] ?>?</h1>
+		<div class="color_min">Esta acción no se puede deshacer.</div>
+		<div class="h gap_partes">
+			<button type="button" id="dlt_popup_hide"> <img src="assets/icons/undo.png"> Cancelar</button>
+			<a class="primario" href="/TRY_borrar_sector?e=<?= $e_id ?>"> <img src="assets/icons/delete.png"> Borrar</a>
+		</div>
+	</div>
+</div>
+
+
+
+<?php
+	$_SESSION["error"] = $prev_error;
+	include("views/mensaje.php");
+?>
 </body>
 </html>
