@@ -13,6 +13,10 @@ class CONT_usu {
 			$resul = MOD_usu::usuario_especifico($_POST["nombre_ingresado"]);
 			
 			if (empty($resul)){
+				if ($_POST["nombre_ingresado"] == "ADMIN") {
+					$_SESSION["error"] = "ERROR: algún pendejo borró la cuenta de ADMIN y ahora no se puede acceder al sistema xd.";
+					return;
+				}
 				$_SESSION["error"] = "ERROR: el usuario no existe.";
 				return;
 			} 
@@ -174,6 +178,7 @@ class CONT_usu {
 		$_SESSION["error"] = "";
 		
 		UTIL::revisar_int($_GET["e"], "el ID del usuario");
+		if ($_SESSION["error"] != "") { header('Location: /lista'); return; }
 		$resul = MOD_usu::usuario_complejo_especifico($_GET["e"]);
 		if (empty($resul)){ $_SESSION["error"] .= "ERROR: el usuario no existe."; }
 		
@@ -216,11 +221,34 @@ class CONT_usu {
 					$_POST["usu_correo"],
 				);
 			}
-			$_SESSION["error"] = "Se ha modificado a el usuario ".$_POST["usu_nomb_comp"]." correctamente :D";
+			$_SESSION["error"] = "Se ha modificado al usuario ".$_POST["usu_nomb_comp"]." correctamente :D";
 			header('Location: /lista');
 		} catch (Exception $e) {
 			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
 			header('Location: /anadir_usuario?e='.$_GET["e"]);
+		}
+	}
+
+	public static function intentar_borrar_usuario():void {
+		CONT_usu::borrar_usuario();
+		header('Location: /lista');
+	}
+
+	private static function borrar_usuario():void {
+		$_SESSION["error"] = "";
+		
+		UTIL::revisar_int($_GET["e"], "el ID del usuario");
+		if ($_SESSION["error"] != "") { return; }
+		
+		$resul = MOD_usu::usuario_complejo_especifico($_GET["e"]);
+		if (empty($resul)){ $_SESSION["error"] .= "ERROR: el usuario no existe."; }
+		if ($_SESSION["error"] != "") { return; }
+
+		try {
+			MOD_usu::borrar( intval($_GET["e"]) );
+			$_SESSION["error"] = "Se ha eliminado al usuario ".$resul["usu_nombre_completo"]." :C";
+		} catch (Exception $e) {
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
 		}
 	}
 }

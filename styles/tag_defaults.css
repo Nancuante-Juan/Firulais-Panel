@@ -51,6 +51,7 @@ input, select, button, a {
 	border-radius   : var(--redondo_normal);
 	background-color: var(--color_eleme);
 	height: 1.6rem;
+	font-weight: 500;
 	box-sizing: content-box;
 	white-space: nowrap;
 }

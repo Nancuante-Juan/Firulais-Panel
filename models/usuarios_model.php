@@ -8,6 +8,8 @@ class MOD_usu {
 		return DB::$com->fetchAll();
 	}
 
+
+
 	public static function anadir(string $nomb, string $contra, string $rol, string $nomb_comp, int $dni, int $cuil, int $tel, string $correo) : void{
 		DB::preparar("INSERT INTO usuarios VALUES (DEFAULT, :nomb, :contra, :rol, :nomb_comp, :dni, :cuil, :tel, :correo);", "anadir_usuarios");
 		DB::$com->bindParam(':nomb',     $nomb);
@@ -20,6 +22,8 @@ class MOD_usu {
 		DB::$com->bindParam(':correo',   $correo);
 		DB::$com->execute();
 	}
+
+
 
 	public static function modificar(int $id, string $nomb, string $contra, string $rol, string $nomb_comp, int $dni, int $cuil, int $tel, string $correo): void {
 		DB::preparar("UPDATE usuarios SET
@@ -44,6 +48,8 @@ class MOD_usu {
 		DB::$com->execute();
 	}
 
+
+	
 	public static function modificar_sin_contraseña(int $id, string $nomb, string $rol, string $nomb_comp, int $dni, int $cuil, int $tel, string $correo): void {
 		DB::preparar("UPDATE usuarios SET
 			USU_nombre = :nomb,
@@ -65,6 +71,8 @@ class MOD_usu {
 		DB::$com->execute();
 	}
 
+
+
 	public static function usuario_especifico(string $nombre): mixed{
 		DB::preparar("SELECT * FROM usuarios WHERE USU_nombre = :nombre LIMIT 1;", "comp_contra");
 		DB::$com->bindParam(':nombre', $nombre);
@@ -72,10 +80,20 @@ class MOD_usu {
 		return DB::$com->fetch();
 	}
 
+
+
 	public static function usuario_complejo_especifico(int $id) : mixed{
 		DB::preparar("SELECT * FROM usuarios u JOIN roles r ON u.USU_rol = r.ROL_id JOIN sectores s ON r.ROL_sector = s.SECT_id WHERE USU_id = :id LIMIT 1;", "listar_usuario_esp");
 		DB::$com->bindParam(':id', $id);
 		DB::$com->execute();
 		return DB::$com->fetch();
+	}
+
+
+
+	public static function borrar (int $id): void {
+		DB::preparar("DELETE FROM usuarios WHERE USU_id = :id;", "borrar_usuario");
+		DB::$com->bindParam(':id', $id);
+		DB::$com->execute();
 	}
 }

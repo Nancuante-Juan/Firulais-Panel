@@ -37,6 +37,10 @@ if (SEX::verificar_login()){
 			require "controllers/usuarios_controller.php";
 			CONT_usu::intentar_modificar_usuario();
 			break;
+		case '/TRY_borrar_usuario':
+			require "controllers/usuarios_controller.php";
+			CONT_usu::intentar_borrar_usuario();
+			break;
 		case '/TRY_anadir_sector':
 			require "controllers/sectores_controller.php";
 			CONT_sect::intentar_crear_sector();

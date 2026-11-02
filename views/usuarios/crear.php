@@ -27,6 +27,12 @@ $e_dat = [
 $result_url = "TRY_anadir_usuario";
 if ($editando){
 	$e_id  = $_GET["e"];
+	UTIL::revisar_int($e_id, "el ID del usuario");
+	if ($_SESSION["error"] != ""){
+		$_SESSION["error"] = "ERROR: el usuario no es válido.";
+		header('Location: /lista');
+		return;
+	}
 	$result_url = "TRY_modificar_usuario?e=".$e_id;
 	$e_dat = CONT_usu::recuperar_usuario($e_id);
 	if ($e_dat == []){
@@ -50,7 +56,7 @@ if ($editando){
 <form action="<?= $result_url ?>" method="post" class="pantalla">
 	<div class="h a_cen" style="gap:1.6rem;">
 		<h1 class="w_full"><?= $editando ? "Modificar usuario" : "Añadir usuario"?></h1>
-		<?= $editando ? "<button type='button' class='cerrar_btn'><img src='assets/icons/delete.png' alt='Eliminar'></button>" : ""?>
+		<?= $editando ? "<button type='button' class='cerrar_btn' id='dlt_popup_show'><img src='assets/icons/delete.png' alt='Eliminar'></button>" : ""?>
 		<a href="/" class="cerrar_btn"><img src="assets/icons/close.png" alt="X Cerrar"></a>
 	</div>
 	<div class="h gap_margen">
@@ -143,6 +149,18 @@ if ($editando){
 </form>
 </div>
 
+<div class="popup" id="dlt_popup">
+	<div>
+		<h1>¿Deseas borrar al usuario <?= $e_dat["usu_nombre_completo"] ?>?</h1>
+		<div class="color_min">Esta acción no se puede deshacer.</div>
+		<div class="h gap_partes">
+			<button type="button" id="dlt_popup_hide"> <img src="assets/icons/undo.png"> Cancelar</button>
+			<a class="primario" href="/TRY_borrar_usuario?e=<?= $e_id ?>"> <img src="assets/icons/delete.png"> Borrar</a>
+		</div>
+	</div>
+</div>
+
+
 <script type="module">
 	import * as almac from "./scripts/almacenamiento.js";
 	import * as gen from "./scripts/genrandom.js"
@@ -190,7 +208,7 @@ if ($editando){
 		components[campos.indexOf("usu_nombre")].value = gen.regenerar_nombre(components[campos.indexOf("usu_nomb_comp")].value);
 	}
 	document.getElementById("pass_btn").addEventListener("click",gen_contra)
-	if (!editando) { 
+	if (!editando) {
 		gen_contra();
 		components[campos.indexOf("usu_nomb_comp")].addEventListener("input",gen_nombre);
 	}
@@ -219,6 +237,40 @@ if ($editando){
 	}
 
 	sector_selected();
+
+
+
+	/****************/
+	/* POPUP BORRAR */
+	/****************/
+	const dlt_popup = document.getElementById("dlt_popup");
+	function dlt_popup_show(){
+		dlt_popup.classList.toggle("mostrar");
+		dlt_popup.animate([
+			{
+				visibility: "visible",
+				opacity: "0"
+			},
+			{
+				opacity: "1"
+			}
+		],{ fill: "forwards", duration: 200,});
+	}
+	function dlt_popup_hide(){
+		dlt_popup.classList.toggle("mostrar");
+		dlt_popup.animate([
+			{
+				visibility: "visible",
+				opacity: "1"
+			},
+			{
+				opacity: "0",
+				visibility: "hidden",
+			}
+		],{ fill: "forwards", duration: 200,});
+	}
+	document.getElementById("dlt_popup_show").addEventListener("click",dlt_popup_show);
+	document.getElementById("dlt_popup_hide").addEventListener("click",dlt_popup_hide);
 </script>
 
 <?php include("views/mensaje.php"); ?>
