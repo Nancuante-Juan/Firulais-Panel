@@ -16,6 +16,10 @@ export function guardar_datos(key, def){
 	localStorage.setItem(key, def);
 }
 
+export function borrar_datos(key){
+	localStorage.removeItem(key);
+}
+
 // REVISA SI ES COMPATIBLE // https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API/Using_the_Web_Storage_API
 function ALMAC_FUNCIONA() {
 	let storage;

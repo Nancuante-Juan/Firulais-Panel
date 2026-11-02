@@ -166,39 +166,37 @@ if ($editando){
 	import * as almac from "./scripts/almacenamiento.js";
 	import * as gen from "./scripts/genrandom.js";
 	import "./scripts/delete_popup.js";
-
-	const editando = <?= json_encode($editando) ?>;
-
+	
+	const editando = <?= json_encode($e_id) ?>;
+	
 	const campos = ["usu_nomb_comp", "usu_dni", "usu_cuil", "usu_telef", "usu_correo", "usu_nombre", "usu_contra", "usu_sector", "usu_rol"];
 	var components = [];
-
+	
+	function resetear(){
+		for(const elem of campos){
+			almac.borrar_datos(elem + editando);
+		}
+	}
+	if (<?= json_encode(str_contains($prev_error, "correctamente")) ?>){ resetear(); }
+	if (<?= json_encode($prev_error == "") ?> && editando > 0){ resetear(); }
+	
 	for(const elem of campos){
 		var comp = document.getElementById(elem);
 		components.push(comp);
-
-		if (!editando){
-			comp.value = almac.obtener_datos(elem);
-			comp.addEventListener("input",guardar);
-		}
+		comp.value = almac.obtener_datos(elem + editando, comp.value);
+		comp.addEventListener("input",guardar);
 	}
-
+	
 	function guardar(){
 		var i = 0;
 		for(const elem of components){
-			almac.guardar_datos(campos[i],elem.value);
+			almac.guardar_datos(campos[i] + editando, elem.value);
 			i++;
 		}
 	}
 
-	function resetear(){
-		for(const elem of campos){
-			almac.guardar_datos(elem,"");
-		}
-	}
 
-	if (<?= json_encode(str_contains($_SESSION["error"], "correctamente")) ?>){ resetear(); }
 
-	
 	/************************/
 	/* GENERACION ALEATORIA */
 	/************************/
@@ -210,7 +208,7 @@ if ($editando){
 		components[campos.indexOf("usu_nombre")].value = gen.regenerar_nombre(components[campos.indexOf("usu_nomb_comp")].value);
 	}
 	document.getElementById("pass_btn").addEventListener("click",gen_contra)
-	if (!editando) {
+	if (editando === -99) {
 		gen_contra();
 		components[campos.indexOf("usu_nomb_comp")].addEventListener("input",gen_nombre);
 	}
