@@ -1,4 +1,2 @@
-- Editar roles
-	- poder borrarlos
 - Poder buscar empleados y usar los filtros de orden de la barra superior
 - Sistema de permisos (ME QUIERO MATAR)

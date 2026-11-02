@@ -14,15 +14,15 @@ class CONT_usu {
 			
 			if (empty($resul)){
 				if ($_POST["nombre_ingresado"] == "ADMIN") {
-					$_SESSION["error"] = "ERROR: algún pendejo borró la cuenta de ADMIN y ahora no se puede acceder al sistema xd.";
+					$_SESSION["error"] .= "ERROR: algún pendejo borró la cuenta de ADMIN y ahora no se puede acceder al sistema xd.<br/>";
 					return;
 				}
-				$_SESSION["error"] = "ERROR: el usuario no existe.";
+				$_SESSION["error"] .= "ERROR: el usuario no existe.<br/>";
 				return;
 			} 
 
 			if (!password_verify($_POST["contrasena_ingresada"], $resul['usu_contra'])) {
-				$_SESSION["error"] = "ERROR: contraseña incorrecta.";
+				$_SESSION["error"] .= "ERROR: contraseña incorrecta.<br/>";
 				return;
 			}
 
@@ -59,10 +59,7 @@ class CONT_usu {
 
 		#verfica que el usuairo no exista
 		$resul = MOD_usu::usuario_especifico($_POST["usu_nombre"]);
-		if (!empty($resul)){
-			$_SESSION["error"] = "ERROR: el usuario ya existe.";
-			return;
-		}
+		if (!empty($resul)){ $_SESSION["error"] .= "ERROR: ya hay otro usuario con el mismo nombre.<br/>"; return; }
 		
 		$telefono = UTIL::corregir_tel($_POST["usu_telef"]);
 
@@ -187,21 +184,23 @@ class CONT_usu {
 		$_SESSION["error"] = "";
 		
 		UTIL::revisar_int($_GET["e"], "el ID del usuario");
-		if ($_SESSION["error"] != "") { header('Location: /lista'); return; }
+		if ($_SESSION["error"] != "") { return; }
 		$resul = MOD_usu::usuario_complejo_especifico($_GET["e"]);
-		if (empty($resul)){ $_SESSION["error"] .= "ERROR: el usuario no existe."; }
+		if (empty($resul)){ $_SESSION["error"] .= "ERROR: el usuario no existe.<br/>"; }
 		
 		UTIL::revisar_string($_POST["usu_nombre"], "el nombre de usuario");
 		UTIL::revisar_string($_POST["usu_contra"], "la contraseña", false);
 		UTIL::revisar_string($_POST["usu_nomb_comp"], "el nombre completo");
 		UTIL::revisar_string($_POST["usu_correo"], "el correo", false, 254);
-
+		
 		if (empty($_POST["usu_rol"])){ $_SESSION["error"] .= "ERROR: dele un rol al usuario.<br/>"; }
 		UTIL::revisar_int($_POST["usu_dni"], "el DNI", [8]);
 		UTIL::revisar_int($_POST["usu_cuil"], "el CUIL", [11]);
 		UTIL::revisar_int($_POST["usu_telef"], "el teléfono", [6,10,11,12,13,14], false);
-
-		if ($_SESSION["error"] != "") { header('Location: /anadir_usuario?e='.$_GET["e"]); return; }
+		$resul2 = MOD_usu::usuario_especifico($_POST["usu_nombre"]);
+		if (!empty($resul2)){ if ($resul2["usu_id"] != $_GET["e"]) { $_SESSION["error"] .= "ERROR: ya hay otro usuario con el mismo nombre.<br/>"; }}
+		
+		if ($_SESSION["error"] != "") { return; }
 		
 		$telefono = UTIL::corregir_tel($_POST["usu_telef"]);
 		
@@ -231,10 +230,8 @@ class CONT_usu {
 				);
 			}
 			$_SESSION["error"] = "Se ha modificado al usuario ".$_POST["usu_nomb_comp"]." correctamente :D";
-			header('Location: /lista');
 		} catch (Exception $e) {
 			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
-			header('Location: /anadir_usuario?e='.$_GET["e"]);
 		}
 	}
 
@@ -250,7 +247,7 @@ class CONT_usu {
 		if ($_SESSION["error"] != "") { return; }
 		
 		$resul = MOD_usu::usuario_complejo_especifico($_GET["e"]);
-		if (empty($resul)){ $_SESSION["error"] .= "ERROR: el usuario no existe."; }
+		if (empty($resul)){ $_SESSION["error"] .= "ERROR: el usuario no existe.<br/>"; }
 		if ($_SESSION["error"] != "") { return; }
 
 		try {

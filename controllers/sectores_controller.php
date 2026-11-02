@@ -3,7 +3,7 @@ require_once "models/sectores_model.php";
 require_once "core/utilidades.php";
 class CONT_sect {
 
-	public static function listar_como_opciones(string $selected): void{
+	public static function listar_como_opciones(string $selected = ""): void{
 		try {
 			$lista = MOD_sect::listar();
 			foreach ($lista as $elem){
@@ -34,10 +34,7 @@ class CONT_sect {
 
 		#verificar si el sector ya existe
 		$resul = MOD_sect::sector_especifico($_POST["sect_nombre"]);
-		if (!empty($resul)){
-			$_SESSION["error"] = "ERROR: el sector ya existe.";
-			return;
-		}
+		if (!empty($resul)){$_SESSION["error"] = "ERROR: ya hay otro sector con el mismo nombre.<br/>"; return; }
 
 		try {
 			MOD_sect::anadir(
@@ -78,6 +75,9 @@ class CONT_sect {
 		}
 	}
 
+
+
+
 	public static function intentar_modificar_sector():void{
 		CONT_sect::modificar_sector();
 		if ((str_contains($_SESSION["error"], "correctamente"))) {
@@ -87,8 +87,6 @@ class CONT_sect {
 		}
 	}
 
-
-
 	private static function modificar_sector():void {
 		$_SESSION["error"] = "";
 
@@ -96,9 +94,11 @@ class CONT_sect {
 		if ($_SESSION["error"] != "") { return; }
 		
 		$resul = MOD_sect::sector_especifico_por_id($_GET["e"]);
-		if (empty($resul)){ $_SESSION["error"] .= "ERROR: el sector no existe."; }
+		if (empty($resul)){ $_SESSION["error"] .= "ERROR: el sector no existe.<br/>"; }
 		UTIL::revisar_string($_POST["sect_nombre"], "el nombre del sector");
 		UTIL::revisar_string($_POST["sect_ubicac"], "la ubicación", false);
+		$resul2 = MOD_sect::sector_especifico($_POST["sect_nombre"]);
+		if (!empty($resul2)){ if ($resul2["sect_id"] != $_GET["e"]) { $_SESSION["error"] .= "ERROR: ya hay otro sector con el mismo nombre.<br/>"; }}
 		if ($_SESSION["error"] != "") { return; }
 		
 		try {
@@ -114,6 +114,7 @@ class CONT_sect {
 	}
 
 
+
 	public static function intentar_borrar_sector():void {
 		CONT_sect::borrar_sector();
 		header('Location: /lista_roles');
@@ -126,12 +127,12 @@ class CONT_sect {
 		if ($_SESSION["error"] != "") { return; }
 		
 		$resul = MOD_sect::sector_especifico_por_id($_GET["e"]);
-		if (empty($resul)){ $_SESSION["error"] .= "ERROR: el sector no existe."; }
+		if (empty($resul)){ $_SESSION["error"] .= "ERROR: el sector no existe.<br/>"; }
 		if ($_SESSION["error"] != "") { return; }
 
 		require_once "models/roles_model.php";
 		$resul2 = MOD_rol::roles_con_sector($_GET["e"]);
-		if (!empty($resul2)){ $_SESSION["error"] .= "ERROR: siguen habiendo roles dentro de este sector."; }
+		if (!empty($resul2)){ $_SESSION["error"] .= "ERROR: siguen habiendo roles dentro de este sector.<br/>"; }
 		if ($_SESSION["error"] != "") { return; }
 		
 		try {

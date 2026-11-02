@@ -96,4 +96,14 @@ class MOD_usu {
 		DB::$com->bindParam(':id', $id);
 		DB::$com->execute();
 	}
+
+
+
+	
+	public static function usuarios_con_rol(int $rol_id): mixed {
+		DB::preparar("SELECT * FROM usuarios WHERE USU_rol = :rol_id;", "listar_usuarios_con_rol");
+		DB::$com->bindParam(':rol_id', $rol_id);
+		DB::$com->execute();
+		return DB::$com->fetchAll();
+	}
 }

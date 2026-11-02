@@ -16,14 +16,12 @@ $result_url = "TRY_anadir_sector";
 if ($editando){
 	$e_id  = $_GET["e"];
 	UTIL::revisar_int($e_id, "el ID del sector");
-	if ($_SESSION["error"] != ""){
-		header('Location: /lista_roles');
-		return;
-	}
+	if ($_SESSION["error"] != ""){ header('Location: /lista_roles'); return; }
+	
 	$result_url = "TRY_modificar_sector?e=".$e_id;
 	$e_dat = CONT_sect::recuperar_sector($e_id);
 	if ($e_dat == []){
-		$_SESSION["error"] = "ERROR: el sector no existe.";
+		$_SESSION["error"] .= "ERROR: el sector no existe.<br/>";
 		header('Location: /lista_roles');
 		return;
 	}

@@ -37,7 +37,7 @@ if ($editando){
 	$result_url = "TRY_modificar_usuario?e=".$e_id;
 	$e_dat = CONT_usu::recuperar_usuario($e_id);
 	if ($e_dat == []){
-		$_SESSION["error"] = "ERROR: el usuario no existe.";
+		$_SESSION["error"] .= "ERROR: el usuario no existe.<br/>";
 		header('Location: /lista');
 		return;
 	}
