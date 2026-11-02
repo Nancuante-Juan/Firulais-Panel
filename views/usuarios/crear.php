@@ -149,7 +149,7 @@ if ($editando){
 </form>
 </div>
 
-<div class="popup" id="dlt_popup">
+<div class="popup ocultar" id="dlt_popup">
 	<div>
 		<h1>¿Deseas borrar al usuario <?= $e_dat["usu_nombre_completo"] ?>?</h1>
 		<div class="color_min">Esta acción no se puede deshacer.</div>
@@ -244,8 +244,11 @@ if ($editando){
 	/* POPUP BORRAR */
 	/****************/
 	const dlt_popup = document.getElementById("dlt_popup");
+	var dlt_popup_shown = false;
 	function dlt_popup_show(){
-		dlt_popup.classList.toggle("mostrar");
+		if (dlt_popup_shown === true) {return;}
+		dlt_popup_shown = true;
+		dlt_popup.classList.replace("ocultar","mostrar");
 		dlt_popup.animate([
 			{
 				visibility: "visible",
@@ -257,7 +260,9 @@ if ($editando){
 		],{ fill: "forwards", duration: 200,});
 	}
 	function dlt_popup_hide(){
-		dlt_popup.classList.toggle("mostrar");
+		if (dlt_popup_shown === false) {return;}
+		dlt_popup_shown = false;
+		dlt_popup.classList.replace("mostrar","ocultar");
 		dlt_popup.animate([
 			{
 				visibility: "visible",
