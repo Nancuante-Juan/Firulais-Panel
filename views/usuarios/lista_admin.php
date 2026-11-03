@@ -27,11 +27,36 @@
 	</div>
 	<div class="v">
 		<div class="topbar">
-			<img src="assets/icons/search.png" class="icon_sobreizq">
-			<input type="text" placeholder="Buscar..." class="icon_debajizq">
-			<select name="" id="">
-				<option value="">Agrupar por sector</option>
-			</select>
+			<form method="get" class="<?= isset($_GET["b"]) ? "" : "sin_buscar" ?>">
+				<button type="submit"><img src="assets/icons/search.png"></button>
+				<input type="text" id="b" name="b" placeholder="Buscar..." value="<?= $_GET["b"] ?>">
+				<a class="borrar_btn" href="/lista" title="Borrar búsqueda"><img src="assets/icons/backspace.png" alt="Borrar"></a>
+				<select class="autohide" id="t" name="t">
+					<option value="usu_nombre_completo" <?= $_GET["t"]=="usu_nombre_completo" ? "selected":""?>>Buscar por nombre completo</option>
+					<option value="usu_nombre" <?= $_GET["t"]=="usu_nombre" ? "selected":""?>>Buscar por nombre de usuario</option>
+					<option value="usu_dni" <?= $_GET["t"]=="usu_dni" ? "selected":""?>>Buscar por DNI</option>
+					<option value="usu_tel" <?= $_GET["t"]=="usu_tel" ? "selected":""?>>Buscar por teléfono</option>
+					<option value="usu_correo" <?= $_GET["t"]=="usu_correo" ? "selected":""?>>Buscar por correo</option>
+					<option value="rol_nombre" <?= $_GET["t"]=="rol_nombre" ? "selected":""?>>Buscar por rol</option>
+					<option value="sect_nombre" <?= $_GET["t"]=="sect_nombre" ? "selected":""?>>Buscar por sector</option>
+					<option value="???" <?= $_GET["t"]=="???" ? "selected":""?>>Buscar por conexión</option>
+				</select>
+			</form>
+			<script>
+				var buscado = <?= json_encode(isset($_GET["b"])) ?>;
+				var deberia_redigir = buscado;
+				var t = document.getElementById("t");
+				var b = document.getElementById("b");
+				b.addEventListener("input",escribio);
+				t.addEventListener("input",cambio_tipo);
+				
+				function escribio() { deberia_redigir = false; }
+				function cambio_tipo() {
+					if (deberia_redigir){
+						window.location.href = "/lista?b="+b.value+"&t="+t.value;
+					}
+				}
+			</script>
 			<a class="primario" href="anadir_usuario"><img src="assets/icons/add.png" alt="+"> Añadir empleado</a>
 		</div>
 		<div class="view">

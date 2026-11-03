@@ -35,6 +35,7 @@ $imagenes = [
 	"assets/walls/wolfgang-hasselmann-SL9-binlR_k-unsplash.jpg",
 	"assets/walls/yunming-wang-Dy_007aYzqI-unsplash.jpg",
 	"assets/walls/zacharie-elbaz-BP8ZkZkWYvU-unsplash.jpg",
+	"assets/walls/logan-voss-vGbP9Wjc4BE-unsplash.jpg",
 ];
 
 function get_wall(){

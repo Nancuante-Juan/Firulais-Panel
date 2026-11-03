@@ -30,7 +30,7 @@
 
 .content {
 	padding: var(--espacio_margen);
-	width: 100%;
+	width: calc(100% - var(--espacio_margen) * 2);
 	max-width: 50rem;
 	display: flex;
 	flex-direction: column;
@@ -192,9 +192,27 @@
 	gap: var(--espacio_topbar);
 	padding-inline: var(--espacio_topbar);
 }
-.topbar > input {
-	width: 100%;
+.topbar > form { display: flex; flex-direction: row; width: 100%; gap: 0.1rem; }
+.topbar > form > input { width: 100%; }
+.topbar > form > * { border-radius: 0; }
+.topbar > form > *:first-child{
+	border-top-left-radius: var(--redondo_normal);
+	border-bottom-left-radius: var(--redondo_normal);
 }
+.topbar > form > *:last-child{
+	border-top-right-radius: var(--redondo_normal);
+	border-bottom-right-radius: var(--redondo_normal);
+}
+.topbar > .sin_buscar > .autohide { display: none; }
+.topbar > .sin_buscar:hover > .autohide { display: flex; }
+.topbar > .sin_buscar:focus-within > .autohide { display: flex; }
+.topbar > .sin_buscar > input { 
+	border-top-right-radius: var(--redondo_normal);
+	border-bottom-right-radius: var(--redondo_normal);
+}
+.topbar > .sin_buscar:hover > input { border-radius: 0; }
+.topbar > .sin_buscar:focus-within > input { border-radius: 0; }
+.topbar > .sin_buscar > .borrar_btn { display: none; }
 
 /*********/
 /* OTROS */

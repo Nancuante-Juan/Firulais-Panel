@@ -3,7 +3,37 @@ require_once("core/DB.php");
 class MOD_usu {
 
 	public static function listar(): mixed {
-		DB::preparar("SELECT * FROM usuarios u JOIN roles r ON u.USU_rol = r.ROL_id JOIN sectores s ON r.ROL_sector = s.SECT_id ORDER BY USU_rol;", "listar_usuarios");
+		DB::preparar("SELECT * FROM usuarios u
+					JOIN roles r ON u.USU_rol = r.ROL_id
+					JOIN sectores s ON r.ROL_sector = s.SECT_id
+					ORDER BY USU_rol;",
+					"listar_usuarios");
+		DB::$com->execute();
+		return DB::$com->fetchAll();
+	}
+
+
+
+	public static function buscar(string $busqueda, string $operacion): mixed {
+		DB::preparar("SELECT * FROM usuarios u
+					JOIN roles r ON u.USU_rol = r.ROL_id
+					JOIN sectores s ON r.ROL_sector = s.SECT_id
+					WHERE ".$operacion." ILIKE (:buscar)
+					ORDER BY USU_rol;",
+					"buscar_usuarios".$operacion);
+		DB::$com->bindParam(':buscar', $busqueda);
+		DB::$com->execute();
+		return DB::$com->fetchAll();
+	}
+
+	public static function buscar_numero(string $busqueda, string $operacion): mixed {
+		DB::preparar("SELECT * FROM usuarios u
+					JOIN roles r ON u.USU_rol = r.ROL_id
+					JOIN sectores s ON r.ROL_sector = s.SECT_id
+					WHERE CAST(".$operacion." AS VARCHAR(63)) ILIKE (:buscar)
+					ORDER BY USU_rol;",
+					"buscar_usuarios".$operacion);
+		DB::$com->bindParam(':buscar', $busqueda);
 		DB::$com->execute();
 		return DB::$com->fetchAll();
 	}

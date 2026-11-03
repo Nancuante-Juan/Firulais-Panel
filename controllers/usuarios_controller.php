@@ -122,7 +122,39 @@ class CONT_usu {
 
 	public static function listar_por_sector_en_lista(): void{
 		try {
-			$lista = MOD_usu::listar();
+			$b = "";
+			if (isset($_GET["b"])){
+				if (!empty($_GET["b"])){
+					if (UTIL::revisar_string($_GET["b"],"la busqueda")){
+						$b = $_GET["b"];
+					}
+				}
+			}
+			$t = "";
+			$convert = false;
+			if (isset($_GET["t"])){
+				if (!empty($_GET["t"])){
+					$TIPOS = ["usu_nombre_completo","usu_nombre","usu_dni","usu_tel","usu_correo","rol_nombre","sect_nombre"];
+					if (in_array($_GET["t"],$TIPOS)){
+						$t = $_GET["t"];
+					}
+					$TIPOS_NUM = ["usu_dni","usu_tel"];
+					if (in_array($_GET["t"],$TIPOS_NUM)){
+						$convert = true;
+					}
+				}
+			}
+			
+			$lista = [];
+			if ($b == "" || $t == ""){
+				$lista = MOD_usu::listar();
+			} else {
+				if ($convert){
+					$lista = MOD_usu::buscar_numero("%".(string)$b."%", $t);
+				} else {
+					$lista = MOD_usu::buscar("%".(string)$b."%", $t);
+				}
+			}
 			$prev_sector = -1;
 			foreach ($lista as $elem){
 				if ($prev_sector != $elem["sect_id"]){
