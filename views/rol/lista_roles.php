@@ -135,7 +135,7 @@ class VIS_roles {
 		}
 		echo "</div></div>";
 
-		if ($t = "sector"){return;}
+		if ($t == "sector"){return;}
 
 		# SECTORES SIN MOSTRAR
 		$lista_sectores = CONT_sect::listar();

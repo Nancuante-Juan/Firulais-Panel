@@ -88,39 +88,8 @@ class CONT_usu {
 	}
 
 
-	
-	public static function listar_en_lista(): void{
-		try {
-			echo "<div class='lista'>";
-			$lista = MOD_usu::listar();
-			foreach ($lista as $elem){
-				echo "
-				<div class='item'>
-					<div class='vtext'>
-						<div>".$elem["usu_nombre_completo"]."</div>
-						<div class='texto_peque color_min'>".number_format($elem["usu_dni"],0," ", ".")." (".number_format($elem["usu_cuil"],0," ", ".").")</div>
-					</div>
-					<div class='vtext tert'>
-						<div>".$elem["rol_nombre"]."</div>
-						<div class='texto_peque color_min'>".$elem["sect_nombre"]."</div>
-					</div>
-					<div class='grupo h'>
-						<a href='tel:+".$elem["usu_tel"]."' title='+".$elem["usu_tel"]."'><img src='assets/icons/call.png'></a>
-						<a href='mailto:".$elem["usu_correo"]."' title='".$elem["usu_correo"]."'><img src='assets/icons/mail.png'></a>
-					</div>
-					<a href='anadir_usuario?e=".$elem["usu_id"]."'><img src='assets/icons/edit.png'></a>
-				</div>";
-			}
-			echo "</div>";
-		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
-			return;
-		}
-	}
 
-
-
-	public static function listar_por_sector_en_lista(): void{
+	public static function listar_por_sector_en_lista(): array{
 		try {
 			$b = "";
 			if (isset($_GET["b"])){
@@ -155,40 +124,11 @@ class CONT_usu {
 					$lista = MOD_usu::buscar("%".(string)$b."%", $t);
 				}
 			}
-			$prev_sector = -1;
-			foreach ($lista as $elem){
-				if ($prev_sector != $elem["sect_id"]){
-					if ($prev_sector != -1){
-						echo "</div></div>";
-					}
-					echo "
-					<div class='v gap_partes'>
-					<h2 class='w_full'>".$elem["sect_nombre"]."</h2>
-					<div class='lista'>";
-					$prev_sector = $elem["sect_id"];
-				}
-
-				echo "
-				<div class='item'>
-					<div class='vtext'>
-						<div>".$elem["usu_nombre_completo"]."</div>
-						<div class='texto_peque color_min'>".number_format($elem["usu_dni"],0," ", ".")." (".number_format($elem["usu_cuil"],0," ", ".").")</div>
-					</div>
-					<div class='vtext tert'>
-						<div class='texto_peque color_min'>".$elem["rol_nombre"]."</div>
-					</div>
-					<div class='grupo h'>
-						<a href='tel:+".$elem["usu_tel"]."' title='+".$elem["usu_tel"]."'><img src='assets/icons/call.png'></a>
-						<a href='mailto:".$elem["usu_correo"]."' title='".$elem["usu_correo"]."'><img src='assets/icons/mail.png'></a>
-					</div>
-					<a href='anadir_usuario?e=".$elem["usu_id"]."'><img src='assets/icons/edit.png'></a>
-				</div>";
-			}
 			
-			echo "</div></div>";
+			return $lista;
 		} catch (Exception $e) {
 			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
-			return;
+			return [];
 		}
 	}
 

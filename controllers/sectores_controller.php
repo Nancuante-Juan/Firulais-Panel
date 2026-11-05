@@ -23,7 +23,7 @@ class CONT_sect {
 
 	public static function intentar_crear_sector(): void {
 		CONT_sect::crear();
-		header('Location: /anadir_sector');	
+		header('Location: /anadir_sector');
 	}
 
 	private static function crear(): void{

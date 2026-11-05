@@ -56,7 +56,7 @@ if ($editando){
 					<label for="rol_sector">Sector:</label>
 					<select name="rol_sector" id="rol_sector" required>
 						<option value="">---Selecciona una opción---</option>
-						<?php 
+						<?php
 							CONT_sect::listar_como_opciones($e_dat["rol_sector"]);
 						?>
 						<option disabled>────────────────────</option>
@@ -69,10 +69,10 @@ if ($editando){
 			<h2>Permisos</h2>
 			Aquí iria la lista de permisos. Dejennos cookear.
 			<img src="assets/placeholder.jpg" width=300>
-
+			
 		</div>
 	</div>
-
+	
 	<div class="h j_end gap_partes">
 		<button type="submit" class="primario">
 			<img src="assets/icons/accept.png">
@@ -116,8 +116,8 @@ if ($editando){
 			i++;
 		}
 	}
-
-
+	
+	
 	/***************/
 	/* SELECCIONES */
 	/***************/
