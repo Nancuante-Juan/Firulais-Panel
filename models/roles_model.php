@@ -42,12 +42,35 @@ class MOD_rol {
 
 	public static function listar_por_sector(): mixed {
 		DB::preparar("SELECT * FROM roles r 
-					JOIN sectores s ON r.rol_sector = s.sect_id 
-					ORDER BY sect_nombre, rol_nombre;", "listar_roles_y_sectores");
+					JOIN sectores s ON r.rol_sector = s.sect_id
+					ORDER BY sect_nombre, rol_nombre;", "listar_roles_agrupar_por_sectores");
 		DB::$com->execute();
 		return DB::$com->fetchAll();
 	}
 
+
+
+	public static function buscar_roles_agrupar_por_sector(string $busqueda): mixed {
+		DB::preparar("SELECT * FROM roles r 
+					JOIN sectores s ON r.rol_sector = s.sect_id
+					WHERE rol_nombre ILIKE :buscar
+					ORDER BY sect_nombre, rol_nombre;", "buscar_roles_agrupar_por_sectores");
+		DB::$com->bindParam(':buscar', $busqueda);
+		DB::$com->execute();
+		return DB::$com->fetchAll();
+	}
+
+
+
+	public static function listar_roles_buscar_sector(string $busqueda): mixed {
+		DB::preparar("SELECT * FROM roles r 
+					JOIN sectores s ON r.rol_sector = s.sect_id
+					WHERE sect_nombre ILIKE :buscar
+					ORDER BY sect_nombre, rol_nombre;", "listar_roles_buscar_por_sectores");
+		DB::$com->bindParam(':buscar', $busqueda);
+		DB::$com->execute();
+		return DB::$com->fetchAll();
+	}
 
 
 	public static function rol_especifico(string $nombre): mixed{

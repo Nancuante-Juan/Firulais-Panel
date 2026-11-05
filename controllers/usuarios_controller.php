@@ -130,7 +130,7 @@ class CONT_usu {
 					}
 				}
 			}
-			$t = "";
+			$t = "usu_nombre_completo";
 			$convert = false;
 			if (isset($_GET["t"])){
 				if (!empty($_GET["t"])){

@@ -55,4 +55,15 @@ class MOD_sect {
 		DB::$com->bindParam(':id', $id);
 		DB::$com->execute();
 	}
+
+
+
+	public static function buscar (string $busqueda): mixed {
+		DB::preparar("SELECT * FROM sectores
+					WHERE sect_nombre ILIKE :buscar
+					ORDER BY sect_nombre;", "buscar_sectores");
+		DB::$com->bindParam(':buscar', $busqueda);
+		DB::$com->execute();
+		return DB::$com->fetchAll();
+	}
 }

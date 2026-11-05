@@ -142,4 +142,27 @@ class CONT_sect {
 			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
 		}
 	}
+
+	public static function listar_sectores(): array{
+		try {
+			$b = "";
+			if (isset($_GET["b"])){
+				if (!empty($_GET["b"])){
+					if (UTIL::revisar_string($_GET["b"],"la busqueda")){
+						$b = $_GET["b"];
+					}
+				}
+			}
+			$lista = [];
+			if ($b == ""){
+				$lista = MOD_sect::listar();
+			} else {
+				$lista = MOD_sect::buscar('%'.$b.'%');
+			}
+			return $lista;
+		} catch (Exception $e) {
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
+			return [];
+		}
+	}
 }

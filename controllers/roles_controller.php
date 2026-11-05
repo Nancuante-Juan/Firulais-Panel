@@ -2,7 +2,7 @@
 require_once "models/roles_model.php";
 require_once "controllers/sectores_controller.php";
 require_once "core/utilidades.php";
-class CONT_roles {
+class CONT_roles{
 
 	public static function listar_como_opciones(string $selected = ""): void{
 		try {
@@ -37,57 +37,32 @@ class CONT_roles {
 
 
 
-	public static function listar_por_sectores_en_lista(): void{
+	public static function listar_por_sectores_en_lista(string $t = "rol"): array{
 		try {
-			$sectores_ya_mostrados = [];
-			$lista = MOD_rol::listar_por_sector();
-			$prev_sector = -1;
-			foreach ($lista as $elem){
-				if ($prev_sector != $elem["sect_id"]){
-					if ($prev_sector != -1){
-						echo "</div></div>";
+			$b = "";
+			if (isset($_GET["b"])){
+				if (!empty($_GET["b"])){
+					if (UTIL::revisar_string($_GET["b"],"la busqueda")){
+						$b = $_GET["b"];
 					}
-					echo "
-					<div class='v gap_partes'>
-					<div class='h gap_partes a_cen'>
-						<div class='v w_full'>
-							<h2>".$elem["sect_nombre"]."</h2>
-							<div class='color_min texto_peque'>".$elem["sect_ubicac"]."</div>
-						</div>
-						<a href='anadir_sector?e=".$elem["sect_id"]."'><img src='assets/icons/edit.png'></a>
-					</div>
-					<div class='lista'>";
-					$sectores_ya_mostrados[] = ($elem["sect_id"]);
-					$prev_sector = $elem["sect_id"];
 				}
-
-				echo "
-				<div class='item'>
-					<div class='vtext'>
-						<div>".$elem["rol_nombre"]."</div>
-					</div>
-					<a href='anadir_rol?e=".$elem["rol_id"]."'><img src='assets/icons/edit.png'></a>
-				</div>";
 			}
-			echo "</div></div>";
-
-			# SECTORES SIN MOSTRAR
-			$lista_sectores = CONT_sect::listar();
-			foreach ($lista_sectores as $elem){
-				if (in_array($elem["sect_id"], $sectores_ya_mostrados)) { continue; }
-
-				echo "
-				<div class='h gap_partes a_cen'>
-					<div class='v w_full'>
-						<h2>".$elem["sect_nombre"]."</h2>
-						<div class='color_min texto_peque'>".$elem["sect_ubicac"]."</div>
-					</div>
-					<a href='anadir_sector?e=".$elem["sect_id"]."'><img src='assets/icons/edit.png'></a>
-				</div>";
+			$lista = [];
+			if ($b == ""){
+				$lista = MOD_rol::listar_por_sector();
+			} else {
+				switch ($t){
+					case "rol":
+						$lista = MOD_rol::buscar_roles_agrupar_por_sector('%'.$b.'%');
+						break;
+					case "sector":
+						$lista = MOD_rol::listar_roles_buscar_sector('%'.$b.'%');
+				}
 			}
+			return $lista;
 		} catch (Exception $e) {
 			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
-			return;
+			return [];
 		}
 	}
 
