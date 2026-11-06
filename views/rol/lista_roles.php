@@ -160,7 +160,7 @@ class VIS_roles {
 
 class VIS_sectores {
 	public static function listar_sectores():void{
-		$lista = CONT_sect::listar_sectores();
+		$lista = CONT_sect::listabusca_sectores();
 		if ($lista == []){
 			echo "<div class='noresultados'><img src='assets/icons/noresults.png'>No se encotraron sectores con ese nombre</div>";
 			return;

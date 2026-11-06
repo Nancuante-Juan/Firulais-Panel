@@ -3,24 +3,6 @@ require_once "models/sectores_model.php";
 require_once "core/utilidades.php";
 class CONT_sect {
 
-	public static function listar_como_opciones(string $selected = ""): void{
-		try {
-			$lista = MOD_sect::listar();
-			foreach ($lista as $elem){
-				if ((string)$elem["sect_id"] == $selected){
-					echo "<option value='".$elem["sect_id"]."' selected='selected'>".$elem["sect_nombre"]."</option>";
-				} else {
-					echo "<option value='".$elem["sect_id"]."'>".$elem["sect_nombre"]."</option>";
-				}
-			}
-		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
-			return;
-		}
-	}
-
-
-
 	public static function intentar_crear_sector(): void {
 		CONT_sect::crear();
 		header('Location: /anadir_sector');
@@ -143,7 +125,7 @@ class CONT_sect {
 		}
 	}
 
-	public static function listar_sectores(): array{
+	public static function listabusca_sectores(): array{
 		try {
 			$b = "";
 			if (isset($_GET["b"])){

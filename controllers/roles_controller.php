@@ -3,25 +3,7 @@ require_once "models/roles_model.php";
 require_once "controllers/sectores_controller.php";
 require_once "core/utilidades.php";
 class CONT_roles{
-
-	public static function listar_como_opciones(string $selected = ""): void{
-		try {
-			$lista = MOD_rol::listar();
-			foreach ($lista as $elem){
-				if ((string)$elem["rol_id"] == $selected){
-					echo "<option value='".$elem["rol_id"]."' selected='selected'>".$elem["rol_nombre"]."</option>";
-				} else {
-					echo "<option value='".$elem["rol_id"]."'>".$elem["rol_nombre"]."</option>";
-				}
-			}
-		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
-			return;
-		}
-	}
-
-
-
+	
 	public static function listar(): array {
 		try {
 			$list = MOD_rol::listar();

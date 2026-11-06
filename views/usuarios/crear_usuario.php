@@ -134,7 +134,7 @@ if ($editando){
 							<select name="usu_sector" id="usu_sector" required>
 								<option value="">---Selecciona una opción---</option>
 								<?php 
-									CONT_sect::listar_como_opciones(htmlspecialchars($e_dat["rol_sector"]));
+									VIST_usu::listar_sectores_como_opciones(htmlspecialchars($e_dat["rol_sector"]));
 								?>
 								<option disabled>────────────────────</option>
 								<option value="+">+ Nuevo sector</option>
@@ -145,7 +145,7 @@ if ($editando){
 							<select name="usu_rol" id="usu_rol" required>
 								<option value="">---Seleccione un rol---</option>
 								<?php 
-									CONT_roles::listar_como_opciones(htmlspecialchars($e_dat["usu_rol"]));
+									VIST_usu::listar_roles_como_opciones(htmlspecialchars($e_dat["usu_rol"]));
 								?>
 								<option disabled>────────────────────</option>
 								<option value="+">+ Nuevo rol</option>
@@ -272,7 +272,25 @@ if ($editando){
 
 <?php
 class VIST_usu {
-	public static function listar_roles(){
-		
+	public static function listar_sectores_como_opciones(string $selected): void{
+		$lista = CONT_sect::listar();
+		foreach ($lista as $elem){
+			if ((string)$elem["sect_id"] == $selected){
+				echo "<option value='".$elem["sect_id"]."' selected='selected'>".$elem["sect_nombre"]."</option>";
+			} else {
+				echo "<option value='".$elem["sect_id"]."'>".$elem["sect_nombre"]."</option>";
+			}
+		}
+	}
+
+	public static function listar_roles_como_opciones(string $selected): void{
+		$lista = CONT_roles::listar();
+		foreach ($lista as $elem){
+			if ((string)$elem["rol_id"] == $selected){
+				echo "<option value='".$elem["rol_id"]."' selected='selected'>".$elem["rol_nombre"]."</option>";
+			} else {
+				echo "<option value='".$elem["rol_id"]."'>".$elem["rol_nombre"]."</option>";
+			}
+		}
 	}
 }
