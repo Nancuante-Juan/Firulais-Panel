@@ -39,7 +39,7 @@ if ($editando){
 </head>
 <body>
 <div class="filtro">
-<form action="<?= $result_url ?>" method="post" class="pantalla p_rol">
+<form action="<?= $result_url ?>" method="post" class="pantalla p_rol" autocomplete="off">
 	<div class="h j_beetw a_cen" style="gap:1.6rem;">
 		<h1 class="w_full"><?= $editando ? "Modificar" : "Añadir"?> rol</h1>
 		<?= $editando ? "<button type='button' class='cerrar_btn' id='dlt_popup_show'><img src='assets/icons/delete.png' alt='Eliminar'></button>" : ""?>
@@ -50,14 +50,14 @@ if ($editando){
 			<div class="h gap_partes">
 				<div class="v w_full">
 					<label for="rol_nombre">Nombre:</label>
-					<input id="rol_nombre" name="rol_nombre" type="text" value="<?= $e_dat["rol_nombre"] ?>" autofocus required>
+					<input id="rol_nombre" name="rol_nombre" type="text" value="<?= htmlspecialchars($e_dat["rol_nombre"]) ?>" autofocus required>
 				</div>
 				<div class="v w_full">
 					<label for="rol_sector">Sector:</label>
 					<select name="rol_sector" id="rol_sector" required>
 						<option value="">---Selecciona una opción---</option>
 						<?php
-							CONT_sect::listar_como_opciones($e_dat["rol_sector"]);
+							CONT_sect::listar_como_opciones(htmlspecialchars($e_dat["rol_sector"]));
 						?>
 						<option disabled>────────────────────</option>
 						<option value="+">+ Nuevo sector</option>
@@ -116,12 +116,16 @@ if ($editando){
 			i++;
 		}
 	}
-	
+
+	addEventListener("keyup", exit);
+	function exit(e){ if(e.code === "Escape"){ window.location.assign("/lista_roles"); }}
+
+
 	
 	/***************/
 	/* SELECCIONES */
 	/***************/
-	sector_select = document.getElementById("rol_sector");
+	var sector_select = document.getElementById("rol_sector");
 	sector_select.addEventListener("input",sector_selected);
 	function sector_selected(){
 		if (sector_select.value === "+") {

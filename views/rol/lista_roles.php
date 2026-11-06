@@ -33,7 +33,7 @@
 		<div class="topbar">
 			<form method="get" class="<?= isset($_GET["b"]) ? "" : "sin_buscar" ?>">
 				<button type="submit"><img src="assets/icons/search.png"></button>
-				<input type="text" name="b" id="b" placeholder="Buscar..." value="<?= htmlspecialchars($_GET["b"]) ?>">
+				<input type="text" name="b" id="b" placeholder="Buscar..." value="<?= htmlspecialchars($_GET["b"]) ?>" autofocus onFocus="this.select()">
 				<select class="autohide" id="t" name="t">
 					<option value="rol" <?= $_GET["t"]=="rol" ? "selected":""?>>Buscar rol</option>
 					<option value="sector" <?= $_GET["t"]=="sector" ? "selected":""?>>Buscar sector</option>
@@ -54,6 +54,9 @@
 						window.location.href = "/lista_roles?b="+b.value+"&t="+t.value;
 					}
 				}
+
+				addEventListener("keyup", exit);
+				function exit(e){ if(e.code === "Escape"){ window.location.assign("/lista_roles"); }}
 			</script>
 			<a class="secundario" href="anadir_sector"><img src="assets/icons/add.png" alt="+"> Añadir sector</a>
 			<a class="primario" href="anadir_rol"><img src="assets/icons/add.png" alt="+"> Añadir rol</a>

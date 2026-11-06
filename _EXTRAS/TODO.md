@@ -1,4 +1,3 @@
 - pasar toda el html a las vistas
-- asegurarse que el usuario no inyecte mierda en la pagina con htmlspeciachars()
 - selector de sectores y roles en la pagina de crear usuario
 - Sistema de permisos (ME QUIERO MATAR)

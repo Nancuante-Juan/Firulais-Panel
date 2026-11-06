@@ -54,7 +54,7 @@ if ($editando){
 </head>
 <body>
 <div class="filtro">
-<form action="<?= $result_url ?>" method="post" class="pantalla">
+<form action="<?= $result_url ?>" method="post" class="pantalla" autocomplete="off">
 	<div class="h a_cen" style="gap:1.6rem;">
 		<h1 class="w_full"><?= $editando ? "Modificar" : "Añadir"?> usuario</h1>
 		<?= $editando ? "<button type='button' class='cerrar_btn' id='dlt_popup_show'><img src='assets/icons/delete.png' alt='Eliminar'></button>" : ""?>
@@ -66,23 +66,38 @@ if ($editando){
 			<div class="v gap_partes">
 				<div class="v">
 					<label for="usu_nomb_comp">Apellido y nombre completo:</label>
-					<input id="usu_nomb_comp" name="usu_nomb_comp" type="text" value="<?= $e_dat["usu_nombre_completo"] ?>" required autofocus>
+					<div class="h a_cen">
+						<img src="assets/icons/user.png" class="icon_sobreizq">
+						<input id="usu_nomb_comp" name="usu_nomb_comp" type="text" value="<?= htmlspecialchars($e_dat["usu_nombre_completo"]) ?>" class="icon_debajizq w_full" required autofocus>
+					</div>
 				</div>
 				<div class="v">
 					<label for="usu_dni">DNI:</label>
-					<input id="usu_dni" name="usu_dni" type="text" inputmode="numeric" pattern="[0-9]*" value="<?= $e_dat["usu_dni"] ?>" required>
+					<div class="h a_cen">
+						<img src="assets/icons/dni.png" class="icon_sobreizq">
+						<input id="usu_dni" name="usu_dni" type="text" inputmode="numeric" pattern="[0-9]*" value="<?= htmlspecialchars($e_dat["usu_dni"]) ?>" required class="icon_debajizq w_full">
+					</div>
 				</div>
 				<div class="v">
 					<label for="usu_cuil">CUIL:</label>
-					<input id="usu_cuil" name="usu_cuil" type="text" inputmode="numeric" pattern="[0-9]*" value="<?= $e_dat["usu_cuil"] ?>" required>
+					<div class="h a_cen">
+						<img src="assets/icons/cuil.png" class="icon_sobreizq">
+						<input id="usu_cuil" name="usu_cuil" type="text" inputmode="numeric" pattern="[0-9]*" value="<?= htmlspecialchars($e_dat["usu_cuil"]) ?>" class="icon_debajizq w_full" required>
+					</div>
 				</div>
 				<div class="v">
 					<label for="usu_telef">Teléfono:</label>
-					<input id="usu_telef" name="usu_telef" type="tel" value="<?= $e_dat["usu_tel"] ?>" required>
+					<div class="h a_cen">
+						<img src="assets/icons/call.png" class="icon_sobreizq">
+						<input id="usu_telef" name="usu_telef" type="tel" value="<?= htmlspecialchars($e_dat["usu_tel"]) ?>" class="icon_debajizq w_full" required>
+					</div>
 				</div>
 				<div class="v">
 					<label for="usu_correo">Correo electrónico:</label>
-					<input id="usu_correo" name="usu_correo" type="email" value="<?= $e_dat["usu_correo"] ?>" required>
+					<div class="h a_cen">
+						<img src="assets/icons/mail.png" class="icon_sobreizq">
+						<input id="usu_correo" name="usu_correo" type="email" value="<?= htmlspecialchars($e_dat["usu_correo"]) ?>" class="icon_debajizq w_full" required>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -93,19 +108,25 @@ if ($editando){
 				<div class="v gap_partes">
 					<div class="v">
 						<label for="usu_nombre">Nombre de usuario (generado automáticamente):</label>
-						<input id="usu_nombre" name="usu_nombre" type="text" value="<?= $e_dat["usu_nombre"] ?>" required>
+						<div class="h a_cen">
+							<img src="assets/icons/enter_user.png" class="icon_sobreizq">
+							<input id="usu_nombre" name="usu_nombre" type="text" class="w_full icon_debajizq" value="<?= htmlspecialchars($e_dat["usu_nombre"]) ?>" required>
+						</div>
 					</div>
 					<div class="v">
 						<label for="usu_contra">Contraseña:</label>
-						<div class="h grupo">
-							<input id="usu_contra" name="usu_contra" type="text" class="w_full" placeholder="<?= $e_dat["usu_contra"] != '' ? 'La contraseña no se ha modificado' : '' ?>">
-							<button type="button" id="pass_btn"><img src="assets/icons/retry.png" style="width: 1.6rem;" alt="Reintentar"></button>
+						<div class="h a_cen">
+							<img src="assets/icons/password.png" class="icon_sobreizq">
+							<div class="h grupo w_full">
+								<input id="usu_contra" name="usu_contra" type="text" class="w_full icon_debajizq" placeholder="<?= htmlspecialchars($e_dat["usu_contra"]) != '' ? 'La contraseña no se ha modificado' : '' ?>">
+								<button type="button" id="pass_btn"><img src="assets/icons/retry.png" style="width: 1.6rem;" alt="Reintentar"></button>
+							</div>
 						</div>
 					</div>
 				</div>
 			</div>
 			<div class="h gap_partes">
-				<div class="seccion w_full">
+				<div class="seccion w_full rol_corto">
 					<h2>Equipo y permisos</h2>
 					<div class="v gap_partes w_full">
 						<div class="v">
@@ -113,7 +134,7 @@ if ($editando){
 							<select name="usu_sector" id="usu_sector" required>
 								<option value="">---Selecciona una opción---</option>
 								<?php 
-									CONT_sect::listar_como_opciones($e_dat["rol_sector"]);
+									CONT_sect::listar_como_opciones(htmlspecialchars($e_dat["rol_sector"]));
 								?>
 								<option disabled>────────────────────</option>
 								<option value="+">+ Nuevo sector</option>
@@ -122,9 +143,9 @@ if ($editando){
 						<div class="v">
 							<label for="usu_rol">Rol:</label>
 							<select name="usu_rol" id="usu_rol" required>
-								<option value="">---Primero seleccione un rol---</option>
+								<option value="">---Seleccione un rol---</option>
 								<?php 
-									CONT_roles::listar_como_opciones($e_dat["usu_rol"]);
+									CONT_roles::listar_como_opciones(htmlspecialchars($e_dat["usu_rol"]));
 								?>
 								<option disabled>────────────────────</option>
 								<option value="+">+ Nuevo rol</option>
@@ -133,7 +154,7 @@ if ($editando){
 					</div>
 				</div>
 				<div class="v w_full texto_peque color_min">
-					El usuario tendrá permiso a:<br/>
+					El usuario podrá:<br/>
 					-yoquese
 				</div>
 			</div>
@@ -194,8 +215,11 @@ if ($editando){
 			i++;
 		}
 	}
+	
+	addEventListener("keyup", exit);
+	function exit(e){ if(e.code === "Escape"){ window.location.assign("/lista"); }}
 
-
+ 
 
 	/************************/
 	/* GENERACION ALEATORIA */
@@ -245,3 +269,10 @@ if ($editando){
 ?>
 </body>
 </html>
+
+<?php
+class VIST_usu {
+	public static function listar_roles(){
+		
+	}
+}

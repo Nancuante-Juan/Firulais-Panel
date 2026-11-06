@@ -32,7 +32,7 @@
 		<div class="topbar">
 			<form method="get" class="<?= isset($_GET["b"]) ? "" : "sin_buscar" ?>">
 				<button type="submit"><img src="assets/icons/search.png"></button>
-				<input type="text" id="b" name="b" placeholder="Buscar..." value="<?= $_GET["b"] ?>">
+				<input type="text" id="b" name="b" placeholder="Buscar..." value="<?= htmlspecialchars($_GET["b"]) ?>" autofocus onFocus="this.select()">
 				<a class="borrar_btn" href="/lista" title="Borrar búsqueda"><img src="assets/icons/backspace.png" alt="Borrar"></a>
 				<select class="autohide" id="t" name="t">
 					<option value="usu_nombre_completo" <?= $_GET["t"]=="usu_nombre_completo" ? "selected":""?>>Buscar por nombre completo</option>
@@ -58,6 +58,9 @@
 						window.location.href = "/lista?b="+b.value+"&t="+t.value;
 					}
 				}
+				
+				addEventListener("keyup", exit);
+				function exit(e){ if(e.code === "Escape"){ window.location.assign("/lista"); }}
 			</script>
 			<a class="primario" href="anadir_usuario"><img src="assets/icons/add.png" alt="+"> Añadir empleado</a>
 		</div>

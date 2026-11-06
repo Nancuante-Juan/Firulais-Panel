@@ -24,7 +24,7 @@ body {
 	min-height: min-content;
 	max-height: calc(100vh - var(--margen) * 3);
 	width : calc(100vw - var(--margen_w) * 3);
-	max-width : 65rem;
+	max-width : 57rem;
 	background-color: var(--color_fond0);
 	border-radius   : 1rem;
 	padding: var(--margen);
@@ -62,4 +62,8 @@ body {
 	display: flex;
 	flex-direction: column;
 	gap: var(--espacio_partes);
+}
+
+.rol_corto {
+	max-width: 15.5rem;
 }

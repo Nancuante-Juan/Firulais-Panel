@@ -38,7 +38,7 @@ if ($editando){
 </head>
 <body>
 <div class="filtro">
-<form action="<?= $result_url ?>" method="post" class="pantalla p_sector">
+<form action="<?= $result_url ?>" method="post" class="pantalla p_sector" autocomplete="off">
 	<div class="h a_cen" style="gap:1.6rem;">
 		<h1 class="w_full"><?= $editando ? "Modificar" : "Añadir"?> sector</h1>
 		<?= $editando ? "<button type='button' class='cerrar_btn' id='dlt_popup_show'><img src='assets/icons/delete.png' alt='Eliminar'></button>" : ""?>
@@ -47,11 +47,11 @@ if ($editando){
 	<div class="v gap_partes">
 		<div class="v">
 			<label for="sect_nombre">Nombre:</label>
-			<input id="sect_nombre" name="sect_nombre" type="text" value="<?= $e_dat["sect_nombre"] ?>" autofocus required>
+			<input id="sect_nombre" name="sect_nombre" type="text" value="<?= htmlspecialchars($e_dat["sect_nombre"]) ?>" autofocus required>
 		</div>
 		<div class="v">
 			<label for="sect_ubicac">Ubicación:</label>
-			<input id="sect_ubicac" name="sect_ubicac" type="text" value="<?= $e_dat["sect_ubicac"] ?>" required>
+			<input id="sect_ubicac" name="sect_ubicac" type="text" value="<?= htmlspecialchars($e_dat["sect_ubicac"]) ?>" required>
 		</div>
 	</div>
 	<div class="h gap_partes j_end">
@@ -97,6 +97,9 @@ if ($editando){
 			i++;
 		}
 	}
+	
+	addEventListener("keyup", exit);
+	function exit(e){ if(e.code === "Escape"){ window.location.assign("/lista_roles"); }}
 </script>
 
 
