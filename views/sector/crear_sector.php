@@ -47,11 +47,11 @@ if ($editando){
 	<div class="v gap_partes">
 		<div class="v">
 			<label for="sect_nombre">Nombre:</label>
-			<input id="sect_nombre" name="sect_nombre" type="text" value="<?= htmlspecialchars($e_dat["sect_nombre"]) ?>" autofocus required>
+			<input id="sect_nombre" name="sect_nombre" type="text" value="<?= UTIL::corr($e_dat["sect_nombre"]) ?>" autofocus required>
 		</div>
 		<div class="v">
 			<label for="sect_ubicac">Ubicación:</label>
-			<input id="sect_ubicac" name="sect_ubicac" type="text" value="<?= htmlspecialchars($e_dat["sect_ubicac"]) ?>" required>
+			<input id="sect_ubicac" name="sect_ubicac" type="text" value="<?= UTIL::corr($e_dat["sect_ubicac"]) ?>" required>
 		</div>
 	</div>
 	<div class="h gap_partes j_end">
@@ -69,6 +69,7 @@ if ($editando){
 	import * as almac from "./scripts/almacenamiento.js";
 	import * as gen from "./scripts/genrandom.js";
 	import * as dlt from "./scripts/delete_popup.js";
+	import * as util from "./scripts/utilidades.js";
 	dlt.set_back_site("/lista_roles");
 	
 	const editando = <?= json_encode($e_id) ?>;
@@ -87,7 +88,7 @@ if ($editando){
 	for(const elem of campos){
 		var comp = document.getElementById(elem);
 		components.push(comp);
-		comp.value = almac.obtener_datos(elem + editando, comp.value);
+		comp.value = util.corr(almac.obtener_datos(elem + editando, comp.value));
 		comp.addEventListener("input",guardar);
 	}
 	

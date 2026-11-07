@@ -51,14 +51,14 @@ if ($editando){
 			<div class="h gap_partes">
 				<div class="v w_full">
 					<label for="rol_nombre">Nombre:</label>
-					<input id="rol_nombre" name="rol_nombre" type="text" value="<?= htmlspecialchars($e_dat["rol_nombre"]) ?>" autofocus required>
+					<input id="rol_nombre" name="rol_nombre" type="text" value="<?= UTIL::corr($e_dat["rol_nombre"]) ?>" autofocus required>
 				</div>
 				<div class="v w_full">
 					<label for="rol_sector">Sector:</label>
 					<select name="rol_sector" id="rol_sector" required>
 						<option value="">---Selecciona una opción---</option>
 						<?php
-							VIST_sector::listar_sectores_como_opciones(htmlspecialchars($e_dat["rol_sector"]));
+							VIST_sector::listar_sectores_como_opciones(UTIL::corr($e_dat["rol_sector"]));
 						?>
 						<option disabled>────────────────────</option>
 						<option value="+">+ Nuevo sector</option>
@@ -89,6 +89,7 @@ if ($editando){
 	import * as almac from "./scripts/almacenamiento.js";
 	import * as gen from "./scripts/genrandom.js";
 	import * as dlt from "./scripts/delete_popup.js";
+	import * as util from "./scripts/utilidades.js";
 	dlt.set_back_site("/lista_roles");
 	
 	const editando = <?= json_encode($e_id) ?>;
@@ -107,7 +108,7 @@ if ($editando){
 	for(const elem of campos){
 		var comp = document.getElementById(elem);
 		components.push(comp);
-		comp.value = almac.obtener_datos(elem + editando, comp.value);
+		comp.value = util.corr(almac.obtener_datos(elem + editando, comp.value));
 		comp.addEventListener("input",guardar);
 	}
 	

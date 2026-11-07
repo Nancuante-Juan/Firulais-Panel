@@ -4,7 +4,7 @@
 /********************/
 
 class UTIL {
-	private static array $prohibido = ['"', "'", ';', '>', '<'];
+	private static array $prohibido = ['"', "'", ';', '>', '<', "&", "(", ")", "{", "}", "[", "]", "\\"];
 
 
 
@@ -28,7 +28,7 @@ class UTIL {
 		}
 
 		if (UTIL::esta_sucio($text)){
-			$_SESSION["error"] .= "ERROR: ".$tipo." contiene carácteres restringidos como: \" ' < > ;<br/>"; 
+			$_SESSION["error"] .= "ERROR: ".$tipo." contiene carácteres restringidos como: \" ' < > ; ( ) { } [ ] \\ <br/>"; 
 			return false;
 		}
 
@@ -42,7 +42,7 @@ class UTIL {
 
 
 
-	public static function revisar_int (mixed $text, string $tipo, array $longitud = [], bool $es_necesario = true) {
+	public static function revisar_int (mixed $text, string $tipo, array $longitud = [], bool $es_necesario = true): bool {
 		if (empty($text)){
 			if (!$es_necesario){ 
 				return true; 
@@ -62,16 +62,16 @@ class UTIL {
 			return false;
 		}
 
-		if ($longitud = []){
+		if ($longitud == []){
 			return true;
 		}
 
 		foreach($longitud as $elem){
-			if (strlen((string)$num) == $elem){
-				$_SESSION["error"] .= "ERROR: ".$tipo." no es valido.<br/>";
+			if (strlen(strval($num)) == $elem){
 				return true;
 			}
 		}
+		$_SESSION["error"] .= "ERROR: ".$tipo." no posee la longitud apropiada.<br/>";
 		return false;
 	}
 
@@ -89,5 +89,18 @@ class UTIL {
 		}
 
 		return $tel;
+	}
+
+
+
+	public static function hora(string $text): string{
+		return date_format(date_create($text),'H:i');
+	}
+
+
+
+	public static function corr(string $text): string{
+		$t = str_replace(UTIL::$prohibido,"",$text);
+		return htmlspecialchars($t);
 	}
 }

@@ -72,35 +72,35 @@ if ($editando){
 					<label for="usu_nomb_comp">Apellido y nombre completo:</label>
 					<div class="h a_cen">
 						<img src="assets/icons/user.png" class="icon_sobreizq">
-						<input id="usu_nomb_comp" name="usu_nomb_comp" type="text" value="<?= htmlspecialchars($e_dat["usu_nombre_completo"]) ?>" class="icon_debajizq w_full" required autofocus>
+						<input id="usu_nomb_comp" name="usu_nomb_comp" type="text" value="<?= UTIL::corr($e_dat["usu_nombre_completo"]) ?>" class="icon_debajizq w_full" required autofocus>
 					</div>
 				</div>
 				<div class="v">
 					<label for="usu_dni">DNI:</label>
 					<div class="h a_cen">
 						<img src="assets/icons/dni.png" class="icon_sobreizq">
-						<input id="usu_dni" name="usu_dni" type="text" inputmode="numeric" pattern="[0-9]*" value="<?= htmlspecialchars($e_dat["usu_dni"]) ?>" required class="icon_debajizq w_full">
+						<input id="usu_dni" name="usu_dni" type="text" inputmode="numeric" pattern="[0-9]*" value="<?= UTIL::corr($e_dat["usu_dni"]) ?>" required class="icon_debajizq w_full">
 					</div>
 				</div>
 				<div class="v">
 					<label for="usu_cuil">CUIL:</label>
 					<div class="h a_cen">
 						<img src="assets/icons/cuil.png" class="icon_sobreizq">
-						<input id="usu_cuil" name="usu_cuil" type="text" inputmode="numeric" pattern="[0-9]*" value="<?= htmlspecialchars($e_dat["usu_cuil"]) ?>" class="icon_debajizq w_full" required>
+						<input id="usu_cuil" name="usu_cuil" type="text" inputmode="numeric" pattern="[0-9]*" value="<?= UTIL::corr($e_dat["usu_cuil"]) ?>" class="icon_debajizq w_full" required>
 					</div>
 				</div>
 				<div class="v">
 					<label for="usu_telef">Teléfono:</label>
 					<div class="h a_cen">
 						<img src="assets/icons/call.png" class="icon_sobreizq">
-						<input id="usu_telef" name="usu_telef" type="tel" value="<?= $e_dat["usu_tel"] == 0 ? "":htmlspecialchars($e_dat["usu_tel"]) ?>" class="icon_debajizq w_full">
+						<input id="usu_telef" name="usu_telef" type="tel" value="<?= $e_dat["usu_tel"] == 0 ? "":UTIL::corr($e_dat["usu_tel"]) ?>" class="icon_debajizq w_full">
 					</div>
 				</div>
 				<div class="v">
 					<label for="usu_correo">Correo electrónico:</label>
 					<div class="h a_cen">
 						<img src="assets/icons/mail.png" class="icon_sobreizq">
-						<input id="usu_correo" name="usu_correo" type="email" value="<?= htmlspecialchars($e_dat["usu_correo"]) ?>" class="icon_debajizq w_full">
+						<input id="usu_correo" name="usu_correo" type="email" value="<?= UTIL::corr($e_dat["usu_correo"]) ?>" class="icon_debajizq w_full">
 					</div>
 				</div>
 				<div class="h gap_partes a_cen">
@@ -108,7 +108,7 @@ if ($editando){
 						<label for="usu_entrada">Hora de entrada:</label>
 						<div class="h a_cen">
 							<img src="assets/icons/right.png" class="icon_sobreizq">
-							<input id="usu_entrada" name="usu_entrada" type="time" value="<?= date_format(date_create($e_dat["usu_entrada"]), 'H:i') ?>" step="60" class="icon_debajizq w_full" required>
+							<input id="usu_entrada" name="usu_entrada" type="time" value="<?= UTIL::hora($e_dat["usu_entrada"]) ?>" step="60" class="icon_debajizq w_full" required>
 						</div>
 					</div>
 					<div class="texto_no_separar">
@@ -118,7 +118,7 @@ if ($editando){
 						<label for="usu_salida">Hora de salida:</label>
 						<div class="h a_cen">
 							<img src="assets/icons/left.png" class="icon_sobreizq">
-							<input id="usu_salida" name="usu_salida" type="time" value="<?= date_format(date_create($e_dat["usu_salida"]),'H:i') ?>" step="60" class="icon_debajizq w_full" required>
+							<input id="usu_salida" name="usu_salida" type="time" value="<?= UTIL::hora($e_dat["usu_salida"]) ?>" step="60" class="icon_debajizq w_full" required>
 						</div>
 					</div>
 				</div>
@@ -133,7 +133,7 @@ if ($editando){
 						<label for="usu_nombre">Nombre de usuario (generado automáticamente):</label>
 						<div class="h a_cen">
 							<img src="assets/icons/enter_user.png" class="icon_sobreizq">
-							<input id="usu_nombre" name="usu_nombre" type="text" class="w_full icon_debajizq" value="<?= htmlspecialchars($e_dat["usu_nombre"]) ?>" required>
+							<input id="usu_nombre" name="usu_nombre" type="text" class="w_full icon_debajizq" value="<?= UTIL::corr($e_dat["usu_nombre"]) ?>" required>
 						</div>
 					</div>
 					<div class="v">
@@ -141,7 +141,7 @@ if ($editando){
 						<div class="h a_cen">
 							<img src="assets/icons/password.png" class="icon_sobreizq">
 							<div class="h grupo w_full">
-								<input id="usu_contra" name="usu_contra" type="text" class="w_full icon_debajizq" placeholder="<?= htmlspecialchars($e_dat["usu_contra"]) != '' ? 'La contraseña no se ha modificado' : '' ?>">
+								<input id="usu_contra" name="usu_contra" type="text" class="w_full icon_debajizq" placeholder="<?= UTIL::corr($e_dat["usu_contra"]) != '' ? 'La contraseña no se ha modificado' : '' ?>">
 								<button type="button" id="pass_btn"><img src="assets/icons/retry.png" style="width: 1.6rem;" alt="Reintentar"></button>
 							</div>
 						</div>
@@ -157,7 +157,7 @@ if ($editando){
 							<select name="usu_sector" id="usu_sector" required>
 								<option value="" hidden>──Selecciona una opción──</option>
 								<?php 
-									VIST_sector::listar_sectores_como_opciones(htmlspecialchars($e_dat["rol_sector"]));
+									VIST_sector::listar_sectores_como_opciones(UTIL::corr($e_dat["rol_sector"]));
 								?>
 								<option disabled>────────────────────</option>
 								<option value="+">+ Nuevo sector</option>
@@ -169,7 +169,7 @@ if ($editando){
 								<option value="" id="sinsector" hidden>──Seleccione un sector──</option>
 								<option value="" id="norolselected" hidden>──Sector sin roles──</option>
 								<?php 
-									VIST_rol::listar_roles_como_opciones(htmlspecialchars($e_dat["usu_rol"]));
+									VIST_rol::listar_roles_como_opciones(UTIL::corr($e_dat["usu_rol"]));
 								?>
 								<option disabled>────────────────────</option>
 								<option value="+">+ Nuevo rol</option>
@@ -213,6 +213,7 @@ if ($editando){
 	import * as almac from "./scripts/almacenamiento.js";
 	import * as gen from "./scripts/genrandom.js";
 	import * as dlt from "./scripts/delete_popup.js";
+	import * as util from "./scripts/utilidades.js";
 	
 	const editando = <?= json_encode($e_id) ?>;
 	
@@ -230,7 +231,7 @@ if ($editando){
 	for(const elem of campos){
 		var comp = document.getElementById(elem);
 		components.push(comp);
-		comp.value = almac.obtener_datos(elem + editando, comp.value);
+		comp.value = util.corr(almac.obtener_datos(elem + editando, comp.value));
 		comp.addEventListener("input",guardar);
 	}
 	
@@ -252,6 +253,7 @@ if ($editando){
 
 	function gen_contra(){
 		components[campos.indexOf("usu_contra")].value = gen.regenerar_contra();
+		guardar();
 	}
 	function gen_nombre(){
 		components[campos.indexOf("usu_nombre")].value = gen.regenerar_nombre(components[campos.indexOf("usu_nomb_comp")].value);
@@ -259,7 +261,6 @@ if ($editando){
 	document.getElementById("pass_btn").addEventListener("click",gen_contra)
 	if (editando === -99) {
 		if (<?= json_encode(!str_contains($prev_error,"ERROR")) ?>){
-			console.log("pene");
 			gen_contra();
 		}
 		components[campos.indexOf("usu_nomb_comp")].addEventListener("input",gen_nombre);
