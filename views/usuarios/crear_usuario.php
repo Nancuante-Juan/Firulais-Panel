@@ -145,7 +145,8 @@ if ($editando){
 						<div class="v">
 							<label for="usu_rol">Rol:</label>
 							<select name="usu_rol" id="usu_rol" required>
-								<option value="" hidden>──Seleccione un sector──</option>
+								<option value="" id="sinsector" hidden>──Seleccione un sector──</option>
+								<option value="" id="norolselected" hidden>──Sector sin roles──</option>
 								<?php 
 									VIST_rol::listar_roles_como_opciones(htmlspecialchars($e_dat["usu_rol"]));
 								?>
@@ -235,7 +236,10 @@ if ($editando){
 	}
 	document.getElementById("pass_btn").addEventListener("click",gen_contra)
 	if (editando === -99) {
-		gen_contra();
+		if (<?= json_encode(!str_contains($prev_error,"ERROR")) ?>){
+			console.log("pene");
+			gen_contra();
+		}
 		components[campos.indexOf("usu_nomb_comp")].addEventListener("input",gen_nombre);
 	}
 
@@ -254,6 +258,23 @@ if ($editando){
 		if (components[campos.indexOf("usu_sector")].value === "+") {
 			window.location.href = "/anadir_sector";
 			return;
+		}
+
+		var encontro_rol = false;
+		for (const elem of lista_roles){
+			document.getElementById("rol_id"+elem.rol_id).hidden = !(elem.rol_sector == components[campos.indexOf("usu_sector")].value);
+			if (elem.rol_sector == components[campos.indexOf("usu_sector")].value){
+				if (!encontro_rol){
+					document.getElementById("rol_id"+elem.rol_id).selected = true;
+				}
+				encontro_rol = true;
+			}
+		}
+		if (!encontro_rol){
+			document.getElementById("norolselected").selected = true;
+		}
+		if (components[campos.indexOf("usu_sector")].value == ""){
+			document.getElementById("sinsector").selected = true;
 		}
 	}
 
