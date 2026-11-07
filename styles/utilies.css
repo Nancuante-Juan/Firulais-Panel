@@ -12,6 +12,7 @@
 .j_cen {justify-content: center;}
 .j_end {justify-content: end;}
 .a_cen {align-items: center;}
+.a_end {align-items: end;}
 
 
 /* MEDIDAS */
@@ -20,6 +21,7 @@
 .h_full { height: 100%; }
 .gap_partes{ gap: var(--espacio_partes); }
 .gap_margen{ gap: var(--espacio_margen); }
+.min_w_2_bicon { min-width: calc((var(--espacio_paddin_h) * 2 + 1.6rem) * 2); }
 
 
 /* COLORES */
@@ -45,3 +47,5 @@
 }
 .icon_debajizq{ padding-left:  calc(var(--espacio_paddin_h) * 2 + 1.6rem); }
 .icon_debajder{ padding-right: calc(var(--espacio_paddin_h) * 2 + 1.6rem); }
+
+.texto_no_separar { word-break: normal; white-space: nowrap; }

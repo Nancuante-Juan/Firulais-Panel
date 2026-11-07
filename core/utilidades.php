@@ -4,7 +4,7 @@
 /********************/
 
 class UTIL {
-	private static array $prohibido = ['"', "'", ':', ';', '>', '<'];
+	private static array $prohibido = ['"', "'", ';', '>', '<'];
 
 
 
@@ -28,7 +28,7 @@ class UTIL {
 		}
 
 		if (UTIL::esta_sucio($text)){
-			$_SESSION["error"] .= "ERROR: ".$tipo." contiene carácteres restringidos como: \" ' : < > ;<br/>"; 
+			$_SESSION["error"] .= "ERROR: ".$tipo." contiene carácteres restringidos como: \" ' < > ;<br/>"; 
 			return false;
 		}
 

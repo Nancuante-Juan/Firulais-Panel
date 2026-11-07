@@ -40,8 +40,8 @@ class MOD_usu {
 
 
 
-	public static function anadir(string $nomb, string $contra, string $rol, string $nomb_comp, int $dni, int $cuil, int $tel, string $correo) : void{
-		DB::preparar("INSERT INTO usuarios VALUES (DEFAULT, :nomb, :contra, :rol, :nomb_comp, :dni, :cuil, :tel, :correo);", "anadir_usuarios");
+	public static function anadir(string $nomb, string $contra, string $rol, string $nomb_comp, int $dni, int $cuil, int $tel, string $correo, string $entrada, string $salida) : void{
+		DB::preparar("INSERT INTO usuarios VALUES (DEFAULT, :nomb, :contra, :rol, :nomb_comp, :dni, :cuil, :tel, :correo, :entrada, :salida);", "anadir_usuarios");
 		DB::$com->bindParam(':nomb',     $nomb);
 		DB::$com->bindParam(':contra',   $contra);
 		DB::$com->bindParam(':rol',      $rol);
@@ -50,12 +50,14 @@ class MOD_usu {
 		DB::$com->bindParam(':cuil',     $cuil);
 		DB::$com->bindParam(':tel',      $tel);
 		DB::$com->bindParam(':correo',   $correo);
+		DB::$com->bindParam(':entrada',  $entrada);
+		DB::$com->bindParam(':salida',   $salida);
 		DB::$com->execute();
 	}
 
 
 
-	public static function modificar(int $id, string $nomb, string $contra, string $rol, string $nomb_comp, int $dni, int $cuil, int $tel, string $correo): void {
+	public static function modificar(int $id, string $nomb, string $contra, string $rol, string $nomb_comp, int $dni, int $cuil, int $tel, string $correo, string $entrada, string $salida): void {
 		DB::preparar("UPDATE usuarios SET
 			USU_nombre = :nomb,
 			USU_contra = :contra,
@@ -64,7 +66,9 @@ class MOD_usu {
 			USU_dni    = :dni,
 			USU_cuil   = :cuil,
 			USU_tel    = :tel,
-			USU_correo = :correo
+			USU_correo = :correo,
+			USU_entrada = :entrada,
+			USU_salida  = :salida
 			WHERE USU_id = :id;", "modificar_usuarios");
 		DB::$com->bindParam(':id',       $id);
 		DB::$com->bindParam(':nomb',     $nomb);
@@ -75,20 +79,24 @@ class MOD_usu {
 		DB::$com->bindParam(':cuil',     $cuil);
 		DB::$com->bindParam(':tel',      $tel);
 		DB::$com->bindParam(':correo',   $correo);
+		DB::$com->bindParam(':entrada',  $entrada);
+		DB::$com->bindParam(':salida',   $salida);
 		DB::$com->execute();
 	}
 
 
 	
-	public static function modificar_sin_contraseña(int $id, string $nomb, string $rol, string $nomb_comp, int $dni, int $cuil, int $tel, string $correo): void {
+	public static function modificar_sin_contraseña(int $id, string $nomb, string $rol, string $nomb_comp, int $dni, int $cuil, int $tel, string $correo, string $entrada, string $salida): void {
 		DB::preparar("UPDATE usuarios SET
-			USU_nombre = :nomb,
-			USU_rol    = :rol,
+			USU_nombre  = :nomb,
+			USU_rol     = :rol,
 			USU_nombre_completo = :nomb_comp,
-			USU_dni    = :dni,
-			USU_cuil   = :cuil,
-			USU_tel    = :tel,
-			USU_correo = :correo
+			USU_dni     = :dni,
+			USU_cuil    = :cuil,
+			USU_tel     = :tel,
+			USU_correo  = :correo,
+			USU_entrada = :entrada,
+			USU_salida  = :salida
 			WHERE USU_id = :id;", "modificar_usuarios_sin_contra");
 		DB::$com->bindParam(':id',       $id);
 		DB::$com->bindParam(':nomb',     $nomb);
@@ -98,6 +106,8 @@ class MOD_usu {
 		DB::$com->bindParam(':cuil',     $cuil);
 		DB::$com->bindParam(':tel',      $tel);
 		DB::$com->bindParam(':correo',   $correo);
+		DB::$com->bindParam(':entrada',  $entrada);
+		DB::$com->bindParam(':salida',   $salida);
 		DB::$com->execute();
 	}
 

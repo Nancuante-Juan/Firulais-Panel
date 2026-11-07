@@ -23,7 +23,9 @@ $e_dat = [
 	"rol_sector"  => "",
 	"sect_id"     => "",
 	"sect_nombre" => "",
-	"sect_ubicac" => ""
+	"sect_ubicac" => "",
+	"usu_entrada" => "00:00",
+	"usu_salida"  => "00:00"
 ];
 
 $prev_error = $_SESSION["error"];
@@ -62,7 +64,7 @@ if ($editando){
 		<?= $editando ? "<button type='button' class='cerrar_btn' id='dlt_popup_show'><img src='assets/icons/delete.png' alt='Eliminar'></button>" : ""?>
 		<a href="/" class="cerrar_btn"><img src="assets/icons/close.png" alt="X Cerrar"></a>
 	</div>
-	<div class="h gap_margen">
+	<div class="h gap_margen h_full">
 		<div class="seccion w_full">
 			<h2>Datos personales</h2>
 			<div class="v gap_partes">
@@ -91,14 +93,33 @@ if ($editando){
 					<label for="usu_telef">Teléfono:</label>
 					<div class="h a_cen">
 						<img src="assets/icons/call.png" class="icon_sobreizq">
-						<input id="usu_telef" name="usu_telef" type="tel" value="<?= htmlspecialchars($e_dat["usu_tel"]) ?>" class="icon_debajizq w_full" required>
+						<input id="usu_telef" name="usu_telef" type="tel" value="<?= $e_dat["usu_tel"] == 0 ? "":htmlspecialchars($e_dat["usu_tel"]) ?>" class="icon_debajizq w_full">
 					</div>
 				</div>
 				<div class="v">
 					<label for="usu_correo">Correo electrónico:</label>
 					<div class="h a_cen">
 						<img src="assets/icons/mail.png" class="icon_sobreizq">
-						<input id="usu_correo" name="usu_correo" type="email" value="<?= htmlspecialchars($e_dat["usu_correo"]) ?>" class="icon_debajizq w_full" required>
+						<input id="usu_correo" name="usu_correo" type="email" value="<?= htmlspecialchars($e_dat["usu_correo"]) ?>" class="icon_debajizq w_full">
+					</div>
+				</div>
+				<div class="h gap_partes a_cen">
+					<div class="v w_full">
+						<label for="usu_entrada">Hora de entrada:</label>
+						<div class="h a_cen">
+							<img src="assets/icons/right.png" class="icon_sobreizq">
+							<input id="usu_entrada" name="usu_entrada" type="time" value="<?= date_format(date_create($e_dat["usu_entrada"]), 'H:i') ?>" step="60" class="icon_debajizq w_full" required>
+						</div>
+					</div>
+					<div class="texto_no_separar">
+					> > >
+					</div>
+					<div class="v w_full">
+						<label for="usu_salida">Hora de salida:</label>
+						<div class="h a_cen">
+							<img src="assets/icons/left.png" class="icon_sobreizq">
+							<input id="usu_salida" name="usu_salida" type="time" value="<?= date_format(date_create($e_dat["usu_salida"]),'H:i') ?>" step="60" class="icon_debajizq w_full" required>
+						</div>
 					</div>
 				</div>
 			</div>
@@ -161,14 +182,15 @@ if ($editando){
 					-yoquese
 				</div>
 			</div>
-			
+
+
+			<div class="h j_end h_full a_end">
+				<button type="submit" class="primario">
+					<img src="assets/icons/accept.png">
+					<?= $editando ? "Modificar" : "Añadir"?>
+				</button>
+			</div>
 		</div>
-	</div>
-	<div class="h j_end">
-		<button type="submit" class="primario">
-			<img src="assets/icons/accept.png">
-			<?= $editando ? "Modificar" : "Añadir"?>
-		</button>
 	</div>
 	<div class="facha"><?= $editando ? "Modificar usuario" : "Añadir usuario"?></div>
 </form>
@@ -194,7 +216,7 @@ if ($editando){
 	
 	const editando = <?= json_encode($e_id) ?>;
 	
-	const campos = ["usu_nomb_comp", "usu_dni", "usu_cuil", "usu_telef", "usu_correo", "usu_nombre", "usu_contra", "usu_sector", "usu_rol"];
+	const campos = ["usu_nomb_comp", "usu_dni", "usu_cuil", "usu_telef", "usu_correo", "usu_nombre", "usu_contra", "usu_sector", "usu_rol", "usu_entrada", "usu_salida"];
 	var components = [];
 	
 	function resetear(){

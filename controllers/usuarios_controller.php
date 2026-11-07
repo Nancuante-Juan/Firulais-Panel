@@ -45,14 +45,16 @@ class CONT_usu {
 	private static function crear(): void {
 		$_SESSION["error"] = "";
 
-		UTIL::revisar_string($_POST["usu_nombre"], "el nombre de usuario");
-		UTIL::revisar_string($_POST["usu_contra"], "la contraseña");
+		UTIL::revisar_string($_POST["usu_nombre"],    "el nombre de usuario");
+		UTIL::revisar_string($_POST["usu_contra"],    "la contraseña");
 		UTIL::revisar_string($_POST["usu_nomb_comp"], "el nombre completo");
-		UTIL::revisar_string($_POST["usu_correo"], "el correo", false, 254);
+		UTIL::revisar_string($_POST["usu_correo"],    "el correo", false, 254);
+		UTIL::revisar_string($_POST["usu_entrada"],   "la hora de entrada");
+		UTIL::revisar_string($_POST["usu_salida"],    "la hora de usu_salida");
 
 		if (empty($_POST["usu_rol"])){ $_SESSION["error"] .= "ERROR: dele un rol al usuario.<br/>"; }
-		UTIL::revisar_int($_POST["usu_dni"], "el DNI", [8]);
-		UTIL::revisar_int($_POST["usu_cuil"], "el CUIL", [11]);
+		UTIL::revisar_int($_POST["usu_dni"],   "el DNI", [8]);
+		UTIL::revisar_int($_POST["usu_cuil"],  "el CUIL", [11]);
 		UTIL::revisar_int($_POST["usu_telef"], "el teléfono", [6,10,11,12,13,14], false);
 
 		if ($_SESSION["error"] != "") { return; }
@@ -73,6 +75,8 @@ class CONT_usu {
 				$_POST["usu_cuil"],
 				$telefono,
 				$_POST["usu_correo"],
+				$_POST["usu_entrada"],
+				$_POST["usu_salida"],
 			);
 			$_SESSION["error"] = "Se ha añadido el usuario correctamente :D";
 		} catch (Exception $e) {
@@ -160,14 +164,16 @@ class CONT_usu {
 		$resul = MOD_usu::usuario_complejo_especifico($_GET["e"]);
 		if (empty($resul)){ $_SESSION["error"] .= "ERROR: el usuario no existe.<br/>"; }
 		
-		UTIL::revisar_string($_POST["usu_nombre"], "el nombre de usuario");
-		UTIL::revisar_string($_POST["usu_contra"], "la contraseña", false);
+		UTIL::revisar_string($_POST["usu_nombre"],    "el nombre de usuario");
+		UTIL::revisar_string($_POST["usu_contra"],    "la contraseña", false);
 		UTIL::revisar_string($_POST["usu_nomb_comp"], "el nombre completo");
-		UTIL::revisar_string($_POST["usu_correo"], "el correo", false, 254);
+		UTIL::revisar_string($_POST["usu_correo"],    "el correo", false, 254);
+		UTIL::revisar_string($_POST["usu_entrada"],   "la hora de entrada");
+		UTIL::revisar_string($_POST["usu_salida"],    "la hora de usu_salida");
 		
 		if (empty($_POST["usu_rol"])){ $_SESSION["error"] .= "ERROR: dele un rol al usuario.<br/>"; }
-		UTIL::revisar_int($_POST["usu_dni"], "el DNI", [8]);
-		UTIL::revisar_int($_POST["usu_cuil"], "el CUIL", [11]);
+		UTIL::revisar_int($_POST["usu_dni"],   "el DNI", [8]);
+		UTIL::revisar_int($_POST["usu_cuil"],  "el CUIL", [11]);
 		UTIL::revisar_int($_POST["usu_telef"], "el teléfono", [6,10,11,12,13,14], false);
 		$resul2 = MOD_usu::usuario_especifico($_POST["usu_nombre"]);
 		if (!empty($resul2)){ if ($resul2["usu_id"] != $_GET["e"]) { $_SESSION["error"] .= "ERROR: ya hay otro usuario con el mismo nombre.<br/>"; }}
@@ -187,6 +193,8 @@ class CONT_usu {
 					$_POST["usu_cuil"],
 					$telefono,
 					$_POST["usu_correo"],
+					$_POST["usu_entrada"],
+					$_POST["usu_salida"],
 				);
 			} else {
 				MOD_usu::modificar(
@@ -199,6 +207,8 @@ class CONT_usu {
 					$_POST["usu_cuil"],
 					$telefono,
 					$_POST["usu_correo"],
+					$_POST["usu_entrada"],
+					$_POST["usu_salida"],
 				);
 			}
 			$_SESSION["error"] = "Se ha modificado al usuario ".$_POST["usu_nomb_comp"]." correctamente :D";
