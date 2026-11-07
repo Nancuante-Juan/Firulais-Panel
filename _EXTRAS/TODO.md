@@ -1,2 +1,1 @@
-- selector de sectores y roles en la pagina de crear usuario
 - Sistema de permisos (ME QUIERO MATAR)
