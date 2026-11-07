@@ -68,7 +68,8 @@ if ($editando){
 <script type="module">
 	import * as almac from "./scripts/almacenamiento.js";
 	import * as gen from "./scripts/genrandom.js";
-	import "./scripts/delete_popup.js";
+	import * as dlt from "./scripts/delete_popup.js";
+	dlt.set_back_site("/lista_roles");
 	
 	const editando = <?= json_encode($e_id) ?>;
 	
@@ -97,9 +98,6 @@ if ($editando){
 			i++;
 		}
 	}
-	
-	addEventListener("keyup", exit);
-	function exit(e){ if(e.code === "Escape"){ window.location.assign("/lista_roles"); }}
 </script>
 
 

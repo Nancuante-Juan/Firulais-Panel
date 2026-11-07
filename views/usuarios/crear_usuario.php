@@ -3,6 +3,8 @@ include_once "core/walls.php";
 require_once "controllers/sectores_controller.php";
 require_once "controllers/usuarios_controller.php";
 require_once "controllers/roles_controller.php";
+require_once "views/sector/VIST_sector.php";
+require_once "views/rol/VIST_rol.php";
 
 $editando = isset($_GET["e"]);
 $e_id = -99;
@@ -132,9 +134,9 @@ if ($editando){
 						<div class="v">
 							<label for="usu_sector">Sector:</label>
 							<select name="usu_sector" id="usu_sector" required>
-								<option value="">---Selecciona una opción---</option>
+								<option value="" hidden>──Selecciona una opción──</option>
 								<?php 
-									VIST_usu::listar_sectores_como_opciones(htmlspecialchars($e_dat["rol_sector"]));
+									VIST_sector::listar_sectores_como_opciones(htmlspecialchars($e_dat["rol_sector"]));
 								?>
 								<option disabled>────────────────────</option>
 								<option value="+">+ Nuevo sector</option>
@@ -143,9 +145,9 @@ if ($editando){
 						<div class="v">
 							<label for="usu_rol">Rol:</label>
 							<select name="usu_rol" id="usu_rol" required>
-								<option value="">---Seleccione un rol---</option>
+								<option value="" hidden>──Seleccione un sector──</option>
 								<?php 
-									VIST_usu::listar_roles_como_opciones(htmlspecialchars($e_dat["usu_rol"]));
+									VIST_rol::listar_roles_como_opciones(htmlspecialchars($e_dat["usu_rol"]));
 								?>
 								<option disabled>────────────────────</option>
 								<option value="+">+ Nuevo rol</option>
@@ -181,12 +183,13 @@ if ($editando){
 		</div>
 	</div>
 </div>
+</html>
 
 
 <script type="module">
 	import * as almac from "./scripts/almacenamiento.js";
 	import * as gen from "./scripts/genrandom.js";
-	import "./scripts/delete_popup.js";
+	import * as dlt from "./scripts/delete_popup.js";
 	
 	const editando = <?= json_encode($e_id) ?>;
 	
@@ -216,8 +219,7 @@ if ($editando){
 		}
 	}
 	
-	addEventListener("keyup", exit);
-	function exit(e){ if(e.code === "Escape"){ window.location.assign("/lista"); }}
+	
 
  
 
@@ -245,6 +247,8 @@ if ($editando){
 	components[campos.indexOf("usu_sector")].addEventListener("input",sector_selected);
 	components[campos.indexOf("usu_rol")].addEventListener("input",rol_selected);
 
+	const lista_roles = <?= json_encode(VIST_rol::$lista_roles) ?>;
+
 	function sector_selected(){
 		components[campos.indexOf("usu_rol")].disabled = components[campos.indexOf("usu_sector")].value === "";
 		if (components[campos.indexOf("usu_sector")].value === "+") {
@@ -268,29 +272,3 @@ if ($editando){
 	include("views/mensaje.php");
 ?>
 </body>
-</html>
-
-<?php
-class VIST_usu {
-	public static function listar_sectores_como_opciones(string $selected): void{
-		$lista = CONT_sect::listar();
-		foreach ($lista as $elem){
-			if ((string)$elem["sect_id"] == $selected){
-				echo "<option value='".$elem["sect_id"]."' selected='selected'>".$elem["sect_nombre"]."</option>";
-			} else {
-				echo "<option value='".$elem["sect_id"]."'>".$elem["sect_nombre"]."</option>";
-			}
-		}
-	}
-
-	public static function listar_roles_como_opciones(string $selected): void{
-		$lista = CONT_roles::listar();
-		foreach ($lista as $elem){
-			if ((string)$elem["rol_id"] == $selected){
-				echo "<option value='".$elem["rol_id"]."' selected='selected'>".$elem["rol_nombre"]."</option>";
-			} else {
-				echo "<option value='".$elem["rol_id"]."'>".$elem["rol_nombre"]."</option>";
-			}
-		}
-	}
-}

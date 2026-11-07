@@ -1,7 +1,8 @@
 <?php
-include_once("core/walls.php");
+include_once "core/walls.php";
 require_once "controllers/sectores_controller.php";
 require_once "controllers/roles_controller.php";
+require_once "views/sector/VIST_sector.php";
 
 $editando = isset($_GET["e"]);
 $e_id = -99;
@@ -57,7 +58,7 @@ if ($editando){
 					<select name="rol_sector" id="rol_sector" required>
 						<option value="">---Selecciona una opción---</option>
 						<?php
-							CONT_sect::listar_como_opciones(htmlspecialchars($e_dat["rol_sector"]));
+							VIST_sector::listar_sectores_como_opciones(htmlspecialchars($e_dat["rol_sector"]));
 						?>
 						<option disabled>────────────────────</option>
 						<option value="+">+ Nuevo sector</option>
@@ -87,7 +88,8 @@ if ($editando){
 <script type="module">
 	import * as almac from "./scripts/almacenamiento.js";
 	import * as gen from "./scripts/genrandom.js";
-	import "./scripts/delete_popup.js";
+	import * as dlt from "./scripts/delete_popup.js";
+	dlt.set_back_site("/lista_roles");
 	
 	const editando = <?= json_encode($e_id) ?>;
 	
@@ -117,11 +119,8 @@ if ($editando){
 		}
 	}
 
-	addEventListener("keyup", exit);
-	function exit(e){ if(e.code === "Escape"){ window.location.assign("/lista_roles"); }}
 
 
-	
 	/***************/
 	/* SELECCIONES */
 	/***************/
