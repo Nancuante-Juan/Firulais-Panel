@@ -156,26 +156,32 @@ if ($editando){
 					<div class="v gap_partes w_full">
 						<div class="v">
 							<label for="usu_sector">Sector:</label>
-							<select name="usu_sector" id="usu_sector" required>
-								<option value="" hidden>──Selecciona una opción──</option>
-								<?php 
-									VIST_sector::listar_sectores_como_opciones(UTIL::corr($e_dat["rol_sector"]));
-								?>
-								<option disabled>────────────────────</option>
-								<option value="+">+ Nuevo sector</option>
-							</select>
+							<div class="h a_cen">
+								<img src="assets/icons/room.png" class="icon_sobreizq">
+								<select class="icon_debajizq w_full" name="usu_sector" id="usu_sector" required>
+									<option value="" hidden>──Elige una opción──</option>
+									<?php 
+										VIST_sector::listar_sectores_como_opciones(UTIL::corr($e_dat["rol_sector"]));
+									?>
+									<option disabled>────────────────────</option>
+									<option value="+">+ Nuevo sector</option>
+								</select>
+							</div>
 						</div>
 						<div class="v">
 							<label for="usu_rol">Rol:</label>
-							<select name="usu_rol" id="usu_rol" required>
-								<option value="" id="sinsector" hidden>──Seleccione un sector──</option>
-								<option value="" id="norolselected" hidden>──Sector sin roles──</option>
-								<?php 
-									VIST_rol::listar_roles_como_opciones(UTIL::corr($e_dat["usu_rol"]));
-								?>
-								<option disabled>────────────────────</option>
-								<option value="+">+ Nuevo rol</option>
-							</select>
+							<div class="h a_cen">
+								<img src="assets/icons/job.png" class="icon_sobreizq">
+								<select class="icon_debajizq w_full" name="usu_rol" id="usu_rol" required>
+									<option value="" id="sinsector" hidden>──Elige un sector──</option>
+									<option value="" id="norolselected" hidden>──Sector sin roles──</option>
+									<?php 
+										VIST_rol::listar_roles_como_opciones(UTIL::corr($e_dat["usu_rol"]));
+									?>
+									<option disabled>────────────────────</option>
+									<option value="+">+ Nuevo rol</option>
+								</select>
+							</div>
 						</div>
 					</div>
 				</div>

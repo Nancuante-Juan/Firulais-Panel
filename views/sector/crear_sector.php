@@ -49,11 +49,17 @@ if ($editando){
 	<div class="v gap_partes">
 		<div class="v">
 			<label for="sect_nombre">Nombre:</label>
-			<input id="sect_nombre" name="sect_nombre" type="text" value="<?= UTIL::corr($e_dat["sect_nombre"]) ?>" maxlength="62" autofocus required>
+			<div class="h a_cen">
+				<img src="assets/icons/room.png" class="icon_sobreizq">
+				<input class="icon_debajizq w_full" id="sect_nombre" name="sect_nombre" type="text" value="<?= UTIL::corr($e_dat["sect_nombre"]) ?>" maxlength="62" autofocus required>
+			</div>
 		</div>
 		<div class="v">
 			<label for="sect_ubicac">Ubicación:</label>
-			<input id="sect_ubicac" name="sect_ubicac" type="text" value="<?= UTIL::corr($e_dat["sect_ubicac"]) ?>" maxlength="62" required>
+			<div class="h a_cen">
+				<img src="assets/icons/location.png" class="icon_sobreizq">
+				<input class="icon_debajizq w_full" id="sect_ubicac" name="sect_ubicac" type="text" value="<?= UTIL::corr($e_dat["sect_ubicac"]) ?>" maxlength="62" required>
+			</div>
 		</div>
 	</div>
 	<div class="h gap_partes j_end">
