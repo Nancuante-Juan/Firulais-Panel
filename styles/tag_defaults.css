@@ -57,6 +57,7 @@ input, select, button, a, textarea {
 	height: 1.6rem;
 	font-weight: 500;
 	box-sizing: content-box;
+	overflow: hidden;
 	white-space: nowrap;
 }
 input, select, textarea { font-weight: 400; align-items: start; justify-content: left;}
@@ -64,6 +65,7 @@ textarea { white-space: normal; resize: vertical; }
 input:hover, select:hover, button:hover, a:hover { outline-width: var(--borde_hover); z-index: 3; }
 select:focus  { outline-width: var(--borde_hover); z-index: 3; }
 input:focus   { outline-width: var(--borde_selec); z-index: 3; }
+input:focus-within   { outline-width: var(--borde_selec); z-index: 3; }
 button:active, a:active { outline-width: var(--borde_selec); z-index: 3; }
 button:focus-visible, a:focus-visible{ outline-width: var(--borde_hover); z-index: 3; }
 input:disabled, select:disabled, button:disabled, a:disabled { opacity: 0.8; filter: saturate(0%) brightness(80%);}
@@ -79,6 +81,30 @@ input { caret-color: var(--color_texto); }
 input > img, select > img, button > img, a > img {
 	height: 1.6rem;
 }
+
+
+
+select, ::picker(select) { appearance: base-select; }
+select:open { outline: none; }
+::picker(select){
+	border-radius: var(--redondo_normal);
+	border: none;
+	background-color: var(--color_fond2);
+	top: calc(anchor(bottom) + 0.2rem);
+	left: anchor(0);
+	padding: 0;
+	outline: solid var(--color_texto) 0.01rem;
+}
+option {
+	padding: 0;
+	outline: none;
+}
+option:hover:not([disabled]){ background-color: var(--color_eleme); }
+option:focus{ background-color: var(--color_eleme); }
+option:disabled { opacity: 0.4; }
+option::checkmark { content: ""; }
+
+
 
 label {
 	color: var(--color_text1);
