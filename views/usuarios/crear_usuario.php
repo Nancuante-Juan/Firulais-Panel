@@ -143,7 +143,7 @@ if ($editando){
 						<div class="h a_cen">
 							<img src="assets/icons/password.png" class="icon_sobreizq">
 							<div class="h grupo w_full">
-								<input id="usu_contra" name="usu_contra" type="text" class="w_full icon_debajizq" placeholder="<?= UTIL::corr($e_dat["usu_contra"]) != '' ? 'La contraseña no se ha modificado' : '' ?>" required>
+								<input id="usu_contra" name="usu_contra" type="text" class="w_full icon_debajizq" placeholder="<?= UTIL::corr($e_dat["usu_contra"]) != '' ? 'La contraseña no se ha modificado' : '' ?>">
 								<button type="button" id="pass_btn"><img src="assets/icons/retry.png" style="width: 1.6rem;" alt="Reintentar"></button>
 							</div>
 						</div>
