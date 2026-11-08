@@ -19,6 +19,7 @@
 	--color_fond2: #3b3438;
 	--color_eleme: #534b53;
 	--color_error: #b25350;
+	--color_error_osc: #da7b77;
 	--espacio_margen: 2.5rem;
 	--espacio_partes: 0.8rem;
 	--espacio_simila: 0.2rem;
@@ -67,6 +68,12 @@ button:focus-visible, a:focus-visible{ outline-width: var(--borde_hover); z-inde
 input:disabled, select:disabled, button:disabled, a:disabled { opacity: 0.8; filter: saturate(0%) brightness(80%);}
 input:disabled:hover, select:disabled:hover, button:disabled:hover, a:disabled:hover { outline-width: 0rem;}
 input::placeholder{ color: var(--color_text1); }
+input:autofill { font-weight: 600; font-size: 1rem; font-family: 'Prompt', sans-serif; background-color: var(--color_eleme) !important; color: var(--color_texto) !important; color-scheme: dark;}
+input:-webkit-autofill { font-weight: 600; font-size: 1rem; font-family: 'Prompt', sans-serif; background-color: var(--color_eleme) !important; color: var(--color_texto) mpo !important; -webkit-box-shadow: 0 0 0px 1000px var(--color_eleme) inset; color-scheme: dark;}
+input:invalid { color: var(--color_error_osc); font-style: italic;}
+input {caret-color: var(--color_texto);}
+
+
 
 input > img, select > img, button > img, a > img {
 	height: 1.6rem;

@@ -53,7 +53,7 @@ if ($editando){
 			<div class="h gap_partes">
 				<div class="v w_full">
 					<label for="rol_nombre">Nombre:</label>
-					<input id="rol_nombre" name="rol_nombre" type="text" value="<?= UTIL::corr($e_dat["rol_nombre"]) ?>" autofocus required>
+					<input id="rol_nombre" name="rol_nombre" type="text" value="<?= UTIL::corr($e_dat["rol_nombre"]) ?>" maxlength="62" autofocus required>
 				</div>
 				<div class="v w_full">
 					<label for="rol_sector">Sector:</label>

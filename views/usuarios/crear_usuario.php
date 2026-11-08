@@ -74,35 +74,35 @@ if ($editando){
 					<label for="usu_nomb_comp">Apellido y nombre completo:</label>
 					<div class="h a_cen">
 						<img src="assets/icons/user.png" class="icon_sobreizq">
-						<input id="usu_nomb_comp" name="usu_nomb_comp" type="text" value="<?= UTIL::corr($e_dat["usu_nombre_completo"]) ?>" class="icon_debajizq w_full" required autofocus>
+						<input id="usu_nomb_comp" name="usu_nomb_comp" type="text" maxlength="62" value="<?= UTIL::corr($e_dat["usu_nombre_completo"]) ?>" class="icon_debajizq w_full" required autofocus>
 					</div>
 				</div>
 				<div class="v">
 					<label for="usu_dni">DNI:</label>
 					<div class="h a_cen">
 						<img src="assets/icons/dni.png" class="icon_sobreizq">
-						<input id="usu_dni" name="usu_dni" type="text" inputmode="numeric" pattern="[0-9]*" value="<?= UTIL::corr($e_dat["usu_dni"]) ?>" required class="icon_debajizq w_full">
+						<input id="usu_dni" name="usu_dni" type="text" inputmode="numeric" pattern="[0-9]*" minlength="8" maxlength="8" value="<?= UTIL::corr($e_dat["usu_dni"]) ?>" required class="icon_debajizq w_full">
 					</div>
 				</div>
 				<div class="v">
 					<label for="usu_cuil">CUIL:</label>
 					<div class="h a_cen">
 						<img src="assets/icons/cuil.png" class="icon_sobreizq">
-						<input id="usu_cuil" name="usu_cuil" type="text" inputmode="numeric" pattern="[0-9]*" value="<?= UTIL::corr($e_dat["usu_cuil"]) ?>" class="icon_debajizq w_full" required>
+						<input id="usu_cuil" name="usu_cuil" type="text" inputmode="numeric" pattern="[0-9]*" minlength="11" maxlength="11" value="<?= UTIL::corr($e_dat["usu_cuil"]) ?>" class="icon_debajizq w_full" required>
 					</div>
 				</div>
 				<div class="v">
 					<label for="usu_telef">Teléfono:</label>
 					<div class="h a_cen">
 						<img src="assets/icons/call.png" class="icon_sobreizq">
-						<input id="usu_telef" name="usu_telef" type="tel" value="<?= $e_dat["usu_tel"] == 0 ? "":UTIL::corr($e_dat["usu_tel"]) ?>" class="icon_debajizq w_full">
+						<input id="usu_telef" name="usu_telef" type="tel" inputmode="numeric" pattern="[0-9]*" minlength="6" maxlength="14" value="<?= $e_dat["usu_tel"] == 0 ? "":UTIL::corr($e_dat["usu_tel"]) ?>" class="icon_debajizq w_full">
 					</div>
 				</div>
 				<div class="v">
 					<label for="usu_correo">Correo electrónico:</label>
 					<div class="h a_cen">
 						<img src="assets/icons/mail.png" class="icon_sobreizq">
-						<input id="usu_correo" name="usu_correo" type="email" value="<?= UTIL::corr($e_dat["usu_correo"]) ?>" class="icon_debajizq w_full">
+						<input id="usu_correo" name="usu_correo" type="email" maxlength="254" value="<?= UTIL::corr($e_dat["usu_correo"]) ?>" class="icon_debajizq w_full">
 					</div>
 				</div>
 				<div class="h gap_partes a_cen">
@@ -143,7 +143,7 @@ if ($editando){
 						<div class="h a_cen">
 							<img src="assets/icons/password.png" class="icon_sobreizq">
 							<div class="h grupo w_full">
-								<input id="usu_contra" name="usu_contra" type="text" class="w_full icon_debajizq" placeholder="<?= UTIL::corr($e_dat["usu_contra"]) != '' ? 'La contraseña no se ha modificado' : '' ?>">
+								<input id="usu_contra" name="usu_contra" type="text" class="w_full icon_debajizq" placeholder="<?= UTIL::corr($e_dat["usu_contra"]) != '' ? 'La contraseña no se ha modificado' : '' ?>" required>
 								<button type="button" id="pass_btn"><img src="assets/icons/retry.png" style="width: 1.6rem;" alt="Reintentar"></button>
 							</div>
 						</div>
