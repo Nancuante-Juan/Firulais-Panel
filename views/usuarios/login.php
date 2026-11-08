@@ -1,5 +1,5 @@
 <?php
-require $_SERVER['DOCUMENT_ROOT']."/frenos.php";
+require_once $_SERVER['DOCUMENT_ROOT']."/frenos.php";
 
 include_once("core/walls.php");
 ?>

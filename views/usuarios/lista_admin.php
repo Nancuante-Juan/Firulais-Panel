@@ -1,5 +1,5 @@
 <?php
-require $_SERVER['DOCUMENT_ROOT']."/frenos.php";
+require_once $_SERVER['DOCUMENT_ROOT']."/frenos.php";
 
 require_once "controllers/usuarios_controller.php";
 require_once "views/usuarios/VIST_usu.php";

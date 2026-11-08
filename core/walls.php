@@ -1,5 +1,5 @@
 <?php
-require $_SERVER['DOCUMENT_ROOT']."/frenos.php";
+require_once $_SERVER['DOCUMENT_ROOT']."/frenos.php";
 
 $imagenes = [
 	"assets/walls/alex-sherstnev-HfC2YOdRUM0-unsplash.jpg",

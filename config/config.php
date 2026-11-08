@@ -1,5 +1,5 @@
 <?php
-require $_SERVER['DOCUMENT_ROOT']."/frenos.php";
+require_once $_SERVER['DOCUMENT_ROOT']."/frenos.php";
 
 define('DB_HOST', 'localhost');
 define('DB_PORT', '5432');
