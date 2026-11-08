@@ -57,7 +57,6 @@ input, select, button, a, textarea {
 	height: 1.6rem;
 	font-weight: 500;
 	box-sizing: content-box;
-	overflow: hidden;
 	white-space: nowrap;
 }
 input, select, textarea { font-weight: 400; align-items: start; justify-content: left;}
@@ -75,7 +74,7 @@ input:autofill { font-weight: 600; font-size: 1rem; font-family: 'Prompt', sans-
 input:-webkit-autofill { font-weight: 600; font-size: 1rem; font-family: 'Prompt', sans-serif; background-color: var(--color_eleme) !important; color: var(--color_texto) !important; -webkit-box-shadow: 0 0 0px 1000px var(--color_eleme) inset; color-scheme: dark;}
 input:invalid { color: var(--color_error_osc); font-style: italic;}
 input { caret-color: var(--color_texto); }
-
+input.w_full, select.w_full, a.w_full, a.w_full, textarea.w_full { overflow: hidden; }
 
 
 input > img, select > img, button > img, a > img {
