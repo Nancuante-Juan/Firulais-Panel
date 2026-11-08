@@ -56,13 +56,24 @@ require_once "core/utilidades.php";
 				addEventListener("keyup", exit);
 				function exit(e){ if(e.code === "Escape"){ window.location.assign("/tareas"); }}
 			</script>
-			<a class="primario" href="anadir_usuario"><img src="assets/icons/add.png" alt="+"> Añadir empleado</a>
 		</div>
 		<div class="view">
 			<div class="content">
 				<h1 class="w_full">Tareas</h1>
 
-
+				<form action="anadir_tarea" method="post" class="tarea_rapida">
+					<textarea name="tarea_nombre" id="tarea_nobre" placeholder="Añadir tarea..." rows="3"></textarea>
+					<div>
+						<input type="date">
+						<select>
+							<option value="">──Compañero──</option>
+						</select>
+						<select>
+							<option value="">──Categoria──</option>
+						</select>
+						<button class="primario w_full"><img src="assets/icons/down.png"> Añadir</button>
+					</div>
+				</form>
 			</div>
 		</div>
 	</div>

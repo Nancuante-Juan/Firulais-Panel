@@ -58,7 +58,7 @@ if ($editando){
 				<div class="v w_full">
 					<label for="rol_sector">Sector:</label>
 					<select name="rol_sector" id="rol_sector" required>
-						<option value="">---Selecciona una opción---</option>
+						<option value="">──Selecciona una opción──</option>
 						<?php
 							VIST_sector::listar_sectores_como_opciones(UTIL::corr($e_dat["rol_sector"]));
 						?>

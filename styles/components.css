@@ -286,3 +286,36 @@
 .popup > div > div > *{
 	width: 100%;
 }
+
+
+
+
+/**********/
+/* TAREAS */
+/**********/
+.tarea_rapida {
+	background-color: var(--color_fond1);
+	display: flex;
+	flex-direction: column;
+	padding-top   : var(--espacio_partes);
+	padding-bottom: var(--espacio_partes);
+	padding-left  : var(--espacio_partes);
+	padding-right : var(--espacio_partes);
+	border-radius : var(--redondo_gordo);
+	gap: var(--espacio_partes);
+}
+
+.tarea_rapida > textarea {
+	background-color: #0000;
+	border: none;
+	resize: vertical;
+	min-height: 1rem;
+	max-height: 10rem;
+	outline: none;
+}
+
+.tarea_rapida > div {
+	display: flex;
+	flex-direction: row;
+	gap: var(--espacio_partes);
+}
