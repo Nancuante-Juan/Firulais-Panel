@@ -63,8 +63,11 @@ require_once "views/tareas/VIST_tarea.php"
 				<h1 class="w_full">Tareas</h1>
 
 				<form action="anadir_tarea" method="post" class="tarea_rapida">
-					<textarea name="tarea_nombre" id="tarea_nobre" placeholder="Añadir tarea..." rows="3"></textarea>
-					<div>
+					<div class="v nombres">
+						<input type="text" placeholder="Título...">
+						<textarea name="tar_descripcion" id="tar_descripcion" placeholder="Descripción..." rows="3"></textarea>
+					</div>
+					<div class="tools">
 						<input type="date">
 						<select>
 							<option value="">──Compañero──</option>
@@ -83,7 +86,8 @@ require_once "views/tareas/VIST_tarea.php"
 							"tar_id" => 5,
 							"tar_nombre" => "Ejemplo",
 							"tar_asignado" => "empleado 1",
-							"tar_limite" => "2026/10/5"
+							"tar_limite" => "2026/10/5",
+							"tar_descripcion" => "descripcion"
 						]);
 					?>
 				</div>

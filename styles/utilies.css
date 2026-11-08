@@ -25,12 +25,12 @@
 
 
 /* COLORES */
-.fond1 { background-color: var(--color_fond1); }
-.primario { background-color: var(--color_prima); }
-.secundario { background-color: var(--color_secun); }
-.texto_peque {font-size: var(--texto_peque);}
-.error { font-weight: 700; color: var(--color_error); }
-.color_min {color: var(--color_text1);}
+.fond1       { background-color: var(--color_fond1); }
+.primario    { background-color: var(--color_prima); }
+.secundario  { background-color: var(--color_secun); }
+.texto_peque { font-size: var(--texto_peque); }
+.error       { font-weight: 700; color: var(--color_error); }
+.color_min   { color: var(--color_text1); }
 
 
 /* ICONOS */

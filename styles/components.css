@@ -305,16 +305,26 @@
 	gap: var(--espacio_partes);
 }
 
-.tarea_rapida > textarea {
+.tarea_rapida > .nombres > textarea {
 	background-color: #0000;
-	border: none;
+	color: var(--color_text1);
+	font-size: var(--texto_peque);
 	resize: vertical;
 	min-height: 1rem;
+	height: 2.6rem;
 	max-height: 10rem;
 	outline: none;
+	padding: 0;
+	border-radius: 0;
+}
+.tarea_rapida > .nombres > input {
+	background-color: #0000;
+	outline: none;
+	padding: 0;
+	border-radius: 0;
 }
 
-.tarea_rapida > div {
+.tarea_rapida > .tools {
 	display: flex;
 	flex-direction: row;
 	gap: var(--espacio_partes);

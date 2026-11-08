@@ -2,7 +2,7 @@
 /* Components HTML por defecto modificados para que no sean tan feos */
 /*********************************************************************/
 
-* {	font-family: 'Prompt', sans-serif; color: var(--color_texto); user-select: none; word-wrap: break-word; -webkit-appearance: none; -moz-appearance: auto; }
+* {	font-family: 'Prompt', sans-serif; color: var(--color_texto); user-select: none; word-wrap: break-word; }
 *::picker{ color: #fff; color-scheme: dark; }
 *::picker-icon{ color: #fff; color-scheme: dark; }
 
@@ -39,7 +39,7 @@ body {
 }
 
 
-input, select, button, a {
+input, select, button, a, textarea {
 	display: flex;
 	justify-content: center;
 	align-items: center;
@@ -59,7 +59,8 @@ input, select, button, a {
 	box-sizing: content-box;
 	white-space: nowrap;
 }
-input, select { font-weight: 400; align-items: start; justify-content: left;}
+input, select, textarea { font-weight: 400; align-items: start; justify-content: left;}
+textarea { white-space: normal; resize: vertical; }
 input:hover, select:hover, button:hover, a:hover { outline-width: var(--borde_hover); z-index: 3; }
 select:focus  { outline-width: var(--borde_hover); z-index: 3; }
 input:focus   { outline-width: var(--borde_selec); z-index: 3; }
@@ -69,9 +70,9 @@ input:disabled, select:disabled, button:disabled, a:disabled { opacity: 0.8; fil
 input:disabled:hover, select:disabled:hover, button:disabled:hover, a:disabled:hover { outline-width: 0rem;}
 input::placeholder{ color: var(--color_text1); }
 input:autofill { font-weight: 600; font-size: 1rem; font-family: 'Prompt', sans-serif; background-color: var(--color_eleme) !important; color: var(--color_texto) !important; color-scheme: dark;}
-input:-webkit-autofill { font-weight: 600; font-size: 1rem; font-family: 'Prompt', sans-serif; background-color: var(--color_eleme) !important; color: var(--color_texto) mpo !important; -webkit-box-shadow: 0 0 0px 1000px var(--color_eleme) inset; color-scheme: dark;}
+input:-webkit-autofill { font-weight: 600; font-size: 1rem; font-family: 'Prompt', sans-serif; background-color: var(--color_eleme) !important; color: var(--color_texto) !important; -webkit-box-shadow: 0 0 0px 1000px var(--color_eleme) inset; color-scheme: dark;}
 input:invalid { color: var(--color_error_osc); font-style: italic;}
-input {caret-color: var(--color_texto);}
+input { caret-color: var(--color_texto); }
 
 
 
