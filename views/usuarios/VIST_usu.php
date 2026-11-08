@@ -32,8 +32,8 @@ class VIST_usu{
 
 	public static function user_item(array $elem): void{
 		echo "
-		<div class='item'>
-			<div class='vtext'>
+		<div class='item user'>
+			<div class='vtext prima'>
 				<div>".$elem["usu_nombre_completo"]."</div>
 				<div class='texto_peque color_min'>".number_format($elem["usu_dni"],0," ", ".")." (".number_format($elem["usu_cuil"],0," ", ".").")</div>
 			</div>

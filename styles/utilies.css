@@ -21,7 +21,6 @@
 .h_full { height: 100%; }
 .gap_partes{ gap: var(--espacio_partes); }
 .gap_margen{ gap: var(--espacio_margen); }
-.min_w_2_bicon { min-width: calc((var(--espacio_paddin_h) * 2 + 1.6rem) * 2 + 0.1rem); }
 
 
 /* COLORES */

@@ -5,7 +5,17 @@
 	--logo_size: 3rem;
 	--navb_icon_size: 2rem;
 	--navb_tooltip_size: 1.4rem;
-	--espacio_topbar: calc(var(--logo_size) - (2rem + (var(--espacio_paddin) * 2)))
+	--espacio_topbar: calc(var(--logo_size) - (2rem + (var(--espacio_paddin) * 2)));
+
+	/*********************/
+	/* CALCULO DE GRILLA */
+	/*********************/
+	--content-w: clamp(0rem, calc((100dvw - var(--logo_size)) - var(--espacio_margen) * 2), 50rem);
+	--cont_1button_width: calc(var(--espacio_paddin_h) * 2 + 1.6rem);
+	--cont_2button_width: calc(var(--cont_1button_width) * 2 + 0.1rem);
+	--cont_tert_width: clamp(0rem, 15%, 9rem);
+	--cont_4elem_gaps: calc(var(--espacio_partes) * 3 + var(--espacio_paddin_h) * 2);
+	--cont_3elem_gaps: calc(var(--espacio_partes) * 2 + var(--espacio_paddin_h) * 2);
 }
 
 .espacio_normal {
@@ -30,8 +40,7 @@
 
 .content {
 	padding: var(--espacio_margen);
-	width: calc(100% - var(--espacio_margen) * 2);
-	max-width: 50rem;
+	width: var(--content-w);
 	display: flex;
 	flex-direction: column;
 	gap: var(--espacio_margen);
@@ -59,7 +68,9 @@
 	flex-direction: column;
 	width: 100%;
 }
-.item > .vtext.tert { width: 30%; }
+.item.user > .vtext.prima { max-width: calc(var(--content-w) - var(--cont_4elem_gaps) - var(--cont_tert_width) - var(--cont_2button_width) - var(--cont_1button_width)); }
+.item > .vtext > div { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.item > .vtext.tert { width: 100%; max-width: var(--cont_tert_width); }
 .item > img   { height: 2rem; }
 .item:first-child{
 	border-top-left-radius: var(--redondo_gordo);
@@ -75,6 +86,7 @@
 .item:hover > * > a { opacity: 1; }
 .item:focus-within > a { opacity: 1; }
 .item:focus-within > * > a { opacity: 1; }
+.min_w_2_bicon { min-width: var(--cont_2button_width); }
 
 
 /**********/
