@@ -2,6 +2,7 @@
 require_once $_SERVER['DOCUMENT_ROOT']."/frenos.php";
 
 require_once "core/utilidades.php";
+require_once "views/tareas/VIST_tarea.php"
 ?>
 <!DOCTYPE html>
 <html>
@@ -74,6 +75,18 @@ require_once "core/utilidades.php";
 						<button class="primario w_full"><img src="assets/icons/down.png"> Añadir</button>
 					</div>
 				</form>
+
+
+				<div class="lista">
+					<?php
+						VIST_tarea::tarea_item([
+							"tar_id" => 5,
+							"tar_nombre" => "Ejemplo",
+							"tar_asignado" => "empleado 1",
+							"tar_limite" => "2026/10/5"
+						]);
+					?>
+				</div>
 			</div>
 		</div>
 	</div>

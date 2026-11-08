@@ -319,3 +319,9 @@
 	flex-direction: row;
 	gap: var(--espacio_partes);
 }
+.tarea_rapida:hover {
+	outline: solid var(--color_texto) 0.1rem;
+}
+.tarea_rapida:focus-within {
+	outline: solid var(--color_texto) 0.2rem;
+}
