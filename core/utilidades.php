@@ -1,4 +1,6 @@
 <?php
+require $_SERVER['DOCUMENT_ROOT']."/frenos.php";
+
 /********************/
 /* FUNCIONES ÚTILES */
 /********************/
@@ -99,7 +101,8 @@ class UTIL {
 
 
 
-	public static function corr(string $text): string{
+	public static function corr(mixed $text): string{
+		if (empty($text)){ return ""; }
 		$t = str_replace(UTIL::$prohibido,"",$text);
 		return htmlspecialchars($t);
 	}

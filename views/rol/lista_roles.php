@@ -1,8 +1,11 @@
 <?php
-	require_once "controllers/roles_controller.php";
-	require_once "controllers/sectores_controller.php";
-	require_once "views/sector/VIST_sector.php";
-	require_once "views/rol/VIST_rol.php";
+require $_SERVER['DOCUMENT_ROOT']."/frenos.php";
+
+require_once "controllers/roles_controller.php";
+require_once "controllers/sectores_controller.php";
+require_once "views/sector/VIST_sector.php";
+require_once "views/rol/VIST_rol.php";
+require_once "core/utilidades.php"
 ?>
 <!DOCTYPE html>
 <html>
@@ -16,10 +19,9 @@
 	<div class="navparent">
 		<div class="navbar">
 			<img src="assets/FP_Icon.svg" alt="FP">
-			<button class="nav_seleccionado"><img src="assets/icons/people.png" alt="Empleados"></button>
-			<button><img src="assets/icons/todo.png" alt="Quehaceres"></button>
-			<button><img src="assets/icons/stats.png" alt="Estadísticas"></button>
-			<button><img src="assets/icons/settings.png" alt="Configuración"></button>
+			<a href="/lista" class="nav_seleccionado"><img src="assets/icons/people.png" alt="Empleados"></a>
+			<a href="/tareas"><img src="assets/icons/todo.png" alt="Quehaceres"></a>
+			<a href="/pases"><img src="assets/icons/stats.png" alt="Estadísticas"></a>
 		</div>
 		<div class="navtitlesplacement">
 			<div class="navtitles">
@@ -27,7 +29,6 @@
 				<div>Empleados</div>
 				<div>Quehaceres</div>
 				<div>Estadisticas</div>
-				<div>Configuración</div>
 			</div>
 		</div>
 	</div>
@@ -35,7 +36,7 @@
 		<div class="topbar">
 			<form method="get" class="<?= isset($_GET["b"]) ? "" : "sin_buscar" ?>">
 				<button type="submit"><img src="assets/icons/search.png"></button>
-				<input type="text" name="b" id="b" placeholder="Buscar..." value="<?= htmlspecialchars($_GET["b"]) ?>" autofocus onFocus="this.select()">
+				<input type="text" name="b" id="b" placeholder="Buscar..." value="<?= UTIL::corr($_GET["b"]) ?>" autofocus onFocus="this.select()">
 				<select class="autohide" id="t" name="t">
 					<option value="rol" <?= $_GET["t"]=="rol" ? "selected":""?>>Buscar rol</option>
 					<option value="sector" <?= $_GET["t"]=="sector" ? "selected":""?>>Buscar sector</option>

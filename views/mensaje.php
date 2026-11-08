@@ -1,4 +1,7 @@
 <?php
+require $_SERVER['DOCUMENT_ROOT']."/frenos.php";
+
+
 	if(empty($_SESSION["error"])){
 		return;
 	}

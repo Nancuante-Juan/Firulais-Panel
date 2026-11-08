@@ -1,4 +1,6 @@
 <?php
+require $_SERVER['DOCUMENT_ROOT']."/frenos.php";
+
 class VIST_usu{
 	public static function listar_por_sector(): void{
 		$lista = CONT_usu::listar_por_sector_en_lista();

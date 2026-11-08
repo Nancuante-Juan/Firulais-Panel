@@ -1,4 +1,6 @@
 <?php
+require $_SERVER['DOCUMENT_ROOT']."/frenos.php";
+
 class VIST_rol {
 	public static array $lista_roles = [];
 

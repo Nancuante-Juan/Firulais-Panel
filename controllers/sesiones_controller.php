@@ -1,4 +1,6 @@
 <?php
+require $_SERVER['DOCUMENT_ROOT']."/frenos.php";
+
 require_once "models/sesiones_model.php";
 
 class SEX {

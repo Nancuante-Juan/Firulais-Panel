@@ -1,4 +1,6 @@
 <?php
+require $_SERVER['DOCUMENT_ROOT']."/frenos.php";
+
 define('DB_HOST', 'localhost');
 define('DB_PORT', '5432');
 define('DB_NAME', 'firulais-panel');

@@ -19,6 +19,8 @@ if (SEX::verificar_login()){
 			require "views/usuarios/lista_admin.php"; break;
 		case '/lista_roles':
 			require "views/rol/lista_roles.php"; break;
+		case '/tareas':
+			require "views/tareas/lista_tareas.php"; break;
 		case '/anadir_usuario':
 			require "views/usuarios/crear_usuario.php"; break;
 		case '/anadir_rol':

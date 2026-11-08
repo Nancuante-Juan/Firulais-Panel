@@ -1,4 +1,6 @@
 <?php
+require $_SERVER['DOCUMENT_ROOT']."/frenos.php";
+
 class VIST_sector{
 	public static function listar_sectores_como_opciones(string $selected): void{
 		$lista = CONT_sect::listar();

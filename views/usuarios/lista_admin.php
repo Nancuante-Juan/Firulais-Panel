@@ -1,6 +1,9 @@
 <?php
-	require_once "controllers/usuarios_controller.php";
-	require_once "views/usuarios/VIST_usu.php";
+require $_SERVER['DOCUMENT_ROOT']."/frenos.php";
+
+require_once "controllers/usuarios_controller.php";
+require_once "views/usuarios/VIST_usu.php";
+require_once "core/utilidades.php"
 ?>
 <!DOCTYPE html>
 <html>
@@ -14,10 +17,9 @@
 	<div class="navparent">
 		<div class="navbar">
 			<img src="assets/FP_Icon.svg" alt="FP">
-			<button class="nav_seleccionado"><img src="assets/icons/people.png" alt="Empleados"></button>
-			<button><img src="assets/icons/todo.png" alt="Quehaceres"></button>
-			<button><img src="assets/icons/stats.png" alt="Estadísticas"></button>
-			<button><img src="assets/icons/settings.png" alt="Configuración"></button>
+			<a class="nav_seleccionado"><img src="assets/icons/people.png" alt="Empleados"></a>
+			<a href="/tareas"><img src="assets/icons/todo.png" alt="Quehaceres"></a>
+			<a href="/pases"><img src="assets/icons/stats.png" alt="Estadísticas"></a>
 		</div>
 		<div class="navtitlesplacement">
 			<div class="navtitles">
@@ -25,7 +27,6 @@
 				<div>Empleados</div>
 				<div>Quehaceres</div>
 				<div>Estadisticas</div>
-				<div>Configuración</div>
 			</div>
 		</div>
 	</div>
@@ -33,7 +34,7 @@
 		<div class="topbar">
 			<form method="get" class="<?= isset($_GET["b"]) ? "" : "sin_buscar" ?>">
 				<button type="submit"><img src="assets/icons/search.png"></button>
-				<input type="text" id="b" name="b" placeholder="Buscar..." value="<?= htmlspecialchars($_GET["b"]) ?>" autofocus onFocus="this.select()">
+				<input type="text" id="b" name="b" placeholder="Buscar..." value="<?= UTIL::corr($_GET["b"]) ?>" autofocus onFocus="this.select()">
 				<a class="borrar_btn" href="/lista" title="Borrar búsqueda"><img src="assets/icons/backspace.png" alt="Borrar"></a>
 				<select class="autohide" id="t" name="t">
 					<option value="usu_nombre_completo" <?= $_GET["t"]=="usu_nombre_completo" ? "selected":""?>>Buscar por nombre completo</option>
