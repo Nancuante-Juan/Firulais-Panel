@@ -3,7 +3,7 @@ DROP TABLE sesiones;
 DROP TABLE usuarios;
 DROP TABLE roles;
 DROP TABLE sectores;
-
+DROP TYPE ALCANCE;
 
 -- INIT
 CREATE TABLE sectores (
@@ -12,10 +12,17 @@ CREATE TABLE sectores (
 	SECT_ubicac  VARCHAR(63)
 );
 
+-- permisos de contacto
+CREATE TYPE ALCANCE AS ENUM ('no', 'sector', 'todos');
+
 CREATE TABLE roles (
 	ROL_id      INT PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
 	ROL_nombre  VARCHAR(63) NOT NULL,
-	ROL_sector  INT NOT NULL REFERENCES sectores ON DELETE RESTRICT
+	ROL_sector  INT NOT NULL REFERENCES sectores ON DELETE RESTRICT,
+	ROL_empl_editar   ALCANCE,
+	ROL_empl_contacto ALCANCE,
+	ROL_tare_editar   ALCANCE,
+	ROL_pase_editar   ALCANCE
 );
 
 CREATE TABLE usuarios (
@@ -48,7 +55,11 @@ INSERT INTO sectores VALUES (
 INSERT INTO roles VALUES (
 	DEFAULT,
 	'ADMIN',
-	1
+	1,
+	'todos',
+	'todos',
+	'todos',
+	'todos'
 );
 
 

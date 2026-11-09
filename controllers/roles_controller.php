@@ -5,6 +5,135 @@ require_once "models/roles_model.php";
 require_once "controllers/sectores_controller.php";
 require_once "core/utilidades.php";
 class CONT_roles{
+	public static array $perm_posibles = ['no', 'sector', 'todos'];
+
+	private static function crear():void{
+		$_SESSION["error"] = "";
+		
+		UTIL::revisar_string($_POST["rol_nombre"], "el nombre");
+		UTIL::revisar_int($_POST["rol_sector"], "el sector");
+		if (!empty($_POST["rol_ctrl_empleados"])){
+			if (str_contains($_POST["rol_ctrl_empleados"], "-")){
+
+				$ctrl_empl = explode("-", $_POST["rol_ctrl_empleados"]);
+				UTIL::revisar_enum($ctrl_empl[0], CONT_roles::$perm_posibles, "el control sobre los empleados");
+				UTIL::revisar_enum($ctrl_empl[1], CONT_roles::$perm_posibles, "el control sobre los empleados");
+
+			} else { $_SESSION["error"] .= "ERROR: el control sobre los empleados no es válido.<br/>"; }
+		} else { $_SESSION["error"] .= "ERROR: el control sobre los empleados no es válido.<br/>"; }
+
+		UTIL::revisar_enum($_POST["rol_gestion_tareas"], CONT_roles::$perm_posibles, "el control sobre las tareas");
+		UTIL::revisar_enum($_POST["rol_estadisticas"], CONT_roles::$perm_posibles, "el control sobre las estadisticas");
+		
+		if ($_SESSION["error"] != "") { return; }
+		
+		#revisar si el rol ya existe
+		$resul = MOD_rol::rol_especifico($_POST["rol_nombre"]);
+		if (!empty($resul)){ $_SESSION["error"] .= "ERROR: ya hay otro rol con el mismo nombre.<br/>"; return; }
+		
+		try {
+			MOD_rol::anadir(
+				$_POST["rol_nombre"],
+				$_POST["rol_sector"],
+				$ctrl_empl[0],
+				$ctrl_empl[1],
+				$_POST["rol_gestion_tareas"],
+				$_POST["rol_estadisticas"],
+			);
+			$_SESSION["error"] = "Se ha añadido el rol correctamente :D";
+		} catch (Exception $e) {
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
+		}
+	}
+	public static function intentar_crear_rol():void{
+		CONT_roles::crear();
+		header('Location: /anadir_rol');
+	}
+
+
+
+	private static function modificar_rol():void {
+		$_SESSION["error"] = "";
+
+		UTIL::revisar_int($_GET["e"], "el ID del rol");
+		if ($_SESSION["error"] != "") { return; }
+		
+		$resul = MOD_rol::rol_especifico_por_id($_GET["e"]);
+		if (empty($resul)){ $_SESSION["error"] .= "ERROR: el rol no existe.<br/>"; }
+		UTIL::revisar_string($_POST["rol_nombre"], "el nombre del rol");
+		UTIL::revisar_int($_POST["rol_sector"], "el sector");
+		if (!empty($_POST["rol_ctrl_empleados"])){
+			if (str_contains($_POST["rol_ctrl_empleados"], "-")){
+
+				$ctrl_empl = explode("-", $_POST["rol_ctrl_empleados"]);
+				UTIL::revisar_enum($ctrl_empl[0], CONT_roles::$perm_posibles, "el control sobre los empleados");
+				UTIL::revisar_enum($ctrl_empl[0], CONT_roles::$perm_posibles, "el control sobre empleados");
+
+			} else { $_SESSION["error"] .= "ERROR: el control sobre los empleados no es válido.<br/>"; }
+		} else { $_SESSION["error"] .= "ERROR: el control sobre los empleados no es válido.<br/>"; }
+
+		UTIL::revisar_enum($_POST["rol_gestion_tareas"], CONT_roles::$perm_posibles, "el control sobre las tareas");
+		UTIL::revisar_enum($_POST["rol_estadisticas"], CONT_roles::$perm_posibles, "el control sobre las estadisticas");
+
+		$resul2 = MOD_rol::rol_especifico($_POST["rol_nombre"]);
+		if (!empty($resul2)){ if ($resul2["rol_id"] != $_GET["e"]) { $_SESSION["error"] .= "ERROR: ya hay otro rol con el mismo nombre.<br/>"; }}
+		if ($_SESSION["error"] != "") { return; }
+		
+		try {
+			MOD_rol::modificar(
+				intval($_GET["e"]),
+				$_POST["rol_nombre"],
+				$_POST["rol_sector"],
+				$ctrl_empl[0],
+				$ctrl_empl[1],
+				$_POST["rol_gestion_tareas"],
+				$_POST["rol_estadisticas"],
+			);
+			$_SESSION["error"] = "Se ha modificado el rol ".$_POST["rol_nombre"]." correctamente :D";
+		} catch (Exception $e) {
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
+		}
+	}
+	public static function intentar_modificar_rol():void{
+		CONT_roles::modificar_rol();
+		if ((str_contains($_SESSION["error"], "correctamente"))) {
+			header('Location:/lista_roles');
+		} else {
+			header('Location:/anadir_rol?e='.$_GET["e"]);
+		}
+	}
+
+
+
+	private static function borrar_rol():void {
+		$_SESSION["error"] = "";
+		
+		UTIL::revisar_int($_GET["e"], "el ID del rol");
+		if ($_SESSION["error"] != "") { return; }
+		
+		$resul = MOD_rol::rol_especifico_por_id($_GET["e"]);
+		if (empty($resul)){ $_SESSION["error"] .= "ERROR: el rol no existe. <br/>"; }
+		if ($_SESSION["error"] != "") { return; }
+
+		require_once "models/usuarios_model.php";
+		$resul2 = MOD_usu::usuarios_con_rol($_GET["e"]);
+		if (!empty($resul2)){ $_SESSION["error"] .= "ERROR: siguen habiendo usuarios con este rol. <br/>"; }
+		if ($_SESSION["error"] != "") { return; }
+		
+		try {
+			MOD_rol::borrar( intval($_GET["e"]) );
+			$_SESSION["error"] = "Se ha eliminado el rol ".$resul["rol_nombre"]." :C";
+		} catch (Exception $e) {
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
+		}
+	}
+	public static function intentar_borrar_rol():void {
+		CONT_roles::borrar_rol();
+		header('Location: /lista_roles');
+	}
+
+
+
 	
 	public static function listar(): array {
 		try {
@@ -52,38 +181,6 @@ class CONT_roles{
 
 
 
-	private static function crear():void{
-		$_SESSION["error"] = "";
-		
-		UTIL::revisar_string($_POST["rol_nombre"], "el nombre");
-		UTIL::revisar_int($_POST["rol_sector"], "el sector");
-		
-		if ($_SESSION["error"] != "") { return; }
-		
-		#revisar si el rol ya existe
-		$resul = MOD_rol::rol_especifico($_POST["rol_nombre"]);
-		if (!empty($resul)){ $_SESSION["error"] .= "ERROR: ya hay otro rol con el mismo nombre.<br/>"; return; }
-		
-		try {
-			MOD_rol::anadir(
-				$_POST["rol_nombre"],
-				$_POST["rol_sector"]
-			);
-			$_SESSION["error"] = "Se ha añadido el rol correctamente :D";
-		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
-		}
-	}
-
-
-
-	public static function intentar_crear_rol():void{
-		CONT_roles::crear();
-		header('Location: /anadir_rol');
-	}
-
-
-
 	public static function recuperar_rol(int $r_id):array{
 		try {
 			$resul = MOD_rol::rol_especifico_por_id($r_id);
@@ -92,73 +189,6 @@ class CONT_roles{
 		} catch (Exception $e) {
 			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
 			return [];
-		}
-	}
-
-
-
-	public static function intentar_modificar_rol():void{
-		CONT_roles::modificar_rol();
-		if ((str_contains($_SESSION["error"], "correctamente"))) {
-			header('Location:/lista_roles');
-		} else {
-			header('Location:/anadir_rol?e='.$_GET["e"]);
-		}
-	}
-
-	private static function modificar_rol():void {
-		$_SESSION["error"] = "";
-
-		UTIL::revisar_int($_GET["e"], "el ID del rol");
-		if ($_SESSION["error"] != "") { return; }
-		
-		$resul = MOD_rol::rol_especifico_por_id($_GET["e"]);
-		if (empty($resul)){ $_SESSION["error"] .= "ERROR: el rol no existe.<br/>"; }
-		UTIL::revisar_string($_POST["rol_nombre"], "el nombre del rol");
-		UTIL::revisar_int($_POST["rol_sector"], "el sector");
-		$resul2 = MOD_rol::rol_especifico($_POST["rol_nombre"]);
-		if (!empty($resul2)){ if ($resul2["rol_id"] != $_GET["e"]) { $_SESSION["error"] .= "ERROR: ya hay otro rol con el mismo nombre.<br/>"; }}
-		if ($_SESSION["error"] != "") { return; }
-		
-		try {
-			MOD_rol::modificar(
-				intval($_GET["e"]),
-				$_POST["rol_nombre"],
-				$_POST["rol_sector"],
-			);
-			$_SESSION["error"] = "Se ha modificado el rol ".$_POST["rol_nombre"]." correctamente :D";
-		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
-		}
-	}
-
-
-
-	public static function intentar_borrar_rol():void {
-		CONT_roles::borrar_rol();
-		header('Location: /lista_roles');
-	}
-
-	private static function borrar_rol():void {
-		$_SESSION["error"] = "";
-		
-		UTIL::revisar_int($_GET["e"], "el ID del rol");
-		if ($_SESSION["error"] != "") { return; }
-		
-		$resul = MOD_rol::rol_especifico_por_id($_GET["e"]);
-		if (empty($resul)){ $_SESSION["error"] .= "ERROR: el rol no existe. <br/>"; }
-		if ($_SESSION["error"] != "") { return; }
-
-		require_once "models/usuarios_model.php";
-		$resul2 = MOD_usu::usuarios_con_rol($_GET["e"]);
-		if (!empty($resul2)){ $_SESSION["error"] .= "ERROR: siguen habiendo usuarios con este rol. <br/>"; }
-		if ($_SESSION["error"] != "") { return; }
-		
-		try {
-			MOD_rol::borrar( intval($_GET["e"]) );
-			$_SESSION["error"] = "Se ha eliminado el rol ".$resul["rol_nombre"]." :C";
-		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
 		}
 	}
 }

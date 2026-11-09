@@ -24,7 +24,7 @@ body {
 	min-height: min-content;
 	max-height: calc(100vh - var(--margen) * 3);
 	width : calc(100vw - var(--margen_w) * 3);
-	max-width : 57rem;
+	max-width : 62rem;
 	background-color: var(--color_fond0);
 	border-radius   : 1rem;
 	padding: var(--margen);
@@ -67,4 +67,8 @@ body {
 .rol_corto {
 	min-width: 15.2rem;
 	max-width: 15.2rem;
+}
+
+#perm_info > *{
+	margin-bottom: 0.6rem;
 }

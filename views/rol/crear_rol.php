@@ -11,7 +11,11 @@ $e_id = -99;
 $e_dat = [
 	"rol_id"     => "",
 	"rol_nombre" => "",
-	"rol_sector" => ""
+	"rol_sector" => "",
+	"rol_empl_editar"   => "",
+	"rol_empl_contacto" => "",
+	"rol_tare_editar"   => "",
+	"rol_pase_editar"   => "",
 ];
 
 $prev_error = $_SESSION["error"];
@@ -53,26 +57,88 @@ if ($editando){
 			<div class="h gap_partes">
 				<div class="v w_full">
 					<label for="rol_nombre">Nombre:</label>
-					<input id="rol_nombre" name="rol_nombre" type="text" value="<?= UTIL::corr($e_dat["rol_nombre"]) ?>" maxlength="62" autofocus required>
+					<div class="h a_cen">
+						<img src="assets/icons/job.png" class="icon_sobreizq">
+						<input class="icon_debajizq w_full" id="rol_nombre" name="rol_nombre" type="text" value="<?= UTIL::corr($e_dat["rol_nombre"]) ?>" maxlength="62" autofocus required>
+					</div>
 				</div>
 				<div class="v w_full">
 					<label for="rol_sector">Sector:</label>
-					<select name="rol_sector" id="rol_sector" required>
-						<option value="">──Selecciona una opción──</option>
-						<?php
-							VIST_sector::listar_sectores_como_opciones(UTIL::corr($e_dat["rol_sector"]));
-						?>
-						<option disabled>────────────────────</option>
-						<option value="+">+ Nuevo sector</option>
-					</select>
+					<div class="h a_cen">
+						<img src="assets/icons/room.png" class="icon_sobreizq">
+						<select class="icon_debajizq w_full" name="rol_sector" id="rol_sector" required>
+							<option value="" hidden>──Selecciona una opción──</option>
+							<?php
+								VIST_sector::listar_sectores_como_opciones(UTIL::corr($e_dat["rol_sector"]));
+							?>
+							<option disabled>────────────────────</option>
+							<option value="+">+ Nuevo sector</option>
+						</select>
+					</div>
 				</div>
 			</div>
 		</div>
 		<div class="seccion">
 			<h2>Permisos</h2>
-			Aquí iria la lista de permisos. Dejennos cookear.
-			<img src="assets/placeholder.jpg" width=300>
-			
+			<div class="v w_full">
+				<label for="rol_ctrl_empleados">Control sobre los demás empleados:</label>
+				<div class="h a_cen">
+					<img src="assets/icons/people.png" class="icon_sobreizq">
+					<select class="icon_debajizq w_full" name="rol_ctrl_empleados" id="rol_ctrl_empleados" required>
+						<option value="" hidden>──Selecciona una opción──</option>
+						
+						<!-- el primer valor indica si puede editar y el segundo si puede contactar -->
+						<option value="todos-todos" <?= $e_dat["rol_empl_editar"]=="todos"&&$e_dat["rol_empl_contacto"]=="todos"?"selected":"" ?>>
+							Puede ver, contactar y editar a todos los empleados
+						</option>
+						<option value="sector-todos" <?= $e_dat["rol_empl_editar"]=="sector"&&$e_dat["rol_empl_contacto"]=="todos"?"selected":"" ?>>
+							Puede ver y contactar a todos los empleados, pero solo puede editar a los del mismo sector
+						</option>
+						<option value="no-sector" <?= $e_dat["rol_empl_editar"]=="no"&&$e_dat["rol_empl_contacto"]=="sector"?"selected":"" ?>>
+							Solo puede ver y contactar a los empleados del mismo sector
+						</option>
+						<option value="no-no" <?= $e_dat["rol_empl_editar"]=="no"&&$e_dat["rol_empl_contacto"]=="no"?"selected":"" ?>>
+							Solo puede ver a los empleados del mismo sector
+						</option>
+					</select>
+				</div>
+			</div>
+			<div class="v w_full">
+				<label for="rol_gestion_tareas">Gestión de tareas:</label>
+				<div class="h a_cen">
+					<img src="assets/icons/todo.png" class="icon_sobreizq">
+					<select class="icon_debajizq w_full" name="rol_gestion_tareas" id="rol_gestion_tareas" required>
+						<option value="" hidden>──Selecciona una opción──</option>
+						<option value="todos" <?= $e_dat["rol_tare_editar"]=="todos"?"selected":"" ?>>
+							Puede ver y editar todas las tareas de todos los sectores
+						</option>
+						<option value="sector" <?= $e_dat["rol_tare_editar"]=="sector"?"selected":"" ?>>
+							Puede ver y editar las tareas del mismo sector
+						</option>
+						<option value="no" <?= $e_dat["rol_tare_editar"]=="no"?"selected":"" ?>>
+							Solo puede ver y hacer las tareas del mismo sector
+						</option>
+					</select>
+				</div>
+			</div>
+			<div class="v w_full">
+				<label for="rol_estadisticas">Estadisticas de los empleados:</label>
+				<div class="h a_cen">
+					<img src="assets/icons/stats.png" class="icon_sobreizq">
+					<select class="icon_debajizq w_full" name="rol_estadisticas" id="rol_estadisticas" required>
+						<option value="" hidden>──Selecciona una opción──</option>
+						<option value="todos" <?= $e_dat["rol_pase_editar"]=="todos"?"selected":"" ?>>
+							Puede ver y editar el desempeño de todos los empleados
+						</option>
+						<option value="sector" <?= $e_dat["rol_pase_editar"]=="sector"?"selected":"" ?>>
+							Puede ver y editar el desempeño de los empleados del mismo sector
+						</option>
+						<option value="no" <?= $e_dat["rol_pase_editar"]=="no"?"selected":"" ?>>
+							Solo puede ver su desempeño propio
+						</option>
+					</select>
+				</div>
+			</div>	
 		</div>
 	</div>
 	
@@ -96,7 +162,7 @@ if ($editando){
 	
 	const editando = <?= json_encode($e_id) ?>;
 	
-	const campos = ["rol_nombre", "rol_sector"];
+	const campos = ["rol_nombre", "rol_sector", "rol_ctrl_empleados", "rol_gestion_tareas", "rol_estadisticas"];
 	var components = [];
 	
 	function resetear(){

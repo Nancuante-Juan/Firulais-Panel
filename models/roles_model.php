@@ -5,7 +5,7 @@ require_once("core/DB.php");
 class MOD_rol {
 
 	public static function anadir(string $nombre, int $sector, string $empl_editar, string $empl_contacto, string $tare_editar, string $pase_editar): void {
-		DB::preparar("INSERT INTO roles VALUES (DEFAULT, :nomb, :sect, :empl_editar, :empl_contacto, :tare_editar, :empase_editar);", "anadir_rol");
+		DB::preparar("INSERT INTO roles VALUES (DEFAULT, :nomb, :sect, :empl_editar, :empl_contacto, :tare_editar, :pase_editar);", "anadir_rol");
 		DB::$com->bindParam(':nomb', $nombre);
 		DB::$com->bindParam(':sect', $sector);
 		DB::$com->bindParam(':empl_editar',   $empl_editar);
@@ -24,7 +24,7 @@ class MOD_rol {
 			ROL_empl_editar   = :empl_editar,
 			ROL_empl_contacto = :empl_contacto,
 			ROL_tare_editar   = :tare_editar, 
-			ROL_pase_editar   = :pase_editar,
+			ROL_pase_editar   = :pase_editar
 			WHERE ROL_id = :id;", "modificar_rol");
 		DB::$com->bindParam(':id',     $id);
 		DB::$com->bindParam(':nomb',   $nomb);

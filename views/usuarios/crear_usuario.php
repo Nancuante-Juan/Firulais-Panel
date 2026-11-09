@@ -185,20 +185,20 @@ if ($editando){
 						</div>
 					</div>
 				</div>
-				<div class="v w_full texto_peque color_min">
+				<div class="v w_full texto_peque color_min" id="perm_info">
 					El usuario podrá:<br/>
-					-yoquese
+					
 				</div>
 			</div>
-
-
-			<div class="h j_end h_full a_end">
-				<button type="submit" class="primario">
-					<img src="assets/icons/accept.png">
-					<?= $editando ? "Modificar" : "Añadir"?>
-				</button>
-			</div>
+			
 		</div>
+	</div>
+
+	<div class="h j_end a_end">
+		<button type="submit" class="primario">
+			<img src="assets/icons/accept.png">
+			<?= $editando ? "Modificar" : "Añadir"?>
+		</button>
 	</div>
 	<div class="facha"><?= $editando ? "Modificar usuario" : "Añadir usuario"?></div>
 </form>
@@ -307,12 +307,71 @@ if ($editando){
 		if (components[campos.indexOf("usu_sector")].value == ""){
 			document.getElementById("sinsector").selected = true;
 		}
+		rol_selected();
 	}
 
 	function rol_selected(){
 		if (components[campos.indexOf("usu_rol")].value === "+") {
 			window.location.href = "/anadir_rol";
 			return;
+		}
+		console.log(lista_roles);
+
+		if (components[campos.indexOf("usu_rol")].value === "") { return; }
+
+		var rol = [];
+		for (const elem of lista_roles){
+			if (elem["rol_id"] == components[campos.indexOf("usu_rol")].value){
+				rol = elem;
+				break;
+			}
+		}
+		var perm_info = document.getElementById("perm_info");
+		perm_info.innerHTML = rol == []?"No hay un rol seleccionado":"El usuario podrá:<br/>";
+		if (rol == []){ return; }
+
+		console.log(rol);
+		var empl_editar   = rol["rol_empl_editar"];
+		var empl_contacto = rol["rol_empl_contacto"];
+		var tare_editar   = rol["rol_tare_editar"];
+		var pase_editar   = rol["rol_pase_editar"];
+		switch (empl_editar+"-"+empl_contacto){
+			case "todos-todos":
+				perm_info.innerHTML += "- Ver, contactar y editar a todos los usuarios.</br>";
+				break;
+			case "sector-todos":
+				perm_info.innerHTML += "- Ver y contactar a todos, pero solo editar a los del mismo sector.</br>";
+				break;
+			case "no-sector":
+				perm_info.innerHTML += "- Solo ver y contactar a los usuarios del mismo sector.</br>";
+				break;
+			case "no-no":
+				perm_info.innerHTML += "- Solo ver a los usuarios del mismo sector. </br>";
+				break;
+		}
+
+		switch (tare_editar){
+			case "todos":
+				perm_info.innerHTML += "- Ver y editar todas las tareas.</br>";
+				break;
+			case "sector":
+				perm_info.innerHTML += "- Ver y editar las tareas del mismo sector.</br>";
+				break;
+			case "no":
+				perm_info.innerHTML += "- Solo ver y hacer las tareas del mismo sector.</br>";
+				break;
+		}
+
+		switch (pase_editar){
+			case "todos":
+				perm_info.innerHTML += "- Ver y editar el desempeño de todos los usuarios.</br>";
+				break;
+			case "sector":
+				perm_info.innerHTML += "- Ver y editar el desempeño de los del mismo sector.</br>";
+				break;
+			case "no":
+				perm_info.innerHTML += "- Solo ver su desempeño propio.</br>";
+				break;
 		}
 	}
 

@@ -43,6 +43,22 @@ class UTIL {
 	}
 
 
+	
+	public static function revisar_enum(mixed $text, array $v_posibles, string $tipo): bool{
+		if (empty($text)){
+			$_SESSION["error"] .= "ERROR: ingrese ".$tipo.".<br/>";
+			return false;
+		}
+
+		if (in_array($text, $v_posibles, true)){
+			return true;
+		}
+
+		$_SESSION["error"] .= "ERROR: ".$tipo." no es válido <br/>"; 
+		return false;
+	}
+
+
 
 	public static function revisar_int (mixed $text, string $tipo, array $longitud = [], bool $es_necesario = true): bool {
 		if (empty($text)){
