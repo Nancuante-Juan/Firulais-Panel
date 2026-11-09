@@ -284,7 +284,7 @@ if ($editando){
 
 	const lista_roles = <?= json_encode(VIST_rol::$lista_roles) ?>;
 
-	function sector_selected(){
+	function sector_selected(autoseleccionar = true){
 		components[campos.indexOf("usu_rol")].disabled = components[campos.indexOf("usu_sector")].value === "";
 		if (components[campos.indexOf("usu_sector")].value === "+") {
 			window.location.href = "/anadir_sector";
@@ -294,6 +294,8 @@ if ($editando){
 		var encontro_rol = false;
 		for (const elem of lista_roles){
 			document.getElementById("rol_id"+elem.rol_id).hidden = !(elem.rol_sector == components[campos.indexOf("usu_sector")].value);
+
+			if (!autoseleccionar){ encontro_rol = true; continue; }
 			if (elem.rol_sector == components[campos.indexOf("usu_sector")].value){
 				if (!encontro_rol){
 					document.getElementById("rol_id"+elem.rol_id).selected = true;
@@ -375,7 +377,7 @@ if ($editando){
 		}
 	}
 
-	sector_selected();
+	sector_selected(!editando);
 </script>
 
 <?php
