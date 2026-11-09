@@ -8,7 +8,7 @@ class MOD_usu {
 		DB::preparar("SELECT * FROM usuarios u
 					JOIN roles r ON u.USU_rol = r.ROL_id
 					JOIN sectores s ON r.ROL_sector = s.SECT_id
-					ORDER BY USU_rol;",
+					ORDER BY SECT_nombre;",
 					"listar_usuarios");
 		DB::$com->execute();
 		return DB::$com->fetchAll();
@@ -21,7 +21,7 @@ class MOD_usu {
 					JOIN roles r ON u.USU_rol = r.ROL_id
 					JOIN sectores s ON r.ROL_sector = s.SECT_id
 					WHERE ".$operacion." ILIKE (:buscar)
-					ORDER BY USU_rol;",
+					ORDER BY SECT_nombre;",
 					"buscar_usuarios".$operacion);
 		DB::$com->bindParam(':buscar', $busqueda);
 		DB::$com->execute();
@@ -33,7 +33,7 @@ class MOD_usu {
 					JOIN roles r ON u.USU_rol = r.ROL_id
 					JOIN sectores s ON r.ROL_sector = s.SECT_id
 					WHERE CAST(".$operacion." AS VARCHAR(63)) ILIKE (:buscar)
-					ORDER BY USU_rol;",
+					ORDER BY SECT_nombre;",
 					"buscar_usuarios".$operacion);
 		DB::$com->bindParam(':buscar', $busqueda);
 		DB::$com->execute();
