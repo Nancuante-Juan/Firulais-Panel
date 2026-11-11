@@ -9,6 +9,23 @@ El sistema de gestion de empleados, estilo panel hecho para Firulais S.R.L. desa
 <p align="center"><i>Desarrollado por:</i></p>
 <p align="center"><img src="https://github.com/Carcamo-y-asociados/Firulais-Panel/blob/76ec4ec1f9d20dfbee5e0e15dafd99d0bd17a9df/assets/CyA_Logo.svg" width="200" align="center"/></p>
 
+# Sistema de permisos (no sé donde ponerlo):
+- Sistema de permisos:
+	- Empleados
+		- Ver todos, contactar y editar todos los empleados
+		- Ver y contactar todos los empleados, solo editar los del sector
+		- Solo ver compañeros del sector y contactarlos
+		- Ver compañeros del sector y NO CONTACTARLOS
+	- Tareas
+		- Ver y editar todas
+		- Ver y editar solo las del sector
+		- Ver y hacer las asignadas por el jefe del sector
+	- Sitema de pases
+		- Ver y editar todo
+		- Ver y editar las del sector
+		- Ver solo el personal
+
+
 
 # Guía temporal para los asociados
 ## Descargar la poronga esta:

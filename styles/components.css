@@ -159,7 +159,7 @@
 	width: calc(100% - 0.4rem);
 }
 .ultimo {
-	max-height: 4rem;
+	max-height: 3rem;
 }
 .navtitles{
 	display: flex;
