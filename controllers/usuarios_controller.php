@@ -6,7 +6,7 @@ require_once "controllers/sesiones_controller.php";
 require_once "core/utilidades.php";
 class CONT_usu {
 	private static function comprobar():void{
-		$_SESSION["temp_LOGnombre"] = $_POST["nombre_ingresado"];
+		$_SESSION["temp_LOGnombre"] = UTIL::corr($_POST["nombre_ingresado"]);
 
 		if (!UTIL::revisar_string($_POST["nombre_ingresado"], "el nombre de usuario")){ return; }
 		if (!UTIL::revisar_string($_POST["contrasena_ingresada"], "la contraseña")){ return; }
@@ -55,6 +55,8 @@ class CONT_usu {
 		UTIL::revisar_string($_POST["usu_salida"],    "la hora de usu_salida");
 
 		if (empty($_POST["usu_rol"])){ $_SESSION["error"] .= "ERROR: dele un rol al usuario.<br/>"; }
+
+		SEX::ver_permiso_y_redigir("rol_empl_editar", intval($_POST["usu_sector"]));
 		UTIL::revisar_int($_POST["usu_dni"],   "el DNI", [8]);
 		UTIL::revisar_int($_POST["usu_cuil"],  "el CUIL", [11]);
 		UTIL::revisar_int($_POST["usu_telef"], "el teléfono", [6,10,11,12,13,14], false);
@@ -165,6 +167,7 @@ class CONT_usu {
 		if ($_SESSION["error"] != "") { return; }
 		$resul = MOD_usu::usuario_complejo_especifico($_GET["e"]);
 		if (empty($resul)){ $_SESSION["error"] .= "ERROR: el usuario no existe.<br/>"; }
+		SEX::ver_permiso_y_redigir("rol_empl_editar", intval($resul["rol_sector"]));
 		
 		UTIL::revisar_string($_POST["usu_nombre"],    "el nombre de usuario");
 		UTIL::revisar_string($_POST["usu_contra"],    "la contraseña", false);
@@ -174,6 +177,7 @@ class CONT_usu {
 		UTIL::revisar_string($_POST["usu_salida"],    "la hora de usu_salida");
 		
 		if (empty($_POST["usu_rol"])){ $_SESSION["error"] .= "ERROR: dele un rol al usuario.<br/>"; }
+		SEX::ver_permiso_y_redigir("rol_empl_editar", intval($_POST["usu_sector"]));
 		UTIL::revisar_int($_POST["usu_dni"],   "el DNI", [8]);
 		UTIL::revisar_int($_POST["usu_cuil"],  "el CUIL", [11]);
 		UTIL::revisar_int($_POST["usu_telef"], "el teléfono", [6,10,11,12,13,14], false);
@@ -233,6 +237,7 @@ class CONT_usu {
 		$resul = MOD_usu::usuario_complejo_especifico($_GET["e"]);
 		if (empty($resul)){ $_SESSION["error"] .= "ERROR: el usuario no existe.<br/>"; }
 		if ($_SESSION["error"] != "") { return; }
+		if (!SEX::ver_permiso_y_redigir("rol_empl_editar", intval($resul["rol_sector"]))) { return; }
 
 		try {
 			MOD_usu::borrar( intval($_GET["e"]) );

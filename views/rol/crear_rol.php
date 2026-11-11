@@ -3,6 +3,7 @@ require_once $_SERVER['DOCUMENT_ROOT']."/frenos.php";
 
 include_once "core/walls.php";
 require_once "controllers/sectores_controller.php";
+require_once "controllers/sesiones_controller.php";
 require_once "controllers/roles_controller.php";
 require_once "views/sector/VIST_sector.php";
 
@@ -34,6 +35,8 @@ if ($editando){
 		return;
 	}
 }
+
+if (!SEX::ver_permiso_y_redigir("rol_empl_editar", intval($e_dat["rol_sector"]), $editando)) { return; }
 ?>
 <!DOCTYPE html>
 <html>

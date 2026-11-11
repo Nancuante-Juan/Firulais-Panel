@@ -5,14 +5,14 @@ require_once "controllers/roles_controller.php";
 require_once "controllers/sectores_controller.php";
 require_once "views/sector/VIST_sector.php";
 require_once "views/rol/VIST_rol.php";
-require_once "core/utilidades.php"
+require_once "core/utilidades.php";
 ?>
 <!DOCTYPE html>
 <html>
 <head>
 	<link rel="stylesheet" href="styles/BASIC.css">
 	<link rel="icon" href="assets/FP_Icon.svg">
-	<title> Roles en FIRULAIS PANEL</title>
+	<title>Roles en FIRULAIS PANEL</title>
 </head>
 <body>
 <div class="h">
@@ -22,6 +22,7 @@ require_once "core/utilidades.php"
 			<a href="/lista" class="nav_seleccionado"><img src="assets/icons/people.png" alt="Empleados"></a>
 			<a href="/tareas"><img src="assets/icons/todo.png" alt="Quehaceres"></a>
 			<a href="/pases"><img src="assets/icons/stats.png" alt="Estadísticas"></a>
+			<a class="ultimo" href="/TRY_cerrar_sesion"><img src="assets/icons/exit.png" alt="Estadísticas"></a>
 		</div>
 		<div class="navtitlesplacement">
 			<div class="navtitles">
@@ -29,6 +30,7 @@ require_once "core/utilidades.php"
 				<div>Empleados</div>
 				<div>Quehaceres</div>
 				<div>Estadisticas</div>
+				<div class="ultimo">Cerrar sesión</div>
 			</div>
 		</div>
 	</div>
@@ -98,6 +100,9 @@ require_once "core/utilidades.php"
 			</div>
 		</div>
 	</div>
+</div>
+<div class="username">
+	¡Buenas, <?= $_SESSION["usuario"]["usu_nombre_completo"] ?>!
 </div>
 <div class="facha">Sectores y roles</div>
 <?php include("views/mensaje.php"); ?>

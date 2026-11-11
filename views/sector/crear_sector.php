@@ -1,6 +1,15 @@
 <?php
 require_once $_SERVER['DOCUMENT_ROOT']."/frenos.php";
 
+require_once "controllers/sesiones_controller.php";
+if (!SEX::ver_permiso_y_redigir("rol_empl_editar")) { return; }
+
+if ($_SESSION["usuario"]["rol_empl_editar"] == "no"){
+	$_SESSION["error"] = "ERROR: No tienes permiso para añadir o modificar sectores.";
+	header('Location: /lista');
+	return;
+}
+
 include_once "core/walls.php";
 require_once "controllers/sectores_controller.php";
 

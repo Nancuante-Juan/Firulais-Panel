@@ -3,6 +3,7 @@ require_once $_SERVER['DOCUMENT_ROOT']."/frenos.php";
 
 require_once "models/sectores_model.php";
 require_once "core/utilidades.php";
+require_once "controllers/sesiones_controller.php";
 class CONT_sect {
 
 	public static function intentar_crear_sector(): void {
@@ -12,6 +13,7 @@ class CONT_sect {
 
 	private static function crear(): void{
 		$_SESSION["error"] = "";
+		if (!SEX::ver_permiso_y_redigir("rol_empl_editar")) { return; }
 		UTIL::revisar_string($_POST["sect_nombre"], "el nombre");
 		UTIL::revisar_string($_POST["sect_ubicac"], "la ubicación", false);
 		if ($_SESSION["error"] != "") { return; }
@@ -73,6 +75,7 @@ class CONT_sect {
 
 	private static function modificar_sector():void {
 		$_SESSION["error"] = "";
+		if (!SEX::ver_permiso_y_redigir("rol_empl_editar")) { return; }
 
 		UTIL::revisar_int($_GET["e"], "el ID del sector");
 		if ($_SESSION["error"] != "") { return; }
@@ -81,6 +84,7 @@ class CONT_sect {
 		if (empty($resul)){ $_SESSION["error"] .= "ERROR: el sector no existe.<br/>"; }
 		UTIL::revisar_string($_POST["sect_nombre"], "el nombre del sector");
 		UTIL::revisar_string($_POST["sect_ubicac"], "la ubicación", false);
+		if ($_SESSION["error"] != "") { return; }
 		$resul2 = MOD_sect::sector_especifico($_POST["sect_nombre"]);
 		if (!empty($resul2)){ if ($resul2["sect_id"] != $_GET["e"]) { $_SESSION["error"] .= "ERROR: ya hay otro sector con el mismo nombre.<br/>"; }}
 		if ($_SESSION["error"] != "") { return; }
@@ -106,6 +110,7 @@ class CONT_sect {
 
 	private static function borrar_sector():void {
 		$_SESSION["error"] = "";
+		if (!SEX::ver_permiso_y_redigir("rol_empl_editar")) { return; }
 		
 		UTIL::revisar_int($_GET["e"], "el ID del sector");
 		if ($_SESSION["error"] != "") { return; }

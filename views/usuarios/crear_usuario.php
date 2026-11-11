@@ -7,6 +7,7 @@ require_once "controllers/usuarios_controller.php";
 require_once "controllers/roles_controller.php";
 require_once "views/sector/VIST_sector.php";
 require_once "views/rol/VIST_rol.php";
+require_once "controllers/sesiones_controller.php";
 
 $editando = isset($_GET["e"]);
 $e_id = -99;
@@ -48,6 +49,8 @@ if ($editando){
 		return;
 	}
 }
+
+if (!SEX::ver_permiso_y_redigir("rol_empl_editar", intval($e_dat["rol_sector"]), $editando)) { return; }
 ?>
 <!DOCTYPE html>
 <html>
@@ -186,7 +189,7 @@ if ($editando){
 					</div>
 				</div>
 				<div class="v w_full texto_peque color_min" id="perm_info">
-					El usuario podrá:<br/>
+					Selecciona un sector primero.<br/>
 					
 				</div>
 			</div>

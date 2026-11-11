@@ -13,4 +13,9 @@
 		- Ver y editar las del sector
 		- Ver solo el personal
 
+- el sistema de permisos funciona solo falta imponerlo al crear o modificar sector y roles
+	- aquellos que pertenecen a 'sector' solo deberian poder crear roles y usuarios dentro del suyo
+
+- boton de cerrar sesión
+
 - Menu de Tareas

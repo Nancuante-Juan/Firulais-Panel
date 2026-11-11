@@ -3,9 +3,15 @@ require_once $_SERVER['DOCUMENT_ROOT']."/frenos.php";
 
 require_once "models/roles_model.php";
 require_once "controllers/sectores_controller.php";
+require_once "controllers/sesiones_controller.php";
 require_once "core/utilidades.php";
 class CONT_roles{
 	public static array $perm_posibles = ['no', 'sector', 'todos'];
+	public static array $est_valores = [
+		'todos'  => ['no', 'sector', 'todos'],
+		'sector' => ['no', 'sector'],
+		'no'     => ['no']
+	];
 
 	private static function crear():void{
 		$_SESSION["error"] = "";
@@ -16,14 +22,15 @@ class CONT_roles{
 			if (str_contains($_POST["rol_ctrl_empleados"], "-")){
 
 				$ctrl_empl = explode("-", $_POST["rol_ctrl_empleados"]);
-				UTIL::revisar_enum($ctrl_empl[0], CONT_roles::$perm_posibles, "el control sobre los empleados");
-				UTIL::revisar_enum($ctrl_empl[1], CONT_roles::$perm_posibles, "el control sobre los empleados");
+				UTIL::revisar_enum($ctrl_empl[0], CONT_roles::$est_valores[$_SESSION["usuario"]["rol_empl_editar"]], "el control sobre la información de los empleados");
+				UTIL::revisar_enum($ctrl_empl[1], CONT_roles::$perm_posibles, "el control sobre el contacto de los empleados");
 
 			} else { $_SESSION["error"] .= "ERROR: el control sobre los empleados no es válido.<br/>"; }
 		} else { $_SESSION["error"] .= "ERROR: el control sobre los empleados no es válido.<br/>"; }
 
-		UTIL::revisar_enum($_POST["rol_gestion_tareas"], CONT_roles::$perm_posibles, "el control sobre las tareas");
-		UTIL::revisar_enum($_POST["rol_estadisticas"], CONT_roles::$perm_posibles, "el control sobre las estadisticas");
+		UTIL::revisar_enum($_POST["rol_gestion_tareas"], CONT_roles::$est_valores[$_SESSION["usuario"]["rol_empl_editar"]], "el control sobre las tareas");
+		UTIL::revisar_enum($_POST["rol_estadisticas"], CONT_roles::$est_valores[$_SESSION["usuario"]["rol_empl_editar"]], "el control sobre las estadisticas");
+		SEX::ver_permiso_y_redigir("rol_empl_editar", intval($_POST["rol_sector"]));
 		
 		if ($_SESSION["error"] != "") { return; }
 		
@@ -60,20 +67,23 @@ class CONT_roles{
 		
 		$resul = MOD_rol::rol_especifico_por_id($_GET["e"]);
 		if (empty($resul)){ $_SESSION["error"] .= "ERROR: el rol no existe.<br/>"; }
+		SEX::ver_permiso_y_redigir("rol_empl_editar", intval($resul["rol_sector"]));
+		if ($_SESSION["error"] != "") { return; }
+		SEX::ver_permiso_y_redigir("rol_empl_editar", intval($_POST["rol_sector"]));
 		UTIL::revisar_string($_POST["rol_nombre"], "el nombre del rol");
 		UTIL::revisar_int($_POST["rol_sector"], "el sector");
 		if (!empty($_POST["rol_ctrl_empleados"])){
 			if (str_contains($_POST["rol_ctrl_empleados"], "-")){
 
 				$ctrl_empl = explode("-", $_POST["rol_ctrl_empleados"]);
-				UTIL::revisar_enum($ctrl_empl[0], CONT_roles::$perm_posibles, "el control sobre los empleados");
-				UTIL::revisar_enum($ctrl_empl[0], CONT_roles::$perm_posibles, "el control sobre empleados");
+				UTIL::revisar_enum($ctrl_empl[0], CONT_roles::$est_valores[$_SESSION["usuario"]["rol_empl_editar"]], "el control sobre la información de los empleados");
+				UTIL::revisar_enum($ctrl_empl[1], CONT_roles::$perm_posibles, "el control sobre el contacto de los empleados");
 
 			} else { $_SESSION["error"] .= "ERROR: el control sobre los empleados no es válido.<br/>"; }
 		} else { $_SESSION["error"] .= "ERROR: el control sobre los empleados no es válido.<br/>"; }
 
-		UTIL::revisar_enum($_POST["rol_gestion_tareas"], CONT_roles::$perm_posibles, "el control sobre las tareas");
-		UTIL::revisar_enum($_POST["rol_estadisticas"], CONT_roles::$perm_posibles, "el control sobre las estadisticas");
+		UTIL::revisar_enum($_POST["rol_gestion_tareas"], CONT_roles::$est_valores[$_SESSION["usuario"]["rol_empl_editar"]], "el control sobre las tareas");
+		UTIL::revisar_enum($_POST["rol_estadisticas"], CONT_roles::$est_valores[$_SESSION["usuario"]["rol_empl_editar"]], "el control sobre las estadisticas");
 
 		$resul2 = MOD_rol::rol_especifico($_POST["rol_nombre"]);
 		if (!empty($resul2)){ if ($resul2["rol_id"] != $_GET["e"]) { $_SESSION["error"] .= "ERROR: ya hay otro rol con el mismo nombre.<br/>"; }}
@@ -89,7 +99,7 @@ class CONT_roles{
 				$_POST["rol_gestion_tareas"],
 				$_POST["rol_estadisticas"],
 			);
-			$_SESSION["error"] = "Se ha modificado el rol ".$_POST["rol_nombre"]." correctamente :D";
+			$_SESSION["error"] = "Se ha modificado el rol ".$_POST["rol_nombre"]." correctamente :D".implode(",",CONT_roles::$est_valores[$_SESSION["usuario"]["rol_empl_editar"]]);
 		} catch (Exception $e) {
 			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
 		}
@@ -114,6 +124,7 @@ class CONT_roles{
 		$resul = MOD_rol::rol_especifico_por_id($_GET["e"]);
 		if (empty($resul)){ $_SESSION["error"] .= "ERROR: el rol no existe. <br/>"; }
 		if ($_SESSION["error"] != "") { return; }
+		SEX::ver_permiso_y_redigir("rol_empl_editar", intval($resul["rol_sector"]));
 
 		require_once "models/usuarios_model.php";
 		$resul2 = MOD_usu::usuarios_con_rol($_GET["e"]);

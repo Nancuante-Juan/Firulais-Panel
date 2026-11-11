@@ -31,40 +31,44 @@ if (SEX::verificar_login()){
 		################
 		### PROCESOS ###
 		################
+		case '/TRY_cerrar_sesion':
+			require_once "controllers/sesiones_controller.php";
+			SEX::intentar_cerrar_sesion();
+			break;
 		case '/TRY_anadir_usuario':
-			require "controllers/usuarios_controller.php";
+			require_once "controllers/usuarios_controller.php";
 			CONT_usu::intentar_crear_usuario();
 			break;
 		case '/TRY_modificar_usuario':
-			require "controllers/usuarios_controller.php";
+			require_once "controllers/usuarios_controller.php";
 			CONT_usu::intentar_modificar_usuario();
 			break;
 		case '/TRY_borrar_usuario':
-			require "controllers/usuarios_controller.php";
+			require_once "controllers/usuarios_controller.php";
 			CONT_usu::intentar_borrar_usuario();
 			break;
 		case '/TRY_anadir_sector':
-			require "controllers/sectores_controller.php";
+			require_once "controllers/sectores_controller.php";
 			CONT_sect::intentar_crear_sector();
 			break;
 		case '/TRY_modificar_sector':
-			require "controllers/sectores_controller.php";
+			require_once "controllers/sectores_controller.php";
 			CONT_sect::intentar_modificar_sector();
 			break;
 		case '/TRY_borrar_sector':
-			require "controllers/sectores_controller.php";
+			require_once "controllers/sectores_controller.php";
 			CONT_sect::intentar_borrar_sector();
 			break;
 		case '/TRY_anadir_rol':
-			require "controllers/roles_controller.php";
+			require_once "controllers/roles_controller.php";
 			CONT_roles::intentar_crear_rol();
 			break;
 		case '/TRY_modificar_rol':
-			require "controllers/roles_controller.php";
+			require_once "controllers/roles_controller.php";
 			CONT_roles::intentar_modificar_rol();
 			break;
 		case '/TRY_borrar_rol':
-			require "controllers/roles_controller.php";
+			require_once "controllers/roles_controller.php";
 			CONT_roles::intentar_borrar_rol();
 			break;
 		default:
@@ -77,7 +81,6 @@ if (SEX::verificar_login()){
 	echo "<script>localStorage.clear();</script>";
 	switch ($URI) {
 		case '/':
-			SEX::iniciar();
 			require 'views/usuarios/login.php';
 			break;
 		case '/try_login':

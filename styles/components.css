@@ -158,6 +158,9 @@
 	border-left: 0.2rem solid #fff;
 	width: calc(100% - 0.4rem);
 }
+.ultimo {
+	max-height: 4rem;
+}
 .navtitles{
 	display: flex;
 	font-size: 1.5rem;
@@ -242,6 +245,14 @@
 	text-orientation: sideways;
 	transform: rotate(-180deg);
 	white-space: nowrap;
+}
+.username {
+	position: fixed;
+	line-height: 0.8rem;
+	bottom: 0.8rem;
+	left: 4rem;
+	font-style: italic;
+	color: var(--color_text1);
 }
 .mensaje {
 	background-color: #fff;
