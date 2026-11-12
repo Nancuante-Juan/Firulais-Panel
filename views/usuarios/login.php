@@ -26,14 +26,14 @@ include_once("core/walls.php");
 						<label for="nombre_ingresado">Nombre de usuario:</label>
 						<div class="h a_cen">
 							<img src="assets/icons/enter_user.png" class="icon_sobreizq">
-							<input id="nombre_ingresado" name="nombre_ingresado" type="text" value="<?= htmlspecialchars($_SESSION["temp_LOGnombre"])?>" class="icon_debajizq w_full" required autofocus>
+							<input id="nombre_ingresado" name="nombre_ingresado" type="text" value="<?= htmlspecialchars($_SESSION["temp_LOGnombre"])?>" class="icon_debajizq w_full" required <?= $_SESSION["temp_LOGnombre"]==""?"autofocus":"" ?>>
 						</div>
 					</div>
 					<div class="v">
 						<label for="contrasena_ingresada">Contraseña:</label>
 						<div class="h a_cen">
 							<img src="assets/icons/password.png" class="icon_sobreizq">
-							<input id="contrasena_ingresada" name="contrasena_ingresada" type="password" class="icon_debajizq w_full" required>
+							<input id="contrasena_ingresada" name="contrasena_ingresada" type="password" class="icon_debajizq w_full" required <?= $_SESSION["temp_LOGnombre"]==""?"":"autofocus" ?>>
 						</div>
 					</div>
 				<button type="submit" class="primario">Entrar <img src="assets/icons/right.png"></button>

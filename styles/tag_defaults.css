@@ -10,14 +10,16 @@
 	font-size  : 4.5mm; /* ZOOM DE LA PÁGINA*/
 
 	--texto_peque: 0.8rem;
-	--color_prima: #e7211a;
-	--color_secun: #e7921a;
-	--color_texto: #ffffff;
-	--color_text1: #9f9b9b;
-	--color_fond0: #221a1b;
-	--color_fond1: #2c2426;
-	--color_fond2: #3b3438;
-	--color_eleme: #534b53;
+	--color_prima: #ee2d26;
+	--color_secun: #D5296D;
+	--color_texto: #F4E9ED;
+	--color_text1: #D5C6CE;
+	--color_fond0: #1E161A;
+	--color_fond0_trans: rgba(30, 22, 26, 0.8);
+	--color_fond1: #321E24;
+	--color_fond1_trans: rgba(50, 30, 36, 0.96);
+	--color_fond2: #3F3038;
+	--color_eleme: #604C57;
 	--color_error: #b25350;
 	--color_error_osc: #da7b77;
 	--espacio_margen: 2.5rem;
