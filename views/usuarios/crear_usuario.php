@@ -9,8 +9,12 @@ require_once "views/sector/VIST_sector.php";
 require_once "views/rol/VIST_rol.php";
 require_once "controllers/sesiones_controller.php";
 
-$editando = isset($_GET["e"]);
-$e_id = -99;
+if (!empty($_POST["fuck_hash_id"])){
+	$_SESSION["EDIT_USU"] = $_SESSION["USU_REFS"][$_POST["fuck_hash_id"]];
+}
+
+$e_id = empty($_SESSION["EDIT_USU"])?-99:$_SESSION["EDIT_USU"];
+$editando = $e_id > 0;
 $e_dat = [
 	"usu_id"      => "",
 	"usu_nombre"  => "",
@@ -35,7 +39,6 @@ $prev_error = $_SESSION["error"];
 $_SESSION["error"] = "";
 $result_url = "TRY_anadir_usuario";
 if ($editando){
-	$e_id  = $_GET["e"];
 	UTIL::revisar_int($e_id, "el ID del usuario");
 	if ($_SESSION["error"] != ""){
 		header('Location: /lista');
@@ -132,7 +135,7 @@ if (!SEX::ver_permiso_y_redigir("rol_empl_editar", intval($e_dat["rol_sector"]),
 		
 		<div class="v gap_margen w_full">
 			<div class="seccion">
-				<h2>Información para iniciar sesión</h2>
+				<h2>Inicio de sesión</h2>
 				<div class="v gap_partes">
 					<div class="v">
 						<label for="usu_nombre">Nombre de usuario (generado automáticamente):</label>

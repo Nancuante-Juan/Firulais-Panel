@@ -1,20 +1,17 @@
 <?php
 require_once $_SERVER['DOCUMENT_ROOT']."/frenos.php";
-
 require_once "controllers/sesiones_controller.php";
 if (!SEX::ver_permiso_y_redigir("rol_empl_editar")) { return; }
 
-if ($_SESSION["usuario"]["rol_empl_editar"] == "no"){
-	$_SESSION["error"] = "ERROR: No tienes permiso para añadir o modificar sectores.";
-	header('Location: /lista');
-	return;
-}
 
 include_once "core/walls.php";
 require_once "controllers/sectores_controller.php";
 
-$editando = isset($_GET["e"]);
-$e_id = -99;
+if (!empty($_POST["fuck_hash_id"])){
+	$_SESSION["EDIT_SECT"] = $_SESSION["SECT_REFS"][$_POST["fuck_hash_id"]];
+}
+$e_id = empty($_SESSION["EDIT_SECT"])?-99:$_SESSION["EDIT_SECT"];
+$editando = $e_id > 0;
 $e_dat = [
 	"sect_id"     => "",
 	"sect_nombre" => "",
@@ -25,7 +22,6 @@ $prev_error = $_SESSION["error"];
 $_SESSION["error"] = "";
 $result_url = "TRY_anadir_sector";
 if ($editando){
-	$e_id  = $_GET["e"];
 	UTIL::revisar_int($e_id, "el ID del sector");
 	if ($_SESSION["error"] != ""){ header('Location: /lista_roles'); return; }
 	

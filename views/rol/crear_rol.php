@@ -7,8 +7,11 @@ require_once "controllers/sesiones_controller.php";
 require_once "controllers/roles_controller.php";
 require_once "views/sector/VIST_sector.php";
 
-$editando = isset($_GET["e"]);
-$e_id = -99;
+if (!empty($_POST["fuck_hash_id"])){
+	$_SESSION["EDIT_ROL"] = $_SESSION["ROL_REFS"][$_POST["fuck_hash_id"]];
+}
+$e_id = empty($_SESSION["EDIT_ROL"])?-99:$_SESSION["EDIT_ROL"];
+$editando = $e_id > 0;
 $e_dat = [
 	"rol_id"     => "",
 	"rol_nombre" => "",
@@ -23,7 +26,6 @@ $prev_error = $_SESSION["error"];
 $_SESSION["error"] = "";
 $result_url = "TRY_anadir_rol";
 if ($editando){
-	$e_id  = $_GET["e"];
 	UTIL::revisar_int($e_id, "el ID del rol");
 	if ($_SESSION["error"] != ""){ header('Location: /lista_roles'); return; }
 	

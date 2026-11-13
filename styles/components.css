@@ -86,6 +86,13 @@
 .item:hover > * > a { opacity: 1; }
 .item:focus-within > a { opacity: 1; }
 .item:focus-within > * > a { opacity: 1; }
+.item > button { opacity: 0; }
+.item > * > button { opacity: 0; }
+.item:hover > button { opacity: 1; }
+.item:hover > * > button { opacity: 1; }
+.item:focus-within > button { opacity: 1; }
+.item:focus-within > * > button { opacity: 1; }
+.fuckthisshit { display: none; }
 .min_w_2_bicon { min-width: var(--cont_2button_width); }
 
 

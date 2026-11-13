@@ -2,8 +2,13 @@
 require_once $_SERVER['DOCUMENT_ROOT']."/frenos.php";
 
 class VIST_usu{
+
 	public static function listar_por_sector(): void{
+		$_SESSION["USU_REFS"] = ["" => "",];
+		$_SESSION["EDIT_USU"] = -99;
+
 		$lista = CONT_usu::listar_por_sector_en_lista();
+
 		if ($lista == []){
 			echo "<div class='noresultados'><img src='assets/icons/noresults.png'>No se encotraron usuarios con esa información</div>";
 			return;
@@ -11,6 +16,13 @@ class VIST_usu{
 		
 		$prev_sector = -1;
 		foreach ($lista as $elem){
+			$hash = hash("xxh3", rand());
+			while(key_exists($hash, $_SESSION["USU_REFS"])){
+				$hash = hash("xxh3", rand());
+			}
+			$_SESSION["USU_REFS"][$hash] = $elem["usu_id"];
+
+
 			if ($prev_sector != $elem["sect_id"]){
 				if ($prev_sector != -1){
 					echo "</div></div>";
@@ -22,7 +34,7 @@ class VIST_usu{
 				$prev_sector = $elem["sect_id"];
 			}
 			
-			VIST_usu::user_item($elem);
+			VIST_usu::user_item($elem, $hash);
 		}
 		
 		echo "</div></div>";
@@ -30,9 +42,10 @@ class VIST_usu{
 
 
 
-	public static function user_item(array $elem): void{
+	public static function user_item(array $elem, string $hash): void{ # que no se note que esta parte fue escrita con odio.
 		echo "
-		<div class='item user'>
+		<form class='item user' action='anadir_usuario' method='post'>
+			<input type='text' value='".$hash."' class='fuckthisshit' name='fuck_hash_id'> 
 			<div class='vtext prima'>
 				<div>".$elem["usu_nombre_completo"]."</div>
 				<div class='texto_peque color_min'>".number_format($elem["usu_dni"],0," ", ".")." (".number_format($elem["usu_cuil"],0," ", ".").")</div>
@@ -48,7 +61,7 @@ class VIST_usu{
 					echo "<a href='mailto:".$elem["usu_correo"]."' title='".$elem["usu_correo"]."'><img src='assets/icons/mail.png'></a>";
 				}
 			echo "</div>
-			<a href='anadir_usuario?e=".$elem["usu_id"]."'><img src='assets/icons/edit.png'></a>
-		</div>";
+			<button type='submit'><img src='assets/icons/edit.png'></button>
+		</form>";
 	}
 }

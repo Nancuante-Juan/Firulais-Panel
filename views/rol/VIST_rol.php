@@ -1,5 +1,6 @@
 <?php
 require_once $_SERVER['DOCUMENT_ROOT']."/frenos.php";
+require_once "views/sector/VIST_sector.php";
 
 class VIST_rol {
 	public static array $lista_roles = [];
@@ -14,37 +15,45 @@ class VIST_rol {
 
 
 	public static function listar_roles(string $t):void{
+		$_SESSION["SECT_REFS"] = ["" => "",];
+		$_SESSION["EDIT_SECT"] = -99;
+		$_SESSION["ROL_REFS"] = ["" => "",];
+		$_SESSION["EDIT_ROL"] = -99;
+		
 		$lista = CONT_roles::listar_por_sectores_en_lista($t);
 		if ($lista == []){
 			echo "<div class='noresultados'><img src='assets/icons/noresults.png'>No se encotraron ".$t."es con ese nombre</div>";
 			return;
 		}
+		
 		$sectores_ya_mostrados = [];
 		$prev_sector = -1;
 		foreach ($lista as $elem){
 			if ($prev_sector != $elem["sect_id"]){
+				$hash = hash("xxh3", rand());
+				while(key_exists($hash, $_SESSION["SECT_REFS"])){
+					$hash = hash("xxh3", rand());
+				}
+				$_SESSION["SECT_REFS"][$hash] = $elem["sect_id"];
+			
 				if ($prev_sector != -1){ echo "</div></div>";}
-				echo "
-				<div class='v gap_partes'>
-				<div class='h gap_partes a_cen'>
-					<div class='v w_full'>
-						<h2>".$elem["sect_nombre"]."</h2>
-						<div class='color_min texto_peque'>".$elem["sect_ubicac"]."</div>
-					</div>
-					<a href='anadir_sector?e=".$elem["sect_id"]."'><img src='assets/icons/edit.png'></a>
-				</div>
-				<div class='lista'>";
+				echo "<div class='v gap_partes'>";
+				
+				VIST_sector::sect_header($elem,$hash);
+				
+				echo "<div class='lista'>";
 				$sectores_ya_mostrados[] = ($elem["sect_id"]);
 				$prev_sector = $elem["sect_id"];
 			}
 
-			echo "
-			<div class='item'>
-				<div class='vtext'>
-					<div>".$elem["rol_nombre"]."</div>
-				</div>
-				<a href='anadir_rol?e=".$elem["rol_id"]."'><img src='assets/icons/edit.png'></a>
-			</div>";
+			
+			$hash = hash("xxh3", rand());
+			while(key_exists($hash, $_SESSION["ROL_REFS"])){
+				$hash = hash("xxh3", rand());
+			}
+			$_SESSION["ROL_REFS"][$hash] = $elem["rol_id"];
+
+			VIST_rol::rol_item($elem, $hash);
 		}
 		echo "</div></div>";
 
@@ -53,16 +62,27 @@ class VIST_rol {
 		# SECTORES SIN MOSTRAR
 		$lista_sectores = CONT_sect::listar();
 		foreach ($lista_sectores as $elem){
+			$hash = hash("xxh3", rand());
+			while(key_exists($hash, $_SESSION["SECT_REFS"])){
+				$hash = hash("xxh3", rand());
+			}
+			$_SESSION["SECT_REFS"][$hash] = $elem["sect_id"];
+			
 			if (in_array($elem["sect_id"], $sectores_ya_mostrados)) { continue; }
-
-			echo "
-			<div class='h gap_partes a_cen'>
-				<div class='v w_full'>
-					<h2>".$elem["sect_nombre"]."</h2>
-					<div class='color_min texto_peque'>".$elem["sect_ubicac"]."</div>
-				</div>
-				<a href='anadir_sector?e=".$elem["sect_id"]."'><img src='assets/icons/edit.png'></a>
-			</div>";
+			VIST_sector::sect_header($elem, $hash);
 		}
+	}
+
+
+
+	public static function rol_item(array $elem, string $hash):void {
+		echo "
+		<form class='item' action='anadir_rol' method='post'>
+			<input type='text' value='".$hash."' class='fuckthisshit' name='fuck_hash_id'>
+			<div class='vtext'>
+				<div>".$elem["rol_nombre"]."</div>
+			</div>
+			<button type='submit'><img src='assets/icons/edit.png'></button>
+		</form>";
 	}
 }
