@@ -39,6 +39,14 @@ if ($editando){
 }
 
 if (!SEX::ver_permiso_y_redigir("rol_empl_editar", intval($e_dat["rol_sector"]), $editando)) { return; }
+
+if ($editando){
+if (SEX::perm_es("rol_empl_editar", 'sector')){
+	if ($e_dat["rol_empl_editar"] == "todos"){ $_SESSION["error"] .= "ERROR: no puedes editar roles con permisos más altos.<br/>"; header('Location: /lista_roles'); return; }
+	if ($e_dat["rol_tare_editar"] == "todos"){ $_SESSION["error"] .= "ERROR: no puedes editar roles con permisos más altos.<br/>"; header('Location: /lista_roles'); return; }
+	if ($e_dat["rol_pase_editar"] == "todos"){ $_SESSION["error"] .= "ERROR: no puedes editar roles con permisos más altos.<br/>"; header('Location: /lista_roles'); return; }
+}
+}
 ?>
 <!DOCTYPE html>
 <html>
@@ -93,9 +101,11 @@ if (!SEX::ver_permiso_y_redigir("rol_empl_editar", intval($e_dat["rol_sector"]),
 						<option value="" hidden>──Selecciona una opción──</option>
 						
 						<!-- el primer valor indica si puede editar y el segundo si puede contactar -->
+						<?php if (SEX::perm_es("rol_empl_editar", 'todos')): ?>
 						<option value="todos-todos" <?= $e_dat["rol_empl_editar"]=="todos"&&$e_dat["rol_empl_contacto"]=="todos"?"selected":"" ?>>
 							Puede ver, contactar y editar a todos los empleados
 						</option>
+						<?php endif; ?>
 						<option value="sector-todos" <?= $e_dat["rol_empl_editar"]=="sector"&&$e_dat["rol_empl_contacto"]=="todos"?"selected":"" ?>>
 							Puede ver y contactar a todos los empleados, pero solo puede editar a los del mismo sector
 						</option>
@@ -114,9 +124,11 @@ if (!SEX::ver_permiso_y_redigir("rol_empl_editar", intval($e_dat["rol_sector"]),
 					<img src="assets/icons/todo.png" class="icon_sobreizq">
 					<select class="icon_debajizq w_full" name="rol_gestion_tareas" id="rol_gestion_tareas" required>
 						<option value="" hidden>──Selecciona una opción──</option>
+						<?php if (SEX::perm_es("rol_empl_editar", 'todos')): ?>
 						<option value="todos" <?= $e_dat["rol_tare_editar"]=="todos"?"selected":"" ?>>
 							Puede ver y editar todas las tareas de todos los sectores
 						</option>
+						<?php endif; ?>
 						<option value="sector" <?= $e_dat["rol_tare_editar"]=="sector"?"selected":"" ?>>
 							Puede ver y editar las tareas del mismo sector
 						</option>
@@ -132,9 +144,11 @@ if (!SEX::ver_permiso_y_redigir("rol_empl_editar", intval($e_dat["rol_sector"]),
 					<img src="assets/icons/stats.png" class="icon_sobreizq">
 					<select class="icon_debajizq w_full" name="rol_estadisticas" id="rol_estadisticas" required>
 						<option value="" hidden>──Selecciona una opción──</option>
+						<?php if (SEX::perm_es("rol_empl_editar", 'todos')): ?>
 						<option value="todos" <?= $e_dat["rol_pase_editar"]=="todos"?"selected":"" ?>>
 							Puede ver y editar el desempeño de todos los empleados
 						</option>
+						<?php endif; ?>
 						<option value="sector" <?= $e_dat["rol_pase_editar"]=="sector"?"selected":"" ?>>
 							Puede ver y editar el desempeño de los empleados del mismo sector
 						</option>
@@ -143,7 +157,7 @@ if (!SEX::ver_permiso_y_redigir("rol_empl_editar", intval($e_dat["rol_sector"]),
 						</option>
 					</select>
 				</div>
-			</div>	
+			</div>
 		</div>
 	</div>
 	
@@ -225,7 +239,7 @@ if (!SEX::ver_permiso_y_redigir("rol_empl_editar", intval($e_dat["rol_sector"]),
 <?php if ($_SESSION["usuario"]["usu_rol"] == $e_id): ?>
 	<div class='popup mostrar' id='self_mod_popup'>
 		<div>
-			<h1>ACCIÓN PELIGROSA: Estas a punto de modificar tu propio rol</h1>
+			<h1>ACCIÓN PELIGROSA: Estás a punto de modificar tu propio rol</h1>
 			<div class='desc'>Si reduces los permisos de este rol, tambien reducirás tus propios permisos, pudiendo dejar a tu cuenta en un estado sin retorno (al menos que pidas ayuda a otro empleado con permisos más altos). <br/> Ten cuidado al navegar este menú, y revisa dos veces antes de confirmar los cambios.</div>
 			<div class='h gap_partes'>
 				<a href='/lista_roles'> <img src='assets/icons/undo.png'> Volver a la lista</a>
