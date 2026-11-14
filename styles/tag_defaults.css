@@ -2,7 +2,7 @@
 /* Components HTML por defecto modificados para que no sean tan feos */
 /*********************************************************************/
 
-* {	font-family: 'Prompt', sans-serif; color: var(--color_texto); user-select: none; word-wrap: break-word; }
+* {	font-family: 'Prompt', sans-serif; color: var(--color_texto); user-select: none; -webkit-user-select: none; word-wrap: break-word; }
 *::picker{ color: #fff; color-scheme: dark; }
 *::picker-icon{ color: #fff; color-scheme: dark; }
 
@@ -69,8 +69,8 @@ input:focus   { outline-width: var(--borde_selec); z-index: 3; }
 input:focus-within   { outline-width: var(--borde_selec); z-index: 3; }
 button:active, a:active { outline-width: var(--borde_selec); z-index: 3; }
 button:focus-visible, a:focus-visible{ outline-width: var(--borde_hover); z-index: 3; }
-input:disabled, select:disabled, button:disabled, a:disabled { opacity: 0.8; filter: saturate(0%) brightness(80%);}
-input:disabled:hover, select:disabled:hover, button:disabled:hover, a:disabled:hover { outline-width: 0rem;}
+*:disabled { opacity: 0.8; filter: saturate(0%) brightness(80%);}
+*:disabled:hover { outline-width: 0rem;}
 input::placeholder{ color: var(--color_text1); }
 input:autofill { font-weight: 600; font-size: 1rem; font-family: 'Prompt', sans-serif; background-color: var(--color_eleme) !important; color: var(--color_texto) !important; color-scheme: dark;}
 input:-webkit-autofill { font-weight: 600; font-size: 1rem; font-family: 'Prompt', sans-serif; background-color: var(--color_eleme) !important; color: var(--color_texto) !important; -webkit-box-shadow: 0 0 0px 1000px var(--color_eleme) inset; color-scheme: dark;}

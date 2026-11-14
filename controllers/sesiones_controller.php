@@ -11,7 +11,7 @@ class SEX {
 	public static function establecer(int $usu_id): void{
 		try {
 			MOD_sex::eliminar_restos();
-			if (MOD_sex::usuario_ya_ingresado($usu_id)){ $_SESSION["error"] = "Este usuario ya ingresó.<br/>"; return; }
+			if (MOD_sex::usuario_ya_ingresado($usu_id)){ $_SESSION["error"] = "ERROR: este usuario ya ingresó.<br/>"; return; }
 
 			$hash = hash('sha512', rand());
 			while (MOD_sex::comprobar_sesion($hash) != -99){

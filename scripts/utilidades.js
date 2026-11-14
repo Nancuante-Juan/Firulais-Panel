@@ -11,6 +11,7 @@ export function corr (text) {
 	t = t.replaceAll("}", "");
 	t = t.replaceAll("[", "");
 	t = t.replaceAll("]", "");
+	t = t.replaceAll("$", "");
 	t = t.replaceAll("\\", "");
 	return t;
 } 

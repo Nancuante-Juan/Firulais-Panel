@@ -72,7 +72,7 @@ if (!SEX::ver_permiso_y_redigir("rol_empl_editar", intval($e_dat["rol_sector"]),
 		<?= $editando ? "<button type='button' class='cerrar_btn' id='dlt_popup_show'><img src='assets/icons/delete.png' alt='Eliminar'></button>" : ""?>
 		<a href="/" class="cerrar_btn"><img src="assets/icons/close.png" alt="X Cerrar"></a>
 	</div>
-	<div class="h gap_margen h_full">
+	<div class="main_h gap_margen h_full">
 		<div class="seccion w_full">
 			<h2>Datos personales</h2>
 			<div class="v gap_partes">
@@ -160,7 +160,7 @@ if (!SEX::ver_permiso_y_redigir("rol_empl_editar", intval($e_dat["rol_sector"]),
 				<div class="seccion w_full rol_corto">
 					<h2>Equipo y permisos</h2>
 					<div class="v gap_partes w_full">
-						<div class="v">
+						<div class="v <?= SEX::perm_es("rol_empl_editar",'sector')?"no_display":"" ?>">
 							<label for="usu_sector">Sector:</label>
 							<div class="h a_cen">
 								<img src="assets/icons/room.png" class="icon_sobreizq">
@@ -172,6 +172,13 @@ if (!SEX::ver_permiso_y_redigir("rol_empl_editar", intval($e_dat["rol_sector"]),
 									<option disabled>────────────────────</option>
 									<option value="+">+ Nuevo sector</option>
 								</select>
+							</div>
+						</div>
+						<div class="v <?= SEX::perm_es("rol_empl_editar",'sector')?"":"no_display" ?>">
+							<label for="usu_sector">Sector:</label>
+							<div class="h a_cen">
+								<img src="assets/icons/room.png" class="icon_sobreizq">
+								<div class="elem disabled def_padd w_full icon_debajizq cut_text"><?= $_SESSION["usuario"]["sect_nombre"] ?></div>
 							</div>
 						</div>
 						<div class="v">
@@ -297,7 +304,13 @@ if (!SEX::ver_permiso_y_redigir("rol_empl_editar", intval($e_dat["rol_sector"]),
 
 	const lista_roles = <?= json_encode(VIST_rol::$lista_roles) ?>;
 
+	const solo_mismo_sector = <?= json_encode(SEX::perm_es("rol_empl_editar", 'sector')) ?>;
+	if (solo_mismo_sector){
+		components[campos.indexOf("usu_sector")].value = <?= json_encode($_SESSION["usuario"]["rol_sector"]) ?>;
+	}
+	
 	function sector_selected(autoseleccionar = true){
+		console.log(components[campos.indexOf("usu_sector")].value);
 		components[campos.indexOf("usu_rol")].disabled = components[campos.indexOf("usu_sector")].value === "";
 		if (components[campos.indexOf("usu_sector")].value === "+") {
 			window.location.href = "/anadir_sector";
@@ -330,7 +343,6 @@ if (!SEX::ver_permiso_y_redigir("rol_empl_editar", intval($e_dat["rol_sector"]),
 			window.location.href = "/anadir_rol";
 			return;
 		}
-		console.log(lista_roles);
 
 		if (components[campos.indexOf("usu_rol")].value === "") { return; }
 
@@ -345,7 +357,6 @@ if (!SEX::ver_permiso_y_redigir("rol_empl_editar", intval($e_dat["rol_sector"]),
 		perm_info.innerHTML = rol == []?"No hay un rol seleccionado":"El usuario podrá:<br/>";
 		if (rol == []){ return; }
 
-		console.log(rol);
 		var empl_editar   = rol["rol_empl_editar"];
 		var empl_contacto = rol["rol_empl_contacto"];
 		var tare_editar   = rol["rol_tare_editar"];
@@ -390,7 +401,7 @@ if (!SEX::ver_permiso_y_redigir("rol_empl_editar", intval($e_dat["rol_sector"]),
 		}
 	}
 
-	sector_selected(!editando);
+	sector_selected(editando < 1);
 </script>
 
 <?php

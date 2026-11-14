@@ -38,7 +38,7 @@ require_once "core/utilidades.php"
 				<button type="submit"><img src="assets/icons/search.png"></button>
 				<input type="text" id="b" name="b" placeholder="Buscar..." value="<?= UTIL::corr($_GET["b"]) ?>" autofocus onFocus="this.select()">
 				<a class="borrar_btn" href="/lista" title="Borrar búsqueda"><img src="assets/icons/backspace.png" alt="Borrar"></a>
-				<select class="autohide" id="t" name="t">
+				<select id="t" name="t">
 					<option value="usu_nombre_completo" <?= $_GET["t"]=="usu_nombre_completo" ? "selected":""?>>Buscar por nombre completo</option>
 					<option value="usu_nombre" <?= $_GET["t"]=="usu_nombre" ? "selected":""?>>Buscar por nombre de usuario</option>
 					<option value="usu_dni" <?= $_GET["t"]=="usu_dni" ? "selected":""?>>Buscar por DNI</option>

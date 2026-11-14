@@ -13,6 +13,7 @@
 .j_end {justify-content: end;}
 .a_cen {align-items: center;}
 .a_end {align-items: end;}
+.no_display { display: none; }
 
 
 /* MEDIDAS */
@@ -21,16 +22,27 @@
 .h_full { height: 100%; }
 .gap_partes{ gap: var(--espacio_partes); }
 .gap_margen{ gap: var(--espacio_margen); }
+.def_padd {
+	padding-top   : var(--espacio_paddin);
+	padding-bottom: var(--espacio_paddin);
+	padding-left  : var(--espacio_paddin_h);
+	padding-right : var(--espacio_paddin_h);
+	border-radius   : var(--redondo_normal);
+	box-sizing: content-box;
+	white-space: nowrap;
+}
+.cut_text { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 
 
 /* COLORES */
 .fond1       { background-color: var(--color_fond1); }
 .primario    { background-color: var(--color_prima); }
 .secundario  { background-color: var(--color_secun); }
+.elem        { background-color: var(--color_eleme); }
 .texto_peque { font-size: var(--texto_peque); }
 .error       { font-weight: 700; color: var(--color_error); }
 .color_min   { color: var(--color_text1); }
-
+.disabled    {  opacity: 0.8; filter: saturate(0%) brightness(80%); }
 
 /* ICONOS */
 .icon_sobreizq{

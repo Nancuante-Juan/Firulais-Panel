@@ -6,12 +6,13 @@ body {
 
 .filtro {
 	--margen: 2rem;
-	--margen_w: 4rem;
+	--margen_w: 2rem;
 	min-height: 100vh;
 	max-height: 100vh;
 	min-width : 100vw;
 	max-width : 100vw;
 	backdrop-filter: saturate(0%) blur(4px) brightness(40%);
+	-webkit-backdrop-filter: saturate(0%) blur(4px) brightness(40%);
 	display: flex;
 	justify-content: center;
 	align-items: center;
@@ -72,4 +73,15 @@ body {
 
 #perm_info > *{
 	margin-bottom: 0.6rem;
+}
+
+.main_h{
+	display: flex;
+	flex-direction: row;
+}
+
+@media (max-width: 30cm) {
+	.main_h{
+		flex-direction: column;
+	}
 }

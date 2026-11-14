@@ -39,7 +39,7 @@ require_once "core/utilidades.php";
 			<form method="get" class="<?= isset($_GET["b"]) ? "" : "sin_buscar" ?>">
 				<button type="submit"><img src="assets/icons/search.png"></button>
 				<input type="text" name="b" id="b" placeholder="Buscar..." value="<?= UTIL::corr($_GET["b"]) ?>" autofocus onFocus="this.select()">
-				<select class="autohide" id="t" name="t">
+				<select id="t" name="t">
 					<option value="rol" <?= $_GET["t"]=="rol" ? "selected":""?>>Buscar rol</option>
 					<option value="sector" <?= $_GET["t"]=="sector" ? "selected":""?>>Buscar sector</option>
 					<option value="sector_norol" <?= $_GET["t"]=="sector_norol" ? "selected":""?>>Buscar sector - Ocultar roles </option>

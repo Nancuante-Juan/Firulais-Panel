@@ -225,15 +225,6 @@
 	border-top-right-radius: var(--redondo_normal);
 	border-bottom-right-radius: var(--redondo_normal);
 }
-.topbar > .sin_buscar > .autohide { display: none; }
-.topbar > .sin_buscar:hover > .autohide { display: flex; }
-.topbar > .sin_buscar:focus-within > .autohide { display: flex; }
-.topbar > .sin_buscar > input { 
-	border-top-right-radius: var(--redondo_normal);
-	border-bottom-right-radius: var(--redondo_normal);
-}
-.topbar > .sin_buscar:hover > input { border-radius: 0; }
-.topbar > .sin_buscar:focus-within > input { border-radius: 0; }
 .topbar > .sin_buscar > .borrar_btn { display: none; }
 
 /*********/
