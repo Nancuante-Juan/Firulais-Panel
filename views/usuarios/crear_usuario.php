@@ -401,7 +401,7 @@ if (!SEX::ver_permiso_y_redigir("rol_empl_editar", intval($e_dat["rol_sector"]),
 		}
 	}
 
-	sector_selected(editando < 1);
+	sector_selected(editando < 1 && <?= json_encode(!str_contains($prev_error,"ERROR")) ?>);
 </script>
 
 <?php
