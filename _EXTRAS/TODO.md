@@ -1,4 +1,3 @@
-- Advertencia al intentar borrarse a si mismo
 - Forzar el sector si no tienes permiso a modificar otros sectores.
 - ocultar usuarios y roles de sectores no tuyos
 - ocultar la opcion de crear sectores si no eres admin
