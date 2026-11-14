@@ -119,7 +119,7 @@ if ($editando){
 <div class="popup ocultar" id="dlt_popup">
 	<div>
 		<h1>¿Deseas borrar al sector <?= $e_dat["sect_nombre"] ?>?</h1>
-		<div class="color_min">Esta acción no se puede deshacer.</div>
+		<div class="desc">Esta acción no se puede deshacer.</div>
 		<div class="h gap_partes">
 			<button type="button" id="dlt_popup_hide"> <img src="assets/icons/undo.png"> Cancelar</button>
 			<button class="primario" onclick="location.href='TRY_borrar_sector'"> <img src="assets/icons/delete.png"> Borrar</button>

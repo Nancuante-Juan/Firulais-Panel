@@ -3,9 +3,8 @@
 /****************/
 try{
 	const dlt_popup = document.getElementById("dlt_popup");
-} catch (e){
-	
-}
+} catch (e){}
+
 var dlt_popup_shown = false;
 var back_site = "/lista";
 export function set_back_site(n){ back_site = n; }
@@ -41,9 +40,7 @@ function dlt_popup_hide(){
 try{
 	document.getElementById("dlt_popup_show").addEventListener("click",dlt_popup_show);
 	document.getElementById("dlt_popup_hide").addEventListener("click",dlt_popup_hide);
-}catch(e){
-	
-}
+}catch(e){}
 
 addEventListener("keyup", exit);
 function exit(e) { if(e.code === "Escape"){ 

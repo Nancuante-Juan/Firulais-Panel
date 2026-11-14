@@ -322,6 +322,8 @@
 .popup > div > div > *{
 	width: 100%;
 }
+.popup > div > .desc > * { margin-bottom: var(--espacio_partes); }
+.popup > div > .desc { color: var(--color_text1); }
 
 
 

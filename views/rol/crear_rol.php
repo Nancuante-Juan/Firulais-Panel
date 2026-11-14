@@ -64,7 +64,7 @@ if (!SEX::ver_permiso_y_redigir("rol_empl_editar", intval($e_dat["rol_sector"]),
 					<label for="rol_nombre">Nombre:</label>
 					<div class="h a_cen">
 						<img src="assets/icons/job.png" class="icon_sobreizq">
-						<input class="icon_debajizq w_full" id="rol_nombre" name="rol_nombre" type="text" value="<?= UTIL::corr($e_dat["rol_nombre"]) ?>" maxlength="62" autofocus required>
+						<input class="icon_debajizq w_full" id="rol_nombre" name="rol_nombre" type="text" value="<?= UTIL::corr($e_dat["rol_nombre"]) ?>" maxlength="62" <?= $_SESSION["usuario"]["usu_rol"]==$e_id?"":"autofocus" ?> required>
 					</div>
 				</div>
 				<div class="v w_full">
@@ -213,15 +213,50 @@ if (!SEX::ver_permiso_y_redigir("rol_empl_editar", intval($e_dat["rol_sector"]),
 <div class="popup ocultar" id="dlt_popup">
 	<div>
 		<h1>¿Deseas borrar el rol <?= $e_dat["rol_nombre"] ?>?</h1>
-		<div class="color_min">Esta acción no se puede deshacer.</div>
+		<div class="desc">Esta acción no se puede deshacer.</div>
 		<div class="h gap_partes">
 			<button type="button" id="dlt_popup_hide"> <img src="assets/icons/undo.png"> Cancelar</button>
-			<button class="primario"  onclick="location.href='/TRY_borrar_rol'"> <img src="assets/icons/delete.png"> Borrar</button>
+			<button class="primario" onclick="location.href='/TRY_borrar_rol'"> <img src="assets/icons/delete.png"> Borrar</button>
 		</div>
 	</div>
 </div>
 
 
+<?php if ($_SESSION["usuario"]["usu_rol"] == $e_id): ?>
+	<div class='popup mostrar' id='self_mod_popup'>
+		<div>
+			<h1>ACCIÓN PELIGROSA: Estas a punto de modificar tu propio rol</h1>
+			<div class='desc'>Si reduces los permisos de este rol, tambien reducirás tus propios permisos, pudiendo dejar a tu cuenta en un estado sin retorno (al menos que pidas ayuda a otro empleado con permisos más altos). <br/> Ten cuidado al navegar este menú, y revisa dos veces antes de confirmar los cambios.</div>
+			<div class='h gap_partes'>
+				<a href='/lista_roles'> <img src='assets/icons/undo.png'> Volver a la lista</a>
+				<button class='primario' id='self_mod_popup_hide' autofocus> <img src='assets/icons/right.png'> Entiendo, proseguir</button>
+			</div>
+		</div>
+	</div>
+	<script>
+	try{
+		const self_mod_popup = document.getElementById('self_mod_popup');
+	} catch (e){}
+	var self_mod_popup_shown = true;
+	function self_mod_popup_hide(){
+		if (self_mod_popup_shown === false) {return;}
+		self_mod_popup_shown = false;
+		self_mod_popup.classList.replace('mostrar','ocultar');
+		self_mod_popup.animate([
+			{
+				visibility: 'visible',
+				opacity: '1'
+			},{
+				opacity: '0',
+				visibility: 'hidden',
+			}
+		],{ fill: 'forwards', duration: 200, easing: 'cubic-bezier(0.11, 0, 0.5, 0)'});
+	}
+	try{
+		document.getElementById('self_mod_popup_hide').addEventListener('click',self_mod_popup_hide);
+	}catch(e){}
+	</script>
+<?php endif; ?>
 
 <?php
 	$_SESSION["error"] = $prev_error;
