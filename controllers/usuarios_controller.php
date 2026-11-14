@@ -156,16 +156,20 @@ class CONT_usu {
 		if ((str_contains($_SESSION["error"], "correctamente"))) {
 			header('Location:/lista');
 		} else {
-			header('Location:/anadir_usuario?e='.$_GET["e"]);
+			header('Location:/anadir_usuario');
 		}
 	}
 
 	private static function modificar_usuario():void{
 		$_SESSION["error"] = "";
+
+		if (empty($_SESSION["EDIT_USU"])) { $_SESSION["error"] .= "ERROR: no se selecciono un usuario que editar.<br/>"; return; }
+		if ($_SESSION["EDIT_USU"] == -99) { $_SESSION["error"] .= "ERROR: no se selecciono un usuario que editar.<br/>"; return; }
+		$e_id = $_SESSION["EDIT_USU"];
 		
-		UTIL::revisar_int($_GET["e"], "el ID del usuario");
+		UTIL::revisar_int($e_id, "el ID del usuario");
 		if ($_SESSION["error"] != "") { return; }
-		$resul = MOD_usu::usuario_complejo_especifico($_GET["e"]);
+		$resul = MOD_usu::usuario_complejo_especifico($e_id);
 		if (empty($resul)){ $_SESSION["error"] .= "ERROR: el usuario no existe.<br/>"; }
 		SEX::ver_permiso_y_redigir("rol_empl_editar", intval($resul["rol_sector"]));
 		
@@ -182,7 +186,7 @@ class CONT_usu {
 		UTIL::revisar_int($_POST["usu_cuil"],  "el CUIL", [11]);
 		UTIL::revisar_int($_POST["usu_telef"], "el teléfono", [6,10,11,12,13,14], false);
 		$resul2 = MOD_usu::usuario_especifico($_POST["usu_nombre"]);
-		if (!empty($resul2)){ if ($resul2["usu_id"] != $_GET["e"]) { $_SESSION["error"] .= "ERROR: ya hay otro usuario con el mismo nombre.<br/>"; }}
+		if (!empty($resul2)){ if ($resul2["usu_id"] != $e_id) { $_SESSION["error"] .= "ERROR: ya hay otro usuario con el mismo nombre.<br/>"; }}
 		
 		if ($_SESSION["error"] != "") { return; }
 		
@@ -191,7 +195,7 @@ class CONT_usu {
 		try {
 			if (empty($_POST['usu_contra'])) { 
 				MOD_usu::modificar_sin_contraseña(
-					intval($_GET["e"]),
+					intval($e_id),
 					$_POST["usu_nombre"],
 					$_POST["usu_rol"],
 					$_POST["usu_nomb_comp"],
@@ -204,7 +208,7 @@ class CONT_usu {
 				);
 			} else {
 				MOD_usu::modificar(
-					intval($_GET["e"]),
+					$e_id,
 					$_POST["usu_nombre"],
 					password_hash($_POST["usu_contra"], PASSWORD_BCRYPT),
 					$_POST["usu_rol"],
@@ -230,17 +234,21 @@ class CONT_usu {
 
 	private static function borrar_usuario():void {
 		$_SESSION["error"] = "";
+
+		if (empty($_SESSION["EDIT_USU"])) { $_SESSION["error"] .= "ERROR: no se selecciono un usuario que borrar.<br/>"; return; }
+		if ($_SESSION["EDIT_USU"] == -99) { $_SESSION["error"] .= "ERROR: no se selecciono un usuario que borrar.<br/>"; return; }
+		$e_id = $_SESSION["EDIT_USU"];
 		
-		UTIL::revisar_int($_GET["e"], "el ID del usuario");
+		UTIL::revisar_int($e_id, "el ID del usuario");
 		if ($_SESSION["error"] != "") { return; }
 		
-		$resul = MOD_usu::usuario_complejo_especifico($_GET["e"]);
+		$resul = MOD_usu::usuario_complejo_especifico($e_id);
 		if (empty($resul)){ $_SESSION["error"] .= "ERROR: el usuario no existe.<br/>"; }
 		if ($_SESSION["error"] != "") { return; }
 		if (!SEX::ver_permiso_y_redigir("rol_empl_editar", intval($resul["rol_sector"]))) { return; }
 
 		try {
-			MOD_usu::borrar( intval($_GET["e"]) );
+			MOD_usu::borrar( $e_id );
 			$_SESSION["error"] = "Se ha eliminado al usuario ".$resul["usu_nombre_completo"]." :C";
 		} catch (Exception $e) {
 			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;

@@ -30,9 +30,9 @@ class VIST_rol {
 		$prev_sector = -1;
 		foreach ($lista as $elem){
 			if ($prev_sector != $elem["sect_id"]){
-				$hash = hash("xxh3", rand());
+				$hash = rand();
 				while(key_exists($hash, $_SESSION["SECT_REFS"])){
-					$hash = hash("xxh3", rand());
+					$hash = rand();
 				}
 				$_SESSION["SECT_REFS"][$hash] = $elem["sect_id"];
 			
@@ -47,9 +47,9 @@ class VIST_rol {
 			}
 
 			
-			$hash = hash("xxh3", rand());
+			$hash = rand();
 			while(key_exists($hash, $_SESSION["ROL_REFS"])){
-				$hash = hash("xxh3", rand());
+				$hash = rand();
 			}
 			$_SESSION["ROL_REFS"][$hash] = $elem["rol_id"];
 
@@ -62,9 +62,9 @@ class VIST_rol {
 		# SECTORES SIN MOSTRAR
 		$lista_sectores = CONT_sect::listar();
 		foreach ($lista_sectores as $elem){
-			$hash = hash("xxh3", rand());
+			$hash = rand();
 			while(key_exists($hash, $_SESSION["SECT_REFS"])){
-				$hash = hash("xxh3", rand());
+				$hash = rand();
 			}
 			$_SESSION["SECT_REFS"][$hash] = $elem["sect_id"];
 			

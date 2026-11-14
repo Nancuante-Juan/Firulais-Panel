@@ -260,6 +260,10 @@
 	left: 4rem;
 	font-style: italic;
 	color: var(--color_text1);
+	background-color: var(--color_fond0);
+	padding: 0.2rem;
+	border-radius: 0.2rem;
+	box-shadow: 0 0 0.4rem 0.4rem var(--color_fond0);
 }
 .mensaje {
 	background-color: #fff;

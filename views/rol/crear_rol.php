@@ -29,7 +29,7 @@ if ($editando){
 	UTIL::revisar_int($e_id, "el ID del rol");
 	if ($_SESSION["error"] != ""){ header('Location: /lista_roles'); return; }
 	
-	$result_url = "TRY_modificar_rol?e=".$e_id;
+	$result_url = "TRY_modificar_rol";
 	$e_dat = CONT_roles::recuperar_rol($e_id);
 	if ($e_dat == []){
 		$_SESSION["error"] .= "ERROR: el rol no existe.<br/>";
@@ -216,7 +216,7 @@ if (!SEX::ver_permiso_y_redigir("rol_empl_editar", intval($e_dat["rol_sector"]),
 		<div class="color_min">Esta acción no se puede deshacer.</div>
 		<div class="h gap_partes">
 			<button type="button" id="dlt_popup_hide"> <img src="assets/icons/undo.png"> Cancelar</button>
-			<a class="primario" href="/TRY_borrar_rol?e=<?= $e_id ?>"> <img src="assets/icons/delete.png"> Borrar</a>
+			<button class="primario"  onclick="location.href='/TRY_borrar_rol'"> <img src="assets/icons/delete.png"> Borrar</button>
 		</div>
 	</div>
 </div>

@@ -25,7 +25,7 @@ if ($editando){
 	UTIL::revisar_int($e_id, "el ID del sector");
 	if ($_SESSION["error"] != ""){ header('Location: /lista_roles'); return; }
 	
-	$result_url = "TRY_modificar_sector?e=".$e_id;
+	$result_url = "TRY_modificar_sector";
 	$e_dat = CONT_sect::recuperar_sector($e_id);
 	if ($e_dat == []){
 		$_SESSION["error"] .= "ERROR: el sector no existe.<br/>";
@@ -122,7 +122,7 @@ if ($editando){
 		<div class="color_min">Esta acción no se puede deshacer.</div>
 		<div class="h gap_partes">
 			<button type="button" id="dlt_popup_hide"> <img src="assets/icons/undo.png"> Cancelar</button>
-			<a class="primario" href="/TRY_borrar_sector?e=<?= $e_id ?>"> <img src="assets/icons/delete.png"> Borrar</a>
+			<button class="primario" onclick="location.href='TRY_borrar_sector'"> <img src="assets/icons/delete.png"> Borrar</button>
 		</div>
 	</div>
 </div>

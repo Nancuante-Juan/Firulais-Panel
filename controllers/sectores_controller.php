@@ -10,7 +10,6 @@ class CONT_sect {
 		CONT_sect::crear();
 		header('Location: /anadir_sector');
 	}
-
 	private static function crear(): void{
 		$_SESSION["error"] = "";
 		if (!SEX::ver_permiso_y_redigir("rol_empl_editar")) { return; }
@@ -30,6 +29,109 @@ class CONT_sect {
 			$_SESSION["error"] = "Se ha añadido el sector correctamente :D";
 		} catch (Exception $e) {
 			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
+		}
+	}
+
+
+
+
+	public static function intentar_modificar_sector():void{
+		CONT_sect::modificar_sector();
+		if ((str_contains($_SESSION["error"], "correctamente"))) {
+			header('Location:/lista_roles');
+		} else {
+			header('Location:/anadir_sector');
+		}
+	}
+	private static function modificar_sector():void {
+		$_SESSION["error"] = "";
+		if (!SEX::ver_permiso_y_redigir("rol_empl_editar")) { return; }
+
+		if (empty($_SESSION["EDIT_SECT"])) { $_SESSION["error"] .= "ERROR: no se selecciono un sector que editar.<br/>"; return; }
+		if ($_SESSION["EDIT_SECT"] == -99) { $_SESSION["error"] .= "ERROR: no se selecciono un sector que editar.<br/>"; return; }
+		$e_id = $_SESSION["EDIT_SECT"];
+
+		UTIL::revisar_int($e_id, "el ID del sector");
+		if ($_SESSION["error"] != "") { return; }
+		
+		$resul = MOD_sect::sector_especifico_por_id($e_id);
+		if (empty($resul)){ $_SESSION["error"] .= "ERROR: el sector no existe.<br/>"; }
+		UTIL::revisar_string($_POST["sect_nombre"], "el nombre del sector");
+		UTIL::revisar_string($_POST["sect_ubicac"], "la ubicación", false);
+		if ($_SESSION["error"] != "") { return; }
+		$resul2 = MOD_sect::sector_especifico($_POST["sect_nombre"]);
+		if (!empty($resul2)){ if ($resul2["sect_id"] != $e_id) { $_SESSION["error"] .= "ERROR: ya hay otro sector con el mismo nombre.<br/>"; }}
+		if ($_SESSION["error"] != "") { return; }
+		
+		try {
+			MOD_sect::modificar(
+				$e_id,
+				$_POST["sect_nombre"],
+				$_POST["sect_ubicac"],
+			);
+			$_SESSION["error"] = "Se ha modificado el sector ".$_POST["sect_nombre"]." correctamente :D";
+		} catch (Exception $e) {
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
+		}
+	}
+
+
+
+	public static function intentar_borrar_sector():void {
+		CONT_sect::borrar_sector();
+		header('Location: /lista_roles');
+	}
+	private static function borrar_sector():void {
+		$_SESSION["error"] = "";
+		if (!SEX::ver_permiso_y_redigir("rol_empl_editar")) { return; }
+
+		if (empty($_SESSION["EDIT_SECT"])) { $_SESSION["error"] .= "ERROR: no se selecciono un rol que editar.<br/>"; return; }
+		if ($_SESSION["EDIT_SECT"] == -99) { $_SESSION["error"] .= "ERROR: no se selecciono un rol que editar.<br/>"; return; }
+		$e_id = $_SESSION["EDIT_SECT"];
+		
+		UTIL::revisar_int($e_id, "el ID del sector");
+		if ($_SESSION["error"] != "") { return; }
+		
+		$resul = MOD_sect::sector_especifico_por_id($e_id);
+		if (empty($resul)){ $_SESSION["error"] .= "ERROR: el sector no existe.<br/>"; }
+		if ($_SESSION["error"] != "") { return; }
+
+		require_once "models/roles_model.php";
+		$resul2 = MOD_rol::roles_con_sector($e_id);
+		if (!empty($resul2)){ $_SESSION["error"] .= "ERROR: siguen habiendo roles dentro de este sector.<br/>"; }
+		if ($_SESSION["error"] != "") { return; }
+		
+		try {
+			MOD_sect::borrar($e_id);
+			$_SESSION["error"] = "Se ha eliminado el sector ".$resul["sect_nombre"]." :C";
+		} catch (Exception $e) {
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
+		}
+	}
+
+
+
+
+	public static function listabusca_sectores(): array{
+		try {
+			$b = "";
+			if (isset($_GET["b"])){
+				if (!empty($_GET["b"])){
+					if (UTIL::revisar_string($_GET["b"],"la busqueda")){
+						$b = $_GET["b"];
+					}
+				}
+			}
+			$lista = [];
+			if ($b == ""){
+				$lista = MOD_sect::listar();
+			} else {
+				$lista = MOD_sect::buscar('%'.$b.'%');
+			}
+			return $lista;
+		} catch (Exception $e) {
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
+			return [];
 		}
 	}
 
@@ -55,100 +157,6 @@ class CONT_sect {
 			$resul = MOD_sect::sector_especifico_por_id($s_id);
 			if (empty($resul)) { return []; }
 			return $resul;
-		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
-			return [];
-		}
-	}
-
-
-
-
-	public static function intentar_modificar_sector():void{
-		CONT_sect::modificar_sector();
-		if ((str_contains($_SESSION["error"], "correctamente"))) {
-			header('Location:/lista_roles');
-		} else {
-			header('Location:/anadir_sector?e='.$_GET["e"]);
-		}
-	}
-
-	private static function modificar_sector():void {
-		$_SESSION["error"] = "";
-		if (!SEX::ver_permiso_y_redigir("rol_empl_editar")) { return; }
-
-		UTIL::revisar_int($_GET["e"], "el ID del sector");
-		if ($_SESSION["error"] != "") { return; }
-		
-		$resul = MOD_sect::sector_especifico_por_id($_GET["e"]);
-		if (empty($resul)){ $_SESSION["error"] .= "ERROR: el sector no existe.<br/>"; }
-		UTIL::revisar_string($_POST["sect_nombre"], "el nombre del sector");
-		UTIL::revisar_string($_POST["sect_ubicac"], "la ubicación", false);
-		if ($_SESSION["error"] != "") { return; }
-		$resul2 = MOD_sect::sector_especifico($_POST["sect_nombre"]);
-		if (!empty($resul2)){ if ($resul2["sect_id"] != $_GET["e"]) { $_SESSION["error"] .= "ERROR: ya hay otro sector con el mismo nombre.<br/>"; }}
-		if ($_SESSION["error"] != "") { return; }
-		
-		try {
-			MOD_sect::modificar(
-				intval($_GET["e"]),
-				$_POST["sect_nombre"],
-				$_POST["sect_ubicac"],
-			);
-			$_SESSION["error"] = "Se ha modificado el sector ".$_POST["sect_nombre"]." correctamente :D";
-		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
-		}
-	}
-
-
-
-	public static function intentar_borrar_sector():void {
-		CONT_sect::borrar_sector();
-		header('Location: /lista_roles');
-	}
-
-	private static function borrar_sector():void {
-		$_SESSION["error"] = "";
-		if (!SEX::ver_permiso_y_redigir("rol_empl_editar")) { return; }
-		
-		UTIL::revisar_int($_GET["e"], "el ID del sector");
-		if ($_SESSION["error"] != "") { return; }
-		
-		$resul = MOD_sect::sector_especifico_por_id($_GET["e"]);
-		if (empty($resul)){ $_SESSION["error"] .= "ERROR: el sector no existe.<br/>"; }
-		if ($_SESSION["error"] != "") { return; }
-
-		require_once "models/roles_model.php";
-		$resul2 = MOD_rol::roles_con_sector($_GET["e"]);
-		if (!empty($resul2)){ $_SESSION["error"] .= "ERROR: siguen habiendo roles dentro de este sector.<br/>"; }
-		if ($_SESSION["error"] != "") { return; }
-		
-		try {
-			MOD_sect::borrar( intval($_GET["e"]) );
-			$_SESSION["error"] = "Se ha eliminado el sector ".$resul["sect_nombre"]." :C";
-		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
-		}
-	}
-
-	public static function listabusca_sectores(): array{
-		try {
-			$b = "";
-			if (isset($_GET["b"])){
-				if (!empty($_GET["b"])){
-					if (UTIL::revisar_string($_GET["b"],"la busqueda")){
-						$b = $_GET["b"];
-					}
-				}
-			}
-			$lista = [];
-			if ($b == ""){
-				$lista = MOD_sect::listar();
-			} else {
-				$lista = MOD_sect::buscar('%'.$b.'%');
-			}
-			return $lista;
 		} catch (Exception $e) {
 			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
 			return [];

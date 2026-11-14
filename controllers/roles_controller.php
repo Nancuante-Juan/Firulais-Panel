@@ -62,10 +62,14 @@ class CONT_roles{
 	private static function modificar_rol():void {
 		$_SESSION["error"] = "";
 
-		UTIL::revisar_int($_GET["e"], "el ID del rol");
+		if (empty($_SESSION["EDIT_ROL"])) { $_SESSION["error"] .= "ERROR: no se selecciono un rol que editar.<br/>"; return; }
+		if ($_SESSION["EDIT_ROL"] == -99) { $_SESSION["error"] .= "ERROR: no se selecciono un rol que editar.<br/>"; return; }
+		$e_id = $_SESSION["EDIT_ROL"];
+		
+		UTIL::revisar_int($e_id, "el ID del rol");
 		if ($_SESSION["error"] != "") { return; }
 		
-		$resul = MOD_rol::rol_especifico_por_id($_GET["e"]);
+		$resul = MOD_rol::rol_especifico_por_id($e_id);
 		if (empty($resul)){ $_SESSION["error"] .= "ERROR: el rol no existe.<br/>"; }
 		SEX::ver_permiso_y_redigir("rol_empl_editar", intval($resul["rol_sector"]));
 		if ($_SESSION["error"] != "") { return; }
@@ -86,12 +90,12 @@ class CONT_roles{
 		UTIL::revisar_enum($_POST["rol_estadisticas"], CONT_roles::$est_valores[$_SESSION["usuario"]["rol_empl_editar"]], "el control sobre las estadisticas");
 
 		$resul2 = MOD_rol::rol_especifico($_POST["rol_nombre"]);
-		if (!empty($resul2)){ if ($resul2["rol_id"] != $_GET["e"]) { $_SESSION["error"] .= "ERROR: ya hay otro rol con el mismo nombre.<br/>"; }}
+		if (!empty($resul2)){ if ($resul2["rol_id"] != $e_id) { $_SESSION["error"] .= "ERROR: ya hay otro rol con el mismo nombre.<br/>"; }}
 		if ($_SESSION["error"] != "") { return; }
 		
 		try {
 			MOD_rol::modificar(
-				intval($_GET["e"]),
+				$e_id,
 				$_POST["rol_nombre"],
 				$_POST["rol_sector"],
 				$ctrl_empl[0],
@@ -99,7 +103,7 @@ class CONT_roles{
 				$_POST["rol_gestion_tareas"],
 				$_POST["rol_estadisticas"],
 			);
-			$_SESSION["error"] = "Se ha modificado el rol ".$_POST["rol_nombre"]." correctamente :D".implode(",",CONT_roles::$est_valores[$_SESSION["usuario"]["rol_empl_editar"]]);
+			$_SESSION["error"] = "Se ha modificado el rol ".$_POST["rol_nombre"]." correctamente :D";
 		} catch (Exception $e) {
 			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
 		}
@@ -109,7 +113,7 @@ class CONT_roles{
 		if ((str_contains($_SESSION["error"], "correctamente"))) {
 			header('Location:/lista_roles');
 		} else {
-			header('Location:/anadir_rol?e='.$_GET["e"]);
+			header('Location:/anadir_rol');
 		}
 	}
 
@@ -117,22 +121,26 @@ class CONT_roles{
 
 	private static function borrar_rol():void {
 		$_SESSION["error"] = "";
+
+		if (empty($_SESSION["EDIT_ROL"])) { $_SESSION["error"] .= "ERROR: no se selecciono un rol que borrar.<br/>"; return; }
+		if ($_SESSION["EDIT_ROL"] == -99) { $_SESSION["error"] .= "ERROR: no se selecciono un rol que borrar.<br/>"; return; }
+		$e_id = $_SESSION["EDIT_ROL"];
 		
-		UTIL::revisar_int($_GET["e"], "el ID del rol");
+		UTIL::revisar_int($e_id, "el ID del rol");
 		if ($_SESSION["error"] != "") { return; }
 		
-		$resul = MOD_rol::rol_especifico_por_id($_GET["e"]);
+		$resul = MOD_rol::rol_especifico_por_id($e_id);
 		if (empty($resul)){ $_SESSION["error"] .= "ERROR: el rol no existe. <br/>"; }
 		if ($_SESSION["error"] != "") { return; }
 		SEX::ver_permiso_y_redigir("rol_empl_editar", intval($resul["rol_sector"]));
 
 		require_once "models/usuarios_model.php";
-		$resul2 = MOD_usu::usuarios_con_rol($_GET["e"]);
-		if (!empty($resul2)){ $_SESSION["error"] .= "ERROR: siguen habiendo usuarios con este rol. <br/>"; }
+		$resul2 = MOD_usu::usuarios_con_rol($e_id);
+		if (!empty($resul2)){ $_SESSION["error"] .= "ERROR: siguen habiendo usuarios con el rol ".$resul["rol_nombre"].".<br/>"; }
 		if ($_SESSION["error"] != "") { return; }
 		
 		try {
-			MOD_rol::borrar( intval($_GET["e"]) );
+			MOD_rol::borrar( $e_id );
 			$_SESSION["error"] = "Se ha eliminado el rol ".$resul["rol_nombre"]." :C";
 		} catch (Exception $e) {
 			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;

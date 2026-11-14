@@ -16,9 +16,9 @@ class VIST_usu{
 		
 		$prev_sector = -1;
 		foreach ($lista as $elem){
-			$hash = hash("xxh3", rand());
+			$hash = rand();
 			while(key_exists($hash, $_SESSION["USU_REFS"])){
-				$hash = hash("xxh3", rand());
+				$hash = rand();
 			}
 			$_SESSION["USU_REFS"][$hash] = $elem["usu_id"];
 

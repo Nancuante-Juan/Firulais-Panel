@@ -23,9 +23,9 @@ class VIST_sector{
 		
 		echo "<div class='lista'>";
 		foreach ($lista as $elem){
-			$hash = hash("xxh3", rand());
+			$hash = rand();
 			while(key_exists($hash, $_SESSION["SECT_REFS"])){
-				$hash = hash("xxh3", rand());
+				$hash = rand();
 			}
 			$_SESSION["SECT_REFS"][$hash] = $elem["sect_id"];
 

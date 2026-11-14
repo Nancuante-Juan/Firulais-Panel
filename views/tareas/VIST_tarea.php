@@ -43,7 +43,7 @@ class VIST_tarea{
 				<div class='texto_peque color_min'>".$elem["tar_asignado"]."</div>
 				<div class='texto_peque color_min'>".$elem["tar_limite"]."</div>
 			</div>
-			<a href='anadir_usuario?e=".$elem["tar_id"]."'><img src='assets/icons/edit.png'></a>
+			<button type='submit'><img src='assets/icons/edit.png'></button>
 		</div>";
 	}
 }

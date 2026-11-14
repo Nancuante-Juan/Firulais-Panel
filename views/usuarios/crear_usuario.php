@@ -44,7 +44,7 @@ if ($editando){
 		header('Location: /lista');
 		return;
 	}
-	$result_url = "TRY_modificar_usuario?e=".$e_id;
+	$result_url = "TRY_modificar_usuario";
 	$e_dat = CONT_usu::recuperar_usuario($e_id);
 	if ($e_dat == []){
 		$_SESSION["error"] .= "ERROR: el usuario no existe.<br/>";
@@ -192,8 +192,7 @@ if (!SEX::ver_permiso_y_redigir("rol_empl_editar", intval($e_dat["rol_sector"]),
 					</div>
 				</div>
 				<div class="v w_full texto_peque color_min" id="perm_info">
-					Selecciona un sector primero.<br/>
-					
+					Selecciona un sector primero.
 				</div>
 			</div>
 			
@@ -216,7 +215,7 @@ if (!SEX::ver_permiso_y_redigir("rol_empl_editar", intval($e_dat["rol_sector"]),
 		<div class="color_min">Esta acción no se puede deshacer.</div>
 		<div class="h gap_partes">
 			<button type="button" id="dlt_popup_hide"> <img src="assets/icons/undo.png"> Cancelar</button>
-			<a class="primario" href="/TRY_borrar_usuario?e=<?= $e_id ?>"> <img src="assets/icons/delete.png"> Borrar</a>
+			<button class="primario" onclick="location.href='/TRY_borrar_usuario'"><img src="assets/icons/delete.png"> Borrar</button>
 		</div>
 	</div>
 </div>
