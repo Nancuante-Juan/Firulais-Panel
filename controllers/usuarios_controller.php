@@ -124,12 +124,24 @@ class CONT_usu {
 			
 			$lista = [];
 			if ($b == "" || $t == ""){
-				$lista = MOD_usu::listar();
+				if (SEX::perm_es("rol_empl_contacto",'no')){
+					$lista = MOD_usu::listar_solo_sector($_SESSION["usuario"]["rol_sector"]);
+				}else{
+					$lista = MOD_usu::listar();
+				}
 			} else {
-				if ($convert){
-					$lista = MOD_usu::buscar_numero("%".(string)$b."%", $t);
-				} else {
-					$lista = MOD_usu::buscar("%".(string)$b."%", $t);
+				if (SEX::perm_es("rol_empl_contacto",'no')){
+					if ($convert){
+						$lista = MOD_usu::buscar_numero_solo_sector("%".(string)$b."%", $t, $_SESSION["usuario"]["rol_sector"]);
+					} else {
+						$lista = MOD_usu::buscar_solo_sector("%".(string)$b."%", $t, $_SESSION["usuario"]["rol_sector"]);
+					}
+				}else{
+					if ($convert){
+						$lista = MOD_usu::buscar_numero("%".(string)$b."%", $t);
+					} else {
+						$lista = MOD_usu::buscar("%".(string)$b."%", $t);
+					}
 				}
 			}
 			

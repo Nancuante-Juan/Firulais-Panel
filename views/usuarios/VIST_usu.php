@@ -16,6 +16,10 @@ class VIST_usu{
 		
 		$prev_sector = -1;
 		foreach ($lista as $elem){
+			if (SEX::perm_es("rol_empl_contacto",'no')){
+				if($_SESSION["usuario"]["rol_sector"] != $elem["rol_sector"]){ continue; }
+			}
+		
 			$hash = rand();
 			while(key_exists($hash, $_SESSION["USU_REFS"])){
 				$hash = rand();
@@ -43,6 +47,9 @@ class VIST_usu{
 
 
 	public static function user_item(array $elem, string $hash): void{ # que no se note que esta parte fue escrita con odio.
+		if (SEX::perm_es("rol_empl_contacto",'no')){
+			if($_SESSION["usuario"]["rol_sector"] != $elem["rol_sector"]){ return; }
+		}
 		echo "
 		<form class='item user' action='anadir_usuario' method='post'>
 			<input type='text' value='".$hash."' class='fuckthisshit' name='fuck_hash_id'> 

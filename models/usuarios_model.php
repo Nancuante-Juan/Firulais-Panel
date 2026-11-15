@@ -8,8 +8,19 @@ class MOD_usu {
 		DB::preparar("SELECT * FROM usuarios u
 					JOIN roles r ON u.USU_rol = r.ROL_id
 					JOIN sectores s ON r.ROL_sector = s.SECT_id
-					ORDER BY SECT_nombre;",
+					ORDER BY ROL_sector, USU_nombre_completo;",
 					"listar_usuarios");
+		DB::$com->execute();
+		return DB::$com->fetchAll();
+	}
+	public static function listar_solo_sector(int $sect): mixed {
+		DB::preparar("SELECT * FROM usuarios u
+					JOIN roles r ON u.USU_rol = r.ROL_id
+					JOIN sectores s ON r.ROL_sector = s.SECT_id
+					WHERE ROL_sector = :sect
+					ORDER BY USU_nombre_completo;",
+					"listar_usuarios_sector");
+		DB::$com->bindParam(':sect', $sect);
 		DB::$com->execute();
 		return DB::$com->fetchAll();
 	}
@@ -21,21 +32,46 @@ class MOD_usu {
 					JOIN roles r ON u.USU_rol = r.ROL_id
 					JOIN sectores s ON r.ROL_sector = s.SECT_id
 					WHERE ".$operacion." ILIKE (:buscar)
-					ORDER BY SECT_nombre;",
+					ORDER BY ROL_sector;",
 					"buscar_usuarios".$operacion);
 		DB::$com->bindParam(':buscar', $busqueda);
 		DB::$com->execute();
 		return DB::$com->fetchAll();
 	}
-
 	public static function buscar_numero(string $busqueda, string $operacion): mixed {
 		DB::preparar("SELECT * FROM usuarios u
 					JOIN roles r ON u.USU_rol = r.ROL_id
 					JOIN sectores s ON r.ROL_sector = s.SECT_id
 					WHERE CAST(".$operacion." AS VARCHAR(63)) ILIKE (:buscar)
-					ORDER BY SECT_nombre;",
+					ORDER BY ROL_sector;",
 					"buscar_usuarios".$operacion);
 		DB::$com->bindParam(':buscar', $busqueda);
+		DB::$com->execute();
+		return DB::$com->fetchAll();
+	}
+	public static function buscar_solo_sector(string $busqueda, string $operacion, int $sect): mixed {
+		DB::preparar("SELECT * FROM usuarios u
+					JOIN roles r ON u.USU_rol = r.ROL_id
+					JOIN sectores s ON r.ROL_sector = s.SECT_id
+					WHERE ".$operacion." ILIKE (:buscar)
+					AND ROL_sector = :sect
+					ORDER BY ROL_sector;",
+					"buscar_usuarios".$operacion);
+		DB::$com->bindParam(':buscar', $busqueda);
+		DB::$com->bindParam(':sect', $sect);
+		DB::$com->execute();
+		return DB::$com->fetchAll();
+	}
+	public static function buscar_numero_solo_sector(string $busqueda, string $operacion, int $sect): mixed {
+		DB::preparar("SELECT * FROM usuarios u
+					JOIN roles r ON u.USU_rol = r.ROL_id
+					JOIN sectores s ON r.ROL_sector = s.SECT_id
+					WHERE CAST(".$operacion." AS VARCHAR(63)) ILIKE (:buscar)
+					AND ROL_sector = :sect
+					ORDER BY ROL_sector;",
+					"buscar_usuarios".$operacion);
+		DB::$com->bindParam(':buscar', $busqueda);
+		DB::$com->bindParam(':sect', $sect);
 		DB::$com->execute();
 		return DB::$com->fetchAll();
 	}

@@ -2,6 +2,7 @@
 require_once $_SERVER['DOCUMENT_ROOT']."/frenos.php";
 
 require_once "controllers/usuarios_controller.php";
+require_once "controllers/sesiones_controller.php";
 require_once "views/usuarios/VIST_usu.php";
 require_once "core/utilidades.php"
 ?>
@@ -45,7 +46,9 @@ require_once "core/utilidades.php"
 					<option value="usu_tel" <?= $_GET["t"]=="usu_tel" ? "selected":""?>>Buscar por teléfono</option>
 					<option value="usu_correo" <?= $_GET["t"]=="usu_correo" ? "selected":""?>>Buscar por correo</option>
 					<option value="rol_nombre" <?= $_GET["t"]=="rol_nombre" ? "selected":""?>>Buscar por rol</option>
+					<?php if(SEX::perm_es("rol_empl_editar", "todos")): ?>
 					<option value="sect_nombre" <?= $_GET["t"]=="sect_nombre" ? "selected":""?>>Buscar por sector</option>
+					<?php endif; ?>
 				</select>
 			</form>
 			<script>
