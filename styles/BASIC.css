@@ -4,4 +4,5 @@
 @import url("prompt.css"); /* Tipografia */
 @import url("tag_defaults.css"); /* Components HTML por defecto modificados para que no sean tan feos */
 @import url("components.css"); /* Elementos compuestos customs */
+@import url("COMP_navbar.css");
 @import url("utilies.css"); /* Utilidades tipo Tailwind */

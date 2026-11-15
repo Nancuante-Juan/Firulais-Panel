@@ -14,25 +14,27 @@ require_once "core/utilidades.php"
 	<title>Empleados de FIRULAIS PANEL</title>
 </head>
 <body>
+<div class="navbar">
+	<a class="logo">
+		<img src="assets/FP_Icon.svg">
+		<div>Firulais Panel</div>
+	</a>
+	<a href="/pases" tabindex="0">
+		<img src="assets/icons/stats.png" alt="Estadísticas">
+		<div>Estadisticas</div>
+	</a>
+	<a href="/tareas" tabindex="0">
+		<img src="assets/icons/todo.png" alt="Quehaceres">
+		<div>Quehaceres</div>
+	</a>
+	<a class="nav_seleccionado">
+		<img src="assets/icons/people.png" alt="Empleados">
+		<div>Empleados</div>
+	</a>
+	<div class="tint"></div>
+</div>
 <div class="h">
-	<div class="navparent">
-		<div class="navbar">
-			<img src="assets/FP_Icon.svg" alt="FP">
-			<a class="nav_seleccionado"><img src="assets/icons/people.png" alt="Empleados"></a>
-			<a href="/tareas"><img src="assets/icons/todo.png" alt="Quehaceres"></a>
-			<a href="/pases"><img src="assets/icons/stats.png" alt="Estadísticas"></a>
-			<a class="ultimo" href="/TRY_cerrar_sesion"><img src="assets/icons/exit.png" alt="Estadísticas"></a>
-		</div>
-		<div class="navtitlesplacement">
-			<div class="navtitles">
-				<div class="logo">Firulais Panel</div>
-				<div>Empleados</div>
-				<div>Quehaceres</div>
-				<div>Estadisticas</div>
-				<div class="ultimo">Cerrar sesión</div>
-			</div>
-		</div>
-	</div>
+	<div class="navplaceholder"></div>
 	<div class="v">
 		<div class="topbar">
 			<form method="get" class="<?= isset($_GET["b"]) ? "" : "sin_buscar" ?>">
