@@ -80,20 +80,12 @@
 	border-bottom-left-radius: var(--redondo_gordo);
 	border-bottom-right-radius: var(--redondo_gordo);
 }
-.item > a { opacity: 0; }
-.item > * > a { opacity: 0; }
-.item:hover > a { opacity: 1; }
-.item:hover > * > a { opacity: 1; }
-.item:focus-within > a { opacity: 1; }
-.item:focus-within > * > a { opacity: 1; }
-.item > button { opacity: 0; }
-.item > * > button { opacity: 0; }
-.item:hover > button { opacity: 1; }
-.item:hover > * > button { opacity: 1; }
-.item:focus-within > button { opacity: 1; }
-.item:focus-within > * > button { opacity: 1; }
+.item>a, .item>*>a, .item>*>*>a, .item>button, .item>*>button, .item>*>*>button { opacity: 0; }
+.item:hover>a, .item:hover>*>a, .item:hover>*>*>a, .item:hover>button, .item:hover>*>button, .item:hover>*>*>button { opacity: 1; }
+.item:focus-within>a, .item:focus-within>*>a, .item:focus-within>*>*>a, .item:focus-within>button, .item:focus-within>*>button, .item:focus-within>*>*>button { opacity: 1; }
 .fuckthisshit { display: none; }
 .min_w_2_bicon { min-width: var(--cont_2button_width); }
+.min_w_2\+1_bicon { min-width: calc(var(--cont_2button_width) + var(--cont_1button_width) + var(--espacio_partes)); }
 
 /***********************/
 /* ELEMENTOS DE LISTAS */

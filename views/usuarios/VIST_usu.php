@@ -1,5 +1,6 @@
 <?php
 require_once $_SERVER['DOCUMENT_ROOT']."/frenos.php";
+require_once "controllers/sesiones_controller.php";
 
 class VIST_usu{
 
@@ -60,15 +61,20 @@ class VIST_usu{
 			<div class='vtext tert'>
 				<div class='texto_peque color_min'>".$elem["rol_nombre"]."</div>
 			</div>
-			<div class='grupo h min_w_2_bicon j_end'>";
+			<div class='h gap_partes j_end min_w_2+1_bicon'>";
+			if(SEX::ver_permiso("rol_empl_contacto",$elem["rol_sector"])){
+				echo "<div class='grupo h'>";
 				if (!empty($elem["usu_tel"])){
 					echo "<a href='tel:+".$elem["usu_tel"]."' title='+".$elem["usu_tel"]."'><img src='assets/icons/call.png'></a>";
 				}
 				if (!empty($elem["usu_correo"])){
 					echo "<a href='mailto:".$elem["usu_correo"]."' title='".$elem["usu_correo"]."'><img src='assets/icons/mail.png'></a>";
 				}
-			echo "</div>
-			<button type='submit'><img src='assets/icons/edit.png'></button>
-		</form>";
+				echo "</div>";
+			}
+			if(SEX::ver_permiso("rol_empl_editar",$elem["rol_sector"])){
+				echo "<button type='submit'><img src='assets/icons/edit.png'></button>";
+			}
+		echo "</div></form>";
 	}
 }
