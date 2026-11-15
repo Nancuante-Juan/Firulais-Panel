@@ -242,8 +242,8 @@ if (SEX::perm_es("rol_empl_editar", 'sector')){
 			<h1>ACCIÓN PELIGROSA: Estás a punto de modificar tu propio rol</h1>
 			<div class='desc'>Si reduces los permisos de este rol, tambien reducirás tus propios permisos, pudiendo dejar a tu cuenta en un estado sin retorno (al menos que pidas ayuda a otro empleado con permisos más altos). <br/> Ten cuidado al navegar este menú, y revisa dos veces antes de confirmar los cambios.</div>
 			<div class='h gap_partes'>
-				<a href='/lista_roles'> <img src='assets/icons/undo.png'> Volver a la lista</a>
-				<button class='primario' id='self_mod_popup_hide' autofocus> <img src='assets/icons/right.png'> Entiendo, proseguir</button>
+				<a href='/lista_roles' id='gobak' autofocus> <img src='assets/icons/undo.png'> Volver a la lista</a>
+				<button class='primario' id='self_mod_popup_hide'> <img src='assets/icons/right.png'> Entiendo, proseguir</button>
 			</div>
 		</div>
 	</div>
@@ -265,10 +265,19 @@ if (SEX::perm_es("rol_empl_editar", 'sector')){
 				visibility: 'hidden',
 			}
 		],{ fill: 'forwards', duration: 200, easing: 'cubic-bezier(0.11, 0, 0.5, 0)'});
+		document.getElementById("rol_nombre").focus();
 	}
 	try{
 		document.getElementById('self_mod_popup_hide').addEventListener('click',self_mod_popup_hide);
 	}catch(e){}
+	
+	
+	// PREVENIR FOCO
+	document.addEventListener('focusin', evt => {
+		if (!self_mod_popup.contains(evt.target) && self_mod_popup_shown) {
+			document.getElementById("gobak").focus();
+		}
+	});
 	</script>
 <?php endif; ?>
 

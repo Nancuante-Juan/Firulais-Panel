@@ -21,6 +21,7 @@ function dlt_popup_show(){
 			opacity: "1"
 		}
 	],{ fill: "forwards", duration: 200, easing: "cubic-bezier(0.5, 1, 0.89, 1)"});
+	document.getElementById("dlt_popup_hide").focus();
 }
 function dlt_popup_hide(){
 	if (dlt_popup_shown === false) {return;}
@@ -50,3 +51,11 @@ function exit(e) { if(e.code === "Escape"){
 		dlt_popup_hide();
 	}
 }}
+
+
+// PREVENIR FOCO
+document.addEventListener('focusin', evt => {
+	if (!dlt_popup.contains(evt.target) && dlt_popup_shown) {
+		document.getElementById("dlt_popup_hide").focus();
+	}
+});
