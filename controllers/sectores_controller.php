@@ -113,6 +113,7 @@ class CONT_sect {
 
 
 	public static function listabusca_sectores(): array{
+		if(!SEX::perm_es("rol_empl_editar", "todos")){ return []; }
 		try {
 			$b = "";
 			if (isset($_GET["b"])){

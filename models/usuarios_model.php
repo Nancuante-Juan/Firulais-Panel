@@ -44,7 +44,7 @@ class MOD_usu {
 					JOIN sectores s ON r.ROL_sector = s.SECT_id
 					WHERE CAST(".$operacion." AS VARCHAR(63)) ILIKE (:buscar)
 					ORDER BY ROL_sector;",
-					"buscar_usuarios".$operacion);
+					"buscar_usuarios_num".$operacion);
 		DB::$com->bindParam(':buscar', $busqueda);
 		DB::$com->execute();
 		return DB::$com->fetchAll();
@@ -56,7 +56,7 @@ class MOD_usu {
 					WHERE ".$operacion." ILIKE (:buscar)
 					AND ROL_sector = :sect
 					ORDER BY ROL_sector;",
-					"buscar_usuarios".$operacion);
+					"buscar_usuarios_sector".$operacion);
 		DB::$com->bindParam(':buscar', $busqueda);
 		DB::$com->bindParam(':sect', $sect);
 		DB::$com->execute();
@@ -69,7 +69,7 @@ class MOD_usu {
 					WHERE CAST(".$operacion." AS VARCHAR(63)) ILIKE (:buscar)
 					AND ROL_sector = :sect
 					ORDER BY ROL_sector;",
-					"buscar_usuarios".$operacion);
+					"buscar_usuarios_num_sector".$operacion);
 		DB::$com->bindParam(':buscar', $busqueda);
 		DB::$com->bindParam(':sect', $sect);
 		DB::$com->execute();

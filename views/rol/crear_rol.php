@@ -40,6 +40,8 @@ if ($editando){
 
 if (!SEX::ver_permiso_y_redigir("rol_empl_editar", intval($e_dat["rol_sector"]), $editando)) { return; }
 
+if(SEX::perm_es("rol_empl_editar", "no")){ $_SESSION["error"] .= "ERROR: no tienes permiso para editar roles.<br/>"; header('Location: /lista'); return; }
+
 if ($editando){
 if (SEX::perm_es("rol_empl_editar", 'sector')){
 	if ($e_dat["rol_empl_editar"] == "todos"){ $_SESSION["error"] .= "ERROR: no puedes editar roles con permisos más altos.<br/>"; header('Location: /lista_roles'); return; }

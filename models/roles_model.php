@@ -55,9 +55,18 @@ class MOD_rol {
 
 
 	public static function listar_por_sector(): mixed {
-		DB::preparar("SELECT * FROM roles r 
+		DB::preparar("SELECT * FROM roles r
 					JOIN sectores s ON r.rol_sector = s.sect_id
-					ORDER BY sect_nombre, rol_nombre;", "listar_roles_agrupar_por_sectores");
+					ORDER BY sect_id, rol_nombre;", "listar_roles_agrupar_por_sectores");
+		DB::$com->execute();
+		return DB::$com->fetchAll();
+	}
+	public static function listar_solo_sector(int $sect): mixed {
+		DB::preparar("SELECT * FROM roles r
+					JOIN sectores s ON r.rol_sector = s.sect_id
+					WHERE sect_id = :sect
+					ORDER BY rol_nombre;", "listar_roles_solo_sectores");
+		DB::$com->bindParam(':sect', $sect);
 		DB::$com->execute();
 		return DB::$com->fetchAll();
 	}
@@ -68,8 +77,19 @@ class MOD_rol {
 		DB::preparar("SELECT * FROM roles r 
 					JOIN sectores s ON r.rol_sector = s.sect_id
 					WHERE rol_nombre ILIKE :buscar
-					ORDER BY sect_nombre, rol_nombre;", "buscar_roles_agrupar_por_sectores");
+					ORDER BY sect_id, rol_nombre;", "buscar_roles_agrupar_por_sectores");
 		DB::$com->bindParam(':buscar', $busqueda);
+		DB::$com->execute();
+		return DB::$com->fetchAll();
+	}
+	public static function buscar_roles_solo_sector(string $busqueda, int $sect): mixed {
+		DB::preparar("SELECT * FROM roles r 
+					JOIN sectores s ON r.rol_sector = s.sect_id
+					WHERE rol_nombre ILIKE :buscar
+					AND sect_id = :sect
+					ORDER BY rol_nombre;", "buscar_roles_solo_sector");
+		DB::$com->bindParam(':buscar', $busqueda);
+		DB::$com->bindParam(':sect', $sect);
 		DB::$com->execute();
 		return DB::$com->fetchAll();
 	}
@@ -80,7 +100,7 @@ class MOD_rol {
 		DB::preparar("SELECT * FROM roles r 
 					JOIN sectores s ON r.rol_sector = s.sect_id
 					WHERE sect_nombre ILIKE :buscar
-					ORDER BY sect_nombre, rol_nombre;", "listar_roles_buscar_por_sectores");
+					ORDER BY sect_id, rol_nombre;", "listar_roles_buscar_por_sectores");
 		DB::$com->bindParam(':buscar', $busqueda);
 		DB::$com->execute();
 		return DB::$com->fetchAll();

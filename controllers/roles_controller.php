@@ -180,15 +180,23 @@ class CONT_roles{
 				}
 			}
 			$lista = [];
-			if ($b == ""){
-				$lista = MOD_rol::listar_por_sector();
-			} else {
-				switch ($t){
-					case "rol":
-						$lista = MOD_rol::buscar_roles_agrupar_por_sector('%'.$b.'%');
-						break;
-					case "sector":
-						$lista = MOD_rol::listar_roles_buscar_sector('%'.$b.'%');
+			if (!SEX::perm_es("rol_empl_editar", "todos")){
+				if ($b == ""){
+					$lista = MOD_rol::listar_solo_sector($_SESSION["usuario"]["rol_sector"]);
+				} else {
+					$lista = MOD_rol::buscar_roles_solo_sector('%'.$b.'%', $_SESSION["usuario"]["rol_sector"]);
+				}
+			}else{
+				if ($b == ""){
+					$lista = MOD_rol::listar_por_sector();
+				} else {
+					switch ($t){
+						case "rol":
+							$lista = MOD_rol::buscar_roles_agrupar_por_sector('%'.$b.'%');
+							break;
+						case "sector":
+							$lista = MOD_rol::listar_roles_buscar_sector('%'.$b.'%');
+					}
 				}
 			}
 			return $lista;

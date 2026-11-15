@@ -3,9 +3,12 @@ require_once $_SERVER['DOCUMENT_ROOT']."/frenos.php";
 
 require_once "controllers/roles_controller.php";
 require_once "controllers/sectores_controller.php";
+require_once "controllers/sesiones_controller.php";
 require_once "views/sector/VIST_sector.php";
 require_once "views/rol/VIST_rol.php";
 require_once "core/utilidades.php";
+
+if(SEX::perm_es("rol_empl_editar", "no")){ $_SESSION["error"] .= "ERROR: no tienes permiso para ver los roles.<br/>"; header('Location: /lista'); return; }
 ?>
 <!DOCTYPE html>
 <html>
@@ -39,11 +42,16 @@ require_once "core/utilidades.php";
 			<form method="get" class="<?= isset($_GET["b"]) ? "" : "sin_buscar" ?>">
 				<button type="submit"><img src="assets/icons/search.png"></button>
 				<input type="text" name="b" id="b" placeholder="Buscar..." value="<?= UTIL::corr($_GET["b"]) ?>" autofocus onFocus="this.select()">
+				<?php if($_GET["b"] != ""): ?>
+				<a class="borrar_btn" href="/lista_roles" title="Borrar búsqueda"><img src="assets/icons/backspace.png" alt="Borrar"></a>
+				<?php endif; ?>
+				<?php if(SEX::perm_es("rol_empl_editar", "todos")): ?>
 				<select id="t" name="t">
 					<option value="rol" <?= $_GET["t"]=="rol" ? "selected":""?>>Buscar rol</option>
 					<option value="sector" <?= $_GET["t"]=="sector" ? "selected":""?>>Buscar sector</option>
 					<option value="sector_norol" <?= $_GET["t"]=="sector_norol" ? "selected":""?>>Buscar sector - Ocultar roles </option>
 				</select>
+				<?php endif; ?>
 			</form>
 			<script>
 				var buscado = <?= json_encode(isset($_GET["b"])) ?>;
@@ -63,18 +71,30 @@ require_once "core/utilidades.php";
 				addEventListener("keyup", exit);
 				function exit(e){ if(e.code === "Escape"){ window.location.assign("/lista_roles"); }}
 			</script>
+			
+			<?php if(SEX::perm_es("rol_empl_editar", "todos")): ?>
 			<a class="secundario" href="anadir_sector"><img src="assets/icons/add.png" alt="+"> Añadir sector</a>
+			<?php endif; ?>
 			<a class="primario" href="anadir_rol"><img src="assets/icons/add.png" alt="+"> Añadir rol</a>
 		</div>
 		<div class="view">
 			<div class="content">
 				<div class="h gap_partes a_cen">
-					<h1 class="w_full"><?= $_GET["t"]=="sector_norol" ? "Sectores":"Sectores y roles"?></h1>
+					<h1 class="w_full">
+					<?php if(!SEX::perm_es("rol_empl_editar", "todos")): ?>
+						Roles
+					<?php elseif($_GET["t"]=="sector_norol"): ?>
+						Sectores
+					<?php else: ?>
+						Sectores y roles
+					<?php endif; ?>
+					</h1>
 					<a href="/lista"><img src="assets/icons/people.png">Volver a empleados</a>
 				</div>
 
 				<?php
 				$t = "rol";
+				
 				if (isset($_GET["t"])){
 					if (!empty($_GET["t"])){
 						$TIPOS = ["rol","sector","sector_norol"];
@@ -83,6 +103,7 @@ require_once "core/utilidades.php";
 						}
 					}
 				}
+				if(!SEX::perm_es("rol_empl_editar", "todos")){ $t = "rol"; }
 
 				switch ($t){
 					case "rol":
@@ -104,7 +125,15 @@ require_once "core/utilidades.php";
 <div class="username">
 	¡Buenas, <?= $_SESSION["usuario"]["usu_nombre_completo"] ?>!
 </div>
-<div class="facha">Sectores y roles</div>
+<div class="facha">
+<?php if(!SEX::perm_es("rol_empl_editar", "todos")): ?>
+	Roles Roles Roles
+<?php elseif($_GET["t"]=="sector_norol"): ?>
+	Sectores Sectores
+<?php else: ?>
+	Sectores y roles
+<?php endif; ?>
+</div>
 <?php include("views/mensaje.php"); ?>
 </body>
 </html>

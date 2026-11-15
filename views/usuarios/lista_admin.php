@@ -38,7 +38,9 @@ require_once "core/utilidades.php"
 			<form method="get" class="<?= isset($_GET["b"]) ? "" : "sin_buscar" ?>">
 				<button type="submit"><img src="assets/icons/search.png"></button>
 				<input type="text" id="b" name="b" placeholder="Buscar..." value="<?= UTIL::corr($_GET["b"]) ?>" autofocus onFocus="this.select()">
+				<?php if($_GET["b"] != ""): ?>
 				<a class="borrar_btn" href="/lista" title="Borrar búsqueda"><img src="assets/icons/backspace.png" alt="Borrar"></a>
+				<?php endif; ?>
 				<select id="t" name="t">
 					<option value="usu_nombre_completo" <?= $_GET["t"]=="usu_nombre_completo" ? "selected":""?>>Buscar por nombre completo</option>
 					<option value="usu_nombre" <?= $_GET["t"]=="usu_nombre" ? "selected":""?>>Buscar por nombre de usuario</option>
@@ -75,7 +77,9 @@ require_once "core/utilidades.php"
 			<div class="content">
 				<div class="h gap_partes a_cen">
 					<h1 class="w_full">Empleados</h1>
+					<?php if(!SEX::perm_es("rol_empl_editar", "no")): ?>
 					<a href="/lista_roles"><img src="assets/icons/permissions.png"> Administrar roles</a>
+					<?php endif; ?>
 				</div>
 
 				<?php

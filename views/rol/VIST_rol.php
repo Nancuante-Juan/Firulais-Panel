@@ -8,6 +8,7 @@ class VIST_rol {
 	public static function listar_roles_como_opciones(string $selected): void{
 		VIST_rol::$lista_roles = CONT_roles::listar();
 		foreach (VIST_rol::$lista_roles as $elem){
+			if(!SEX::ver_permiso("rol_empl_editar", $elem["rol_sector"])){ continue; }
 			echo "<option value='".$elem["rol_id"]."' id='rol_id".$elem["rol_id"]."' ".((string)$elem["rol_id"] == $selected ? "selected":"").">".$elem["rol_nombre"]."</option>";
 		}
 	}
@@ -29,6 +30,7 @@ class VIST_rol {
 		$sectores_ya_mostrados = [];
 		$prev_sector = -1;
 		foreach ($lista as $elem){
+			if(!SEX::ver_permiso("rol_empl_editar", $elem["rol_sector"])){ continue; }
 			if ($prev_sector != $elem["sect_id"]){
 				$hash = rand();
 				while(key_exists($hash, $_SESSION["SECT_REFS"])){
@@ -58,8 +60,9 @@ class VIST_rol {
 		echo "</div></div>";
 
 		if ($t == "sector"){return;}
-
+		
 		# SECTORES SIN MOSTRAR
+		if(!SEX::perm_es("rol_empl_editar", "todos")){ return; }
 		$lista_sectores = CONT_sect::listar();
 		foreach ($lista_sectores as $elem){
 			$hash = rand();
@@ -76,6 +79,7 @@ class VIST_rol {
 
 
 	public static function rol_item(array $elem, string $hash):void {
+		if(!SEX::ver_permiso("rol_empl_editar", $elem["rol_sector"])){ return; }
 		echo "
 		<form class='item rol' action='anadir_rol' method='post'>
 			<input type='text' value='".$hash."' class='fuckthisshit' name='fuck_hash_id'>

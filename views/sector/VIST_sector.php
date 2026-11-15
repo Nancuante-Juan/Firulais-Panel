@@ -1,17 +1,20 @@
 <?php
 require_once $_SERVER['DOCUMENT_ROOT']."/frenos.php";
+require_once "controllers/sesiones_controller.php";
 
 class VIST_sector{
 
 	public static function listar_sectores_como_opciones(string $selected): void{
 		$lista = CONT_sect::listar();
 		foreach ($lista as $elem){
+			if(!SEX::ver_permiso("rol_empl_editar", $elem["sect_id"])){ continue; }
 			echo "<option value='".$elem["sect_id"]."' ".((string)$elem["sect_id"] == $selected ? "selected":"").">".$elem["sect_nombre"]."</option>";
 		}
 	}
 
 	
 	public static function listar_sectores():void{
+		if(!SEX::perm_es("rol_empl_editar", "todos")){ return; }
 		$_SESSION["SECT_REFS"] = ["" => "",];
 		$_SESSION["EDIT_SECT"] = -99;
 
@@ -38,6 +41,7 @@ class VIST_sector{
 
 
 	public static function sect_item(array $elem, string $hash): void{
+		if(!SEX::perm_es("rol_empl_editar", "todos")){ return; }
 		echo "
 		<form class='item sector' action='anadir_sector' method='post'>
 			<input type='text' value='".$hash."' class='fuckthisshit' name='fuck_hash_id'>
@@ -54,6 +58,7 @@ class VIST_sector{
 
 
 	public static function sect_header(array $elem, string $hash): void{
+		if(!SEX::ver_permiso("rol_empl_editar", $elem["sect_id"])){ return; }
 		echo "
 		<form class='h gap_partes a_cen header sector editable' action='anadir_sector' method='post'>
 			<input type='text' value='".$hash."' class='fuckthisshit' name='fuck_hash_id'>
