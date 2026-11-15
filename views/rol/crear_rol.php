@@ -68,14 +68,14 @@ if (SEX::perm_es("rol_empl_editar", 'sector')){
 	<div class="v gap_margen w_full">
 		<div class="seccion">
 			<div class="h gap_partes">
-				<div class="v w_full">
+				<div class="v w_full max_w_50%">
 					<label for="rol_nombre">Nombre:</label>
 					<div class="h a_cen">
 						<img src="assets/icons/job.png" class="icon_sobreizq">
 						<input class="icon_debajizq w_full" id="rol_nombre" name="rol_nombre" type="text" value="<?= UTIL::corr($e_dat["rol_nombre"]) ?>" maxlength="62" <?= (($_SESSION["usuario"]["usu_rol"] == $e_id) && (!str_contains($prev_error,"ERROR")))?"":"autofocus" ?> required>
 					</div>
 				</div>
-				<div class="v w_full">
+				<div class="v w_full max_w_50% <?= SEX::perm_es("rol_empl_editar",'sector')?"no_display":"" ?>">
 					<label for="rol_sector">Sector:</label>
 					<div class="h a_cen">
 						<img src="assets/icons/room.png" class="icon_sobreizq">
@@ -87,6 +87,13 @@ if (SEX::perm_es("rol_empl_editar", 'sector')){
 							<option disabled>────────────────────</option>
 							<option value="+">+ Nuevo sector</option>
 						</select>
+					</div>
+				</div>
+				<div class="v w_full max_w_50% <?= SEX::perm_es("rol_empl_editar",'sector')?"":"no_display" ?>">
+					<label for="usu_sector">Sector:</label>
+					<div class="h a_cen">
+						<img src="assets/icons/room.png" class="icon_sobreizq">
+						<div class="elem disabled def_padd w_full icon_debajizq cut_text"><?= $_SESSION["usuario"]["sect_nombre"] ?></div>
 					</div>
 				</div>
 			</div>
@@ -213,6 +220,12 @@ if (SEX::perm_es("rol_empl_editar", 'sector')){
 	/* SELECCIONES */
 	/***************/
 	var sector_select = document.getElementById("rol_sector");
+	
+	const solo_mismo_sector = <?= json_encode(SEX::perm_es("rol_empl_editar", 'sector')) ?>;
+	if (solo_mismo_sector){
+		sector_select.value = <?= json_encode($_SESSION["usuario"]["rol_sector"]) ?>;
+	}
+	
 	sector_select.addEventListener("input",sector_selected);
 	function sector_selected(){
 		if (sector_select.value === "+") {

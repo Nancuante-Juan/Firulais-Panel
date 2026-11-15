@@ -16,6 +16,7 @@
 	--cont_tert_width: clamp(0rem, 15%, 9rem);
 	--cont_4elem_gaps: calc(var(--espacio_partes) * 3 + var(--espacio_paddin_h) * 2);
 	--cont_3elem_gaps: calc(var(--espacio_partes) * 2 + var(--espacio_paddin_h) * 2);
+	--cont_2elem_gaps: calc(var(--espacio_partes) * 1 + var(--espacio_paddin_h) * 2);
 }
 
 .espacio_normal {
@@ -68,7 +69,6 @@
 	flex-direction: column;
 	width: 100%;
 }
-.item.user > .vtext.prima { max-width: calc(var(--content-w) - var(--cont_4elem_gaps) - var(--cont_tert_width) - var(--cont_2button_width) - var(--cont_1button_width)); }
 .item > .vtext > div { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .item > .vtext.tert { width: 100%; max-width: var(--cont_tert_width); }
 .item > img   { height: 2rem; }
@@ -94,6 +94,16 @@
 .item:focus-within > * > button { opacity: 1; }
 .fuckthisshit { display: none; }
 .min_w_2_bicon { min-width: var(--cont_2button_width); }
+
+/***********************/
+/* ELEMENTOS DE LISTAS */
+/***********************/
+.item.user > .vtext.prima { max-width: calc(var(--content-w) - var(--cont_4elem_gaps) - var(--cont_tert_width) - var(--cont_2button_width) - var(--cont_1button_width)); }
+.item.rol > .vtext.prima { max-width: calc(var(--content-w) - var(--cont_2elem_gaps) - var(--cont_1button_width)); }
+.item.sector > .vtext.prima { max-width: calc(var(--content-w) - var(--cont_3elem_gaps) - var(--cont_tert_width) - var(--cont_1button_width)); }
+
+.header.sector.editable > .v { max-width: calc(var(--content-w) - var(--espacio_partes) - var(--cont_1button_width)); }
+
 
 
 /**********/

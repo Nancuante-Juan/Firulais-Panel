@@ -218,15 +218,13 @@ if (!SEX::ver_permiso_y_redigir("rol_empl_editar", intval($e_dat["rol_sector"]),
 
 <div class="popup ocultar" id="dlt_popup">
 	<div>
-		<?php
-		if ($_SESSION["usuario"]["usu_id"] == $e_id){
-			echo "<h1>¡¿Deseas <i>BORRARTE</i> a <i>TI MISMO</i>?!</h1>";
-			echo "<div class='desc'><i>Tú eres el usuario al que estas intentando borrar</i> ¿Enserio deseas hacerlo?<br/> Si lo haces, se cerrará sesión automáticamente y no podrás volver a acceder a Firulais Panel NUNCA.</div>";
-		} else {
-			echo "<h1>¿Deseas borrar al usuario ".$e_dat["usu_nombre_completo"]."?</h1>";
-			echo "<div class='desc'>Esta acción no se puede deshacer.</div>";
-		}
-		?>
+		<?php if ($_SESSION["usuario"]["usu_id"] == $e_id): ?>
+			<h1>¡¿Deseas <i>BORRARTE</i> a <i>TI MISMO</i>?!</h1>
+			<div class='desc'><i>Tú eres el usuario al que estas intentando borrar</i> ¿Enserio deseas hacerlo?<br/> Si lo haces, se cerrará sesión automáticamente y no podrás volver a acceder a Firulais Panel NUNCA.</div>
+		<?php else: ?>
+			<h1>¿Deseas borrar al usuario <?= $e_dat["usu_nombre_completo"]?>?</h1>
+			<div class='desc'>Esta acción no se puede deshacer.</div>
+		<?php endif; ?>
 		
 		<div class="h gap_partes">
 			<button type="button" id="dlt_popup_hide"> <img src="assets/icons/undo.png"> Cancelar</button>

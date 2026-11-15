@@ -39,9 +39,9 @@ class VIST_sector{
 
 	public static function sect_item(array $elem, string $hash): void{
 		echo "
-		<form class='item' action='anadir_sector' method='post'>
+		<form class='item sector' action='anadir_sector' method='post'>
 			<input type='text' value='".$hash."' class='fuckthisshit' name='fuck_hash_id'>
-			<div class='vtext'>
+			<div class='vtext prima'>
 				<div>".$elem["sect_nombre"]."</div>
 			</div>
 			<div class='vtext tert'>
@@ -55,7 +55,7 @@ class VIST_sector{
 
 	public static function sect_header(array $elem, string $hash): void{
 		echo "
-		<form class='h gap_partes a_cen' action='anadir_sector' method='post'>
+		<form class='h gap_partes a_cen header sector editable' action='anadir_sector' method='post'>
 			<input type='text' value='".$hash."' class='fuckthisshit' name='fuck_hash_id'>
 			<div class='v w_full'>
 				<h2>".$elem["sect_nombre"]."</h2>

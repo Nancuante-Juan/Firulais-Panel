@@ -77,9 +77,9 @@ class VIST_rol {
 
 	public static function rol_item(array $elem, string $hash):void {
 		echo "
-		<form class='item' action='anadir_rol' method='post'>
+		<form class='item rol' action='anadir_rol' method='post'>
 			<input type='text' value='".$hash."' class='fuckthisshit' name='fuck_hash_id'>
-			<div class='vtext'>
+			<div class='vtext prima'>
 				<div>".$elem["rol_nombre"]."</div>
 			</div>
 			<button type='submit'><img src='assets/icons/edit.png'></button>

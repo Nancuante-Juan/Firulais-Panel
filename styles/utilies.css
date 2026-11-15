@@ -19,6 +19,7 @@
 /* MEDIDAS */
 .w_full { width : 100%; }
 .w_75\% { width : 75%; }
+.max_w_50\% { max-width : 50%; }
 .h_full { height: 100%; }
 .gap_partes{ gap: var(--espacio_partes); }
 .gap_margen{ gap: var(--espacio_margen); }
