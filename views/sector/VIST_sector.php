@@ -16,7 +16,7 @@ class VIST_sector{
 	
 	public static function listar_sectores():void{
 		if(!SEX::perm_es("rol_empl_editar", "todos")){ return; }
-		$_SESSION["SECT_REFS"] = ["" => "",];
+		$_SESSION["SECT_REFS"] = [0 => "",];
 		$_SESSION["EDIT_SECT"] = -99;
 
 		$lista = CONT_sect::listabusca_sectores();

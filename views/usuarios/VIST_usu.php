@@ -5,7 +5,7 @@ require_once "controllers/sesiones_controller.php";
 class VIST_usu{
 
 	public static function listar_por_sector(): void{
-		$_SESSION["USU_REFS"] = ["" => "",];
+		$_SESSION["USU_REFS"] = [0 => "",];
 		$_SESSION["EDIT_USU"] = -99;
 
 		$lista = CONT_usu::listar_por_sector_en_lista();

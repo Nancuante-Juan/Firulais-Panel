@@ -17,9 +17,9 @@ class VIST_rol {
 
 
 	public static function listar_roles(string $t):void{
-		$_SESSION["SECT_REFS"] = ["" => "",];
+		$_SESSION["SECT_REFS"] = [0 => "",];
 		$_SESSION["EDIT_SECT"] = -99;
-		$_SESSION["ROL_REFS"] = ["" => "",];
+		$_SESSION["ROL_REFS"] = [0 => "",];
 		$_SESSION["EDIT_ROL"] = -99;
 		
 		$lista = CONT_roles::listar_por_sectores_en_lista($t);
