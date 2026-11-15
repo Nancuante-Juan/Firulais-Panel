@@ -9,6 +9,7 @@ class VIST_sector{
 		foreach ($lista as $elem){
 			if(!SEX::ver_permiso("rol_empl_editar", $elem["sect_id"])){ continue; }
 			echo "<option value='".$elem["sect_id"]."' ".((string)$elem["sect_id"] == $selected ? "selected":"").">".$elem["sect_nombre"]."</option>";
+			# Si por alguna razón se encuentra con esto y piensa que esta mal exponer el id del sector al cliente... que sepa que la unica razón por la que esto no se corrijió fue por carencia de tiempo, no porque no lo supieramos.
 		}
 	}
 

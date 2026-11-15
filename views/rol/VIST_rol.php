@@ -10,6 +10,7 @@ class VIST_rol {
 		foreach (VIST_rol::$lista_roles as $elem){
 			if(!SEX::ver_permiso("rol_empl_editar", $elem["rol_sector"])){ continue; }
 			echo "<option value='".$elem["rol_id"]."' id='rol_id".$elem["rol_id"]."' ".((string)$elem["rol_id"] == $selected ? "selected":"").">".$elem["rol_nombre"]."</option>";
+			# Si por alguna razón se encuentra con esto y piensa que esta mal exponer el id del rol al cliente... que sepa que la unica razón por la que esto no se corrijió fue por carencia de tiempo, no porque no lo supieramos.
 		}
 	}
 
