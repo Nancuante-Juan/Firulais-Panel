@@ -72,7 +72,7 @@ if (!SEX::ver_permiso_y_redigir("rol_empl_editar", intval($e_dat["rol_sector"]),
 	<div class="h a_cen" style="gap:1.6rem;">
 		<h1 class="w_full"><?= $editando ? "Modificar" : "Añadir"?> usuario</h1>
 		<?= $editando ? "<button type='button' class='cerrar_btn' id='dlt_popup_show'><img src='assets/icons/delete.png' alt='Eliminar'></button>" : ""?>
-		<a href="/" class="cerrar_btn"><img src="assets/icons/close.png" alt="X Cerrar"></a>
+		<a href="/lista" class="cerrar_btn"><img src="assets/icons/close.png" alt="X Cerrar"></a>
 	</div>
 	<div class="main_h gap_margen h_full">
 		<div class="seccion w_full">

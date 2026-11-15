@@ -2,7 +2,7 @@
 require_once $_SERVER['DOCUMENT_ROOT']."/frenos.php";
 
 require_once "core/utilidades.php";
-require_once "views/tareas/VIST_tarea.php"
+require_once "views/tareas/VIST_tarea.php";
 ?>
 <!DOCTYPE html>
 <html>
@@ -17,7 +17,7 @@ require_once "views/tareas/VIST_tarea.php"
 		<img src="assets/FP_Icon.svg">
 		<div>Firulais Panel</div>
 	</a>
-	<a href="/pases" tabindex="0">
+	<a href="/bienvenida" tabindex="0">
 		<img src="assets/icons/stats.png" alt="Estadísticas">
 		<div>Estadisticas</div>
 	</a>
@@ -76,10 +76,8 @@ require_once "views/tareas/VIST_tarea.php"
 						<select>
 							<option value="">──Compañero──</option>
 						</select>
-						<select>
-							<option value="">──Categoria──</option>
-						</select>
-						<button class="primario w_full"><img src="assets/icons/down.png"> Añadir</button>
+						<div class="w_full"></div>
+						<button class="primario"><img src="assets/icons/down.png"> Añadir</button>
 					</div>
 				</form>
 
@@ -100,7 +98,7 @@ require_once "views/tareas/VIST_tarea.php"
 	</div>
 </div>
 <div class="username">
-	¡Buenas, <?= $_SESSION["usuario"]["usu_nombre_completo"] ?>!
+	<?= $_SESSION["usuario"]["usu_nombre_completo"] ?>
 </div>
 <div class="facha">Quehaceres</div>
 <?php include("views/mensaje.php"); ?>

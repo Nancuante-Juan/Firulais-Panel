@@ -19,7 +19,7 @@ require_once "core/utilidades.php"
 		<img src="assets/FP_Icon.svg">
 		<div>Firulais Panel</div>
 	</a>
-	<a href="/pases" tabindex="0">
+	<a href="/bienvenida" tabindex="0">
 		<img src="assets/icons/stats.png" alt="Estadísticas">
 		<div>Estadisticas</div>
 	</a>
@@ -93,7 +93,7 @@ require_once "core/utilidades.php"
 	</div>
 </div>
 <div class="username">
-	¡Buenas, <?= $_SESSION["usuario"]["usu_nombre_completo"] ?>!
+	<?= $_SESSION["usuario"]["usu_nombre_completo"] ?>
 </div>
 <div class="facha">Empleados</div>
 <?php include("views/mensaje.php"); ?>

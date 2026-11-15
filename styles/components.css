@@ -42,6 +42,10 @@
 	overflow-x: hidden;
 	overflow-y: auto;
 }
+.view.no_topbar{
+	min-height: 100dvh;
+	max-height: 100dvh;
+}
 
 .content {
 	padding: var(--espacio_margen);
@@ -292,3 +296,49 @@
 .tarea_rapida:focus-within {
 	outline: solid var(--color_texto) 0.2rem;
 }
+
+.container{
+	padding: var(--espacio_paddin_h);
+	background-color: var(--color_fond1);
+	border-radius: var(--redondo_normal);
+}
+.calor {
+	padding-inline: 0.4rem;
+	display: grid;
+	gap: 0.2rem;
+	grid-template-rows: repeat(5, 1fr);
+	grid-auto-flow: column;
+	overflow-x: auto;
+	overflow-y: hidden;
+}
+.calor>.dia{
+	width:  1rem;
+	height: 1rem;
+	background-color: #00ff00;
+	border-radius: 0.2rem;
+}
+.dias{
+	padding-left: var(--espacio_partes);
+	display: flex;
+	flex-direction: column;
+	gap: 0.2rem;
+}
+.dias > div{
+	display: flex;
+	flex-direction: column;
+	height: 1rem;
+	color: var(--color_text1);
+	font-size: var(--texto_peque);
+	align-items: center;
+	justify-content: center;
+}
+.apretao{
+	display: flex;
+	flex-direction: row;
+	width: 0;
+}
+.apretao.der { justify-content: end; }
+.apretao.izq { justify-content: start; }
+.grad_fade { min-width: 0.5rem; z-index: 2;}
+.izq > .grad_fade { background: linear-gradient(90deg, var(--color_fond1) 0%,#0000 100%); }
+.der > .grad_fade { background: linear-gradient(90deg, #0000 0%, var(--color_fond1) 100%); }

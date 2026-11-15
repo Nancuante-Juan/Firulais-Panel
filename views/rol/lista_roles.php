@@ -23,7 +23,7 @@ if(SEX::perm_es("rol_empl_editar", "no")){ $_SESSION["error"] .= "ERROR: no tien
 		<img src="assets/FP_Icon.svg">
 		<div>Firulais Panel</div>
 	</a>
-	<a href="/pases" tabindex="0">
+	<a href="/bienvenida" tabindex="0">
 		<img src="assets/icons/stats.png" alt="Estadísticas">
 		<div>Estadisticas</div>
 	</a>
@@ -125,7 +125,7 @@ if(SEX::perm_es("rol_empl_editar", "no")){ $_SESSION["error"] .= "ERROR: no tien
 	</div>
 </div>
 <div class="username">
-	¡Buenas, <?= $_SESSION["usuario"]["usu_nombre_completo"] ?>!
+	<?= $_SESSION["usuario"]["usu_nombre_completo"] ?>
 </div>
 <div class="facha">
 <?php if(!SEX::perm_es("rol_empl_editar", "todos")): ?>

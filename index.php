@@ -13,14 +13,15 @@ DB::establish_connection();
 if (SEX::verificar_login()){
 	switch ($URI) {
 		case '/':
-			header('Location: /lista'); break;
+			header('Location: /bienvenida'); break;
 		case '/lista':
-			echo $_POST["usu_nombre"];
 			require "views/usuarios/lista_admin.php"; break;
 		case '/lista_roles':
 			require "views/rol/lista_roles.php"; break;
 		case '/tareas':
 			require "views/tareas/lista_tareas.php"; break;
+		case '/bienvenida':
+			require "views/stats/user_stats.php"; break;
 		case '/anadir_usuario':
 			require "views/usuarios/crear_usuario.php"; break;
 		case '/anadir_rol':
@@ -74,7 +75,7 @@ if (SEX::verificar_login()){
 		default:
 			http_response_code(404);
 			$_SESSION["error"] =  "ERROR 404: La página solicitada no existe.";
-			header('Location: /lista');
+			header('Location: /bienvenida');
 			break;
 	}
 } else {
