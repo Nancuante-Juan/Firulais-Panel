@@ -72,7 +72,7 @@ if (SEX::perm_es("rol_empl_editar", 'sector')){
 					<label for="rol_nombre">Nombre:</label>
 					<div class="h a_cen">
 						<img src="assets/icons/job.png" class="icon_sobreizq">
-						<input class="icon_debajizq w_full" id="rol_nombre" name="rol_nombre" type="text" value="<?= UTIL::corr($e_dat["rol_nombre"]) ?>" maxlength="62" <?= $_SESSION["usuario"]["usu_rol"]==$e_id?"":"autofocus" ?> required>
+						<input class="icon_debajizq w_full" id="rol_nombre" name="rol_nombre" type="text" value="<?= UTIL::corr($e_dat["rol_nombre"]) ?>" maxlength="62" <?= (($_SESSION["usuario"]["usu_rol"] == $e_id) && (!str_contains($prev_error,"ERROR")))?"":"autofocus" ?> required>
 					</div>
 				</div>
 				<div class="v w_full">
@@ -236,7 +236,7 @@ if (SEX::perm_es("rol_empl_editar", 'sector')){
 </div>
 
 
-<?php if ($_SESSION["usuario"]["usu_rol"] == $e_id): ?>
+<?php if (($_SESSION["usuario"]["usu_rol"] == $e_id) && (!str_contains($prev_error,"ERROR"))): ?>
 	<div class='popup mostrar' id='self_mod_popup'>
 		<div>
 			<h1>ACCIÓN PELIGROSA: Estás a punto de modificar tu propio rol</h1>
