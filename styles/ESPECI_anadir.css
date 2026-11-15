@@ -22,7 +22,7 @@ body {
 	display: flex;
 	flex-direction: column;
 	gap: var(--espacio_margen);
-	min-height: min-content;
+	height: min-content;
 	max-height: calc(100vh - var(--margen) * 3);
 	width :     calc(100vw - var(--margen_w) * 3);
 	max-width : 62rem;

@@ -2,7 +2,14 @@
 /* Components HTML por defecto modificados para que no sean tan feos */
 /*********************************************************************/
 
-* {	font-family: 'Prompt', sans-serif; color: var(--color_texto); user-select: none; -webkit-user-select: none; word-wrap: break-word; }
+* {
+	font-family: 'Prompt', sans-serif;
+	color: var(--color_texto);
+	user-select: none;
+	-webkit-user-select: none;
+	word-wrap: break-word;
+	scrollbar-color: var(--color_text1) #0000;
+}
 *::picker{ color: #fff; color-scheme: dark; }
 *::picker-icon{ color: #fff; color-scheme: dark; }
 
