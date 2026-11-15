@@ -8,7 +8,9 @@ include_once "core/walls.php";
 require_once "controllers/sectores_controller.php";
 
 if (!empty($_POST["fuck_hash_id"])){
-	$_SESSION["EDIT_SECT"] = $_SESSION["SECT_REFS"][$_POST["fuck_hash_id"]];
+	if (key_exists($_POST["fuck_hash_id"], $_SESSION["SECT_REFS"])){
+		$_SESSION["EDIT_SECT"] = $_SESSION["SECT_REFS"][$_POST["fuck_hash_id"]];
+	}
 }
 $e_id = empty($_SESSION["EDIT_SECT"])?-99:$_SESSION["EDIT_SECT"];
 $editando = $e_id > 0;

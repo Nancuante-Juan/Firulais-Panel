@@ -8,7 +8,9 @@ require_once "controllers/roles_controller.php";
 require_once "views/sector/VIST_sector.php";
 
 if (!empty($_POST["fuck_hash_id"])){
-	$_SESSION["EDIT_ROL"] = $_SESSION["ROL_REFS"][$_POST["fuck_hash_id"]];
+	if (key_exists($_POST["fuck_hash_id"], $_SESSION["ROL_REFS"])){
+		$_SESSION["EDIT_ROL"] = $_SESSION["ROL_REFS"][$_POST["fuck_hash_id"]];
+	}
 }
 $e_id = empty($_SESSION["EDIT_ROL"])?-99:$_SESSION["EDIT_ROL"];
 $editando = $e_id > 0;

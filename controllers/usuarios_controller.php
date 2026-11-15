@@ -197,9 +197,9 @@ class CONT_usu {
 		UTIL::revisar_int($_POST["usu_dni"],   "el DNI", [8]);
 		UTIL::revisar_int($_POST["usu_cuil"],  "el CUIL", [11]);
 		UTIL::revisar_int($_POST["usu_telef"], "el teléfono", [6,10,11,12,13,14], false);
+		if ($_SESSION["error"] != "") { return; }
 		$resul2 = MOD_usu::usuario_especifico($_POST["usu_nombre"]);
 		if (!empty($resul2)){ if ($resul2["usu_id"] != $e_id) { $_SESSION["error"] .= "ERROR: ya hay otro usuario con el mismo nombre.<br/>"; }}
-		
 		if ($_SESSION["error"] != "") { return; }
 		
 		$telefono = UTIL::corregir_tel($_POST["usu_telef"]);

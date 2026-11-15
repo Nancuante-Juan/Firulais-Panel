@@ -10,7 +10,9 @@ require_once "views/rol/VIST_rol.php";
 require_once "controllers/sesiones_controller.php";
 
 if (!empty($_POST["fuck_hash_id"])){
-	$_SESSION["EDIT_USU"] = $_SESSION["USU_REFS"][$_POST["fuck_hash_id"]];
+	if (key_exists($_POST["fuck_hash_id"], $_SESSION["USU_REFS"])){
+		$_SESSION["EDIT_USU"] = $_SESSION["USU_REFS"][$_POST["fuck_hash_id"]];
+	}
 }
 
 $e_id = empty($_SESSION["EDIT_USU"])?-99:$_SESSION["EDIT_USU"];

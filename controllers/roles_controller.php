@@ -89,6 +89,7 @@ class CONT_roles{
 		UTIL::revisar_enum($_POST["rol_gestion_tareas"], CONT_roles::$est_valores[$_SESSION["usuario"]["rol_empl_editar"]], "el control sobre las tareas");
 		UTIL::revisar_enum($_POST["rol_estadisticas"], CONT_roles::$est_valores[$_SESSION["usuario"]["rol_empl_editar"]], "el control sobre las estadisticas");
 
+		if ($_SESSION["error"] != "") { return; }
 		$resul2 = MOD_rol::rol_especifico($_POST["rol_nombre"]);
 		if (!empty($resul2)){ if ($resul2["rol_id"] != $e_id) { $_SESSION["error"] .= "ERROR: ya hay otro rol con el mismo nombre.<br/>"; }}
 		if ($_SESSION["error"] != "") { return; }
