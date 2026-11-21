@@ -84,7 +84,7 @@ if (SEX::perm_es("rol_empl_editar", 'sector')){
 					<div class="h a_cen">
 						<img src="assets/icons/room.png" class="icon_sobreizq">
 						<select class="icon_debajizq w_full" name="rol_sector" id="rol_sector" required>
-							<option value="" hidden>──Selecciona una opción──</option>
+							<option value="" hidden>── Selecciona una opción ──</option>
 							<?php
 								VIST_sector::listar_sectores_como_opciones(UTIL::corr($e_dat["rol_sector"]));
 							?>
@@ -109,7 +109,7 @@ if (SEX::perm_es("rol_empl_editar", 'sector')){
 				<div class="h a_cen">
 					<img src="assets/icons/people.png" class="icon_sobreizq">
 					<select class="icon_debajizq w_full" name="rol_ctrl_empleados" id="rol_ctrl_empleados" required>
-						<option value="" hidden>──Selecciona una opción──</option>
+						<option value="" hidden>── Selecciona una opción ──</option>
 						
 						<!-- el primer valor indica si puede editar y el segundo si puede contactar -->
 						<?php if (SEX::perm_es("rol_empl_editar", 'todos')): ?>
@@ -134,7 +134,7 @@ if (SEX::perm_es("rol_empl_editar", 'sector')){
 				<div class="h a_cen">
 					<img src="assets/icons/todo.png" class="icon_sobreizq">
 					<select class="icon_debajizq w_full" name="rol_gestion_tareas" id="rol_gestion_tareas" required>
-						<option value="" hidden>──Selecciona una opción──</option>
+						<option value="" hidden>── Selecciona una opción ──</option>
 						<?php if (SEX::perm_es("rol_empl_editar", 'todos')): ?>
 						<option value="todos" <?= $e_dat["rol_tare_editar"]=="todos"?"selected":"" ?>>
 							Puede ver y editar todas las tareas de todos los sectores
@@ -154,7 +154,7 @@ if (SEX::perm_es("rol_empl_editar", 'sector')){
 				<div class="h a_cen">
 					<img src="assets/icons/stats.png" class="icon_sobreizq">
 					<select class="icon_debajizq w_full" name="rol_estadisticas" id="rol_estadisticas" required>
-						<option value="" hidden>──Selecciona una opción──</option>
+						<option value="" hidden>── Selecciona una opción ──</option>
 						<?php if (SEX::perm_es("rol_empl_editar", 'todos')): ?>
 						<option value="todos" <?= $e_dat["rol_pase_editar"]=="todos"?"selected":"" ?>>
 							Puede ver y editar el desempeño de todos los empleados

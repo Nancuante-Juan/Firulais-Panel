@@ -1,3 +1,2 @@
 - Menu de Tareas
-- Añadir espacios entre las líneas porque Mamaní lo pidió
 - 

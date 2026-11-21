@@ -167,7 +167,7 @@ if (!SEX::ver_permiso_y_redigir("rol_empl_editar", intval($e_dat["rol_sector"]),
 							<div class="h a_cen">
 								<img src="assets/icons/room.png" class="icon_sobreizq">
 								<select class="icon_debajizq w_full" name="usu_sector" id="usu_sector" required>
-									<option value="" hidden>──Elige una opción──</option>
+									<option value="" hidden>── Elige una opción ──</option>
 									<?php 
 										VIST_sector::listar_sectores_como_opciones(UTIL::corr($e_dat["rol_sector"]));
 									?>
@@ -188,8 +188,8 @@ if (!SEX::ver_permiso_y_redigir("rol_empl_editar", intval($e_dat["rol_sector"]),
 							<div class="h a_cen">
 								<img src="assets/icons/job.png" class="icon_sobreizq">
 								<select class="icon_debajizq w_full" name="usu_rol" id="usu_rol" required>
-									<option value="" id="sinsector" hidden>──Elige un sector──</option>
-									<option value="" id="norolselected" hidden>──Sector sin roles──</option>
+									<option value="" id="sinsector" hidden>── Elige un sector ──</option>
+									<option value="" id="norolselected" hidden>── Sector sin roles ──</option>
 									<?php 
 										VIST_rol::listar_roles_como_opciones(UTIL::corr($e_dat["usu_rol"]));
 									?>
@@ -344,8 +344,6 @@ if (!SEX::ver_permiso_y_redigir("rol_empl_editar", intval($e_dat["rol_sector"]),
 			return;
 		}
 
-		if (components[campos.indexOf("usu_rol")].value === "") { return; }
-
 		var rol = [];
 		for (const elem of lista_roles){
 			if (elem["rol_id"] == components[campos.indexOf("usu_rol")].value){
@@ -353,8 +351,9 @@ if (!SEX::ver_permiso_y_redigir("rol_empl_editar", intval($e_dat["rol_sector"]),
 				break;
 			}
 		}
+		console.log(rol);
 		var perm_info = document.getElementById("perm_info");
-		perm_info.innerHTML = rol == []?"No hay un rol seleccionado":"El usuario podrá:<br/>";
+		perm_info.innerHTML = rol.length === 0 ?"No hay un rol seleccionado.":"El usuario podrá:<br/>";
 		if (rol == []){ return; }
 
 		var empl_editar   = rol["rol_empl_editar"];
