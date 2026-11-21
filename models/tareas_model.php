@@ -1,0 +1,76 @@
+<?php
+require_once $_SERVER['DOCUMENT_ROOT']."/frenos.php";
+
+require_once("core/DB.php");
+class MOD_tar {
+
+	public static function listar(int $sect): mixed {
+		DB::preparar("SELECT * FROM tareas t
+					JOIN usuarios u ON t.TAR_asignado = u.USU_id
+					WHERE TAR_sector = :sect
+					ORDER BY TAR_estado ASC, TAR_limite ASC;",
+					"listar_tareas");
+		DB::$com->bindParam(':sect', $sect);
+		DB::$com->execute();
+		return DB::$com->fetchAll();
+	}
+	public static function buscar(string $busqueda, string $operacion, int $sect): mixed {
+		DB::preparar("SELECT * FROM tareas t
+					JOIN usuarios u ON t.TAR_asignado = u.USU_id
+					WHERE ".$operacion." ILIKE (:buscar)
+					AND TAR_sector = :sect
+					ORDER BY TAR_estado ASC, TAR_limite ASC;",
+					"buscar_tareas_".$operacion);
+		DB::$com->bindParam(':sect', $sect);
+		DB::$com->bindParam(':buscar', $busqueda);
+		DB::$com->execute();
+		return DB::$com->fetchAll();
+	}
+	public static function tarea_especifica (int $id): void {
+		DB::preparar("SELECT * FROM tareas WHERE TAR_id = :id LIMIT 1;", "tarea_especifica");
+		DB::$com->bindParam(':id', $id);
+		DB::$com->execute();
+	}
+
+
+
+	public static function anadir(string $nomb, string $desc, int $asig, int $sect, string $limite, string $estado) : void{
+		DB::preparar("INSERT INTO tareas VALUES (DEFAULT, :nomb, :desc, :asig, :sect, :limite, :estado);", "anadir_tareas");
+		DB::$com->bindParam(':nomb',   $nomb);
+		DB::$com->bindParam(':desc',   $desc);
+		DB::$com->bindParam(':asig',   $asig);
+		DB::$com->bindParam(':sect',   $sect);
+		DB::$com->bindParam(':limite', $limite);
+		DB::$com->bindParam(':estado', $estado);
+		DB::$com->execute();
+	}
+
+
+
+	public static function modificar(int $id, string $nomb, string $contra, string $rol, string $nomb_comp, int $dni, int $cuil, int $tel, string $correo, string $entrada, string $salida): void {
+		DB::preparar("UPDATE tareas SET
+			TAR_nombre      = :nomb,
+			TAR_descripcion = :desc,
+			TAR_asignado    = :asig,
+			TAR_sector      = :sect,
+			TAR_limite      = :limite,
+			TAR_estado      = :estado
+			WHERE TAR_id = :id;", "modificar_tareas");
+		DB::$com->bindParam(':id',     $id);
+		DB::$com->bindParam(':nomb',   $nomb);
+		DB::$com->bindParam(':desc',   $contra);
+		DB::$com->bindParam(':asig',   $rol);
+		DB::$com->bindParam(':sect',   $nomb_comp);
+		DB::$com->bindParam(':limite', $dni);
+		DB::$com->bindParam(':estado', $cuil);
+		DB::$com->execute();
+	}
+
+
+
+	public static function borrar (int $id): void {
+		DB::preparar("DELETE FROM tareas WHERE TAR_id = :id;", "borrar_tarea");
+		DB::$com->bindParam(':id', $id);
+		DB::$com->execute();
+	}
+}

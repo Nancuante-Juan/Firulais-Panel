@@ -1,0 +1,176 @@
+<?php
+require_once $_SERVER['DOCUMENT_ROOT']."/frenos.php";
+
+require_once "models/tareas_model.php";
+require_once "core/utilidades.php";
+class CONT_tar{
+	public static array $estados_posibles = ['sin_iniciar', 'en_proceso', 'para_evaluacion', 'completo'];
+	public static array $tipos_de_busq = ['tar_nombre', 'tar_descripcion', 'usu_nombre_completo'];
+
+
+	private static function crearmodificar():void {
+		$_SESSION["error"] = "";
+		if (empty($_SESSION["EDIT_TAR"])) { $_SESSION["error"] .= "ERROR: no se selecciono una tarea que editar.<br/>"; return; }
+		
+		$editando = $_SESSION["EDIT_TAR"] != -99;
+		$e_id = $_SESSION["EDIT_TAR"];
+
+		if ($editando){
+			UTIL::revisar_int($e_id, "el ID de la tarea");
+			if ($_SESSION["error"] != "") { return; }
+			
+			$chk_exist = MOD_rol::rol_especifico_por_id($e_id);
+			if (empty($chk_exist)){ $_SESSION["error"] .= "ERROR: la tarea no existe.<br/>"; }
+		
+			SEX::ver_permiso_y_redigir("rol_tare_editar", intval($chk_exist["tar_sector"]));
+			if ($_SESSION["error"] != "") { return; }
+		}
+
+		
+		SEX::ver_permiso_y_redigir("rol_tare_editar", intval($_POST["tar_sector"]));
+		UTIL::revisar_string($_POST["tar_nombre"], "el nombre");
+		UTIL::revisar_string($_POST["tar_descripcion"], "la descripcion", false, 6000);
+		UTIL::revisar_int   ($_POST["tar_asignado"], "el compañero asignado");
+		UTIL::revisar_int   ($_POST["tar_sector"], "el sector");
+		UTIL::revisar_string($_POST["tar_limite"], "la fecha de finalización");
+		UTIL::revisar_enum  ($_POST["tar_estado"], CONT_tar::$estados_posibles, "el control sobre las tareas");
+
+		if (!key_exists($_POST["tar_asignado"],$_SESSION["USU_REFS"])){
+			 $_SESSION["error"] .= "ERROR: el usuario asignado no existe.<br/>";
+		}
+		if (!key_exists($_POST["tar_sector"],$_SESSION["SECT_REFS"])){
+			 $_SESSION["error"] .= "ERROR: el sector no existe.<br/>";
+		}
+		
+		if ($_SESSION["error"] != "") { return; }
+		
+		try {
+			if ($editando){
+				MOD_tar::modificar(
+					$e_id,
+					$_POST["tar_nombre"],
+					$_POST["tar_descripcion"],
+					$_SESSION["USU_REFS"][$_POST["tar_asignado"]],
+					$_SESSION["SECT_REFS"][$_POST["tar_sector"]],
+					$_POST["tar_limite"],
+					$_POST["tar_estado"]
+				);
+				$_SESSION["error"] = "Se ha modificado la tarea ".$_POST["tar_nombre"]." correctamente :D";
+			} else {
+				MOD_tar::anadir(
+					$_POST["tar_nombre"],
+					$_POST["tar_descripcion"],
+					$_SESSION["USU_REFS"][$_POST["tar_asignado"]],
+					$_SESSION["SECT_REFS"][$_POST["tar_sector"]],
+					$_POST["tar_limite"],
+					$_POST["tar_estado"]
+				);
+				$_SESSION["error"] = "Se ha creado la tarea ".$_POST["tar_nombre"]." correctamente :D";
+			}
+		} catch (Exception $e) {
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
+		}
+	}
+	public static function intentar_modificar_tarea():void{
+		CONT_tar::crearmodificar();
+		if ($_SESSION["EDIT_TAR"] == -99) {
+			header('Location:/tareas');
+		} elseif (!str_contains($_SESSION["error"], "ERROR")) {
+			header('Location:/modificar_tarea');
+		} else {
+			header('Location:/tareas');
+		}
+	}
+
+
+
+	private static function borrar():void {
+		$_SESSION["error"] = "";
+
+		if (empty($_SESSION["EDIT_TAR"])) { $_SESSION["error"] .= "ERROR: no se selecciono una tarea que borrar.<br/>"; return; }
+		if ($_SESSION["EDIT_TAR"] == -99) { $_SESSION["error"] .= "ERROR: no se selecciono una tarea que borrar.<br/>"; return; }
+		$e_id = $_SESSION["EDIT_TAR"];
+		
+		UTIL::revisar_int($e_id, "el ID de la tarea");
+		if ($_SESSION["error"] != "") { return; }
+		
+		$chk_exist = MOD_rol::rol_especifico_por_id($e_id);
+		if (empty($chk_exist)){ $_SESSION["error"] .= "ERROR: la tarea no existe. <br/>"; }
+		if ($_SESSION["error"] != "") { return; }
+		SEX::ver_permiso_y_redigir("rol_tare_editar", intval($chk_exist["tar_sector"]));
+		if ($_SESSION["error"] != "") { return; }
+		
+		try {
+			MOD_tar::borrar( $e_id );
+			$_SESSION["error"] = "Se ha eliminado la tarea ".$chk_exist["tar_nombre"]." :C";
+		} catch (Exception $e) {
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
+		}
+	}
+	public static function intentar_borrar_tarea():void {
+		CONT_tar::borrar();
+		header('Location: /tareas');
+	}
+
+
+
+	
+	public static function listar(int $sect): array {
+		try {
+			$list = MOD_tar::listar($sect);
+			if (empty($list)){
+				$list = [];
+			}
+			return $list;
+		} catch (Exception $e) {
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
+			return [];
+		}
+	}
+
+
+
+	public static function listar_en_lista(int $sector): array{
+		try {
+			$b = "";
+			if (isset($_GET["b"])){
+				if (!empty($_GET["b"])){
+					if (UTIL::revisar_string($_GET["b"],"la busqueda")){
+						$b = $_GET["b"];
+					}
+				}
+			}
+			$t = "tar_nombre";
+			if (isset($_GET["t"])){
+				if (!empty($_GET["t"])){
+					if (UTIL::revisar_enum($_GET["t"], CONT_tar::$tipos_de_busq, "el tipo de busqueda")){
+						$t = $_GET["t"];
+					}
+				}
+			}
+			$lista = [];
+			if ($b == ""){
+				$lista = MOD_tar::listar($sector);
+			} else {
+				$lista = MOD_tar::buscar('%'.$b.'%', $t, $sector);
+			}
+			return $lista;
+		} catch (Exception $e) {
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
+			return [];
+		}
+	}
+
+
+
+	public static function tarea_especifica(int $r_id):array{
+		try {
+			$resul = MOD_tar::tarea_especifica($r_id);
+			if (empty($resul)) { return []; }
+			return $resul;
+		} catch (Exception $e) {
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
+			return [];
+		}
+	}
+}

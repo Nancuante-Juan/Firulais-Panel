@@ -99,7 +99,7 @@ select:open { outline: none; }
 	border: none;
 	background-color: var(--color_fond2);
 	top: calc(anchor(bottom) + 0.2rem);
-	left: anchor(0);
+	left: anchor(left);
 	padding: 0;
 	outline: solid var(--color_texto) 0.01rem;
 }
@@ -108,9 +108,9 @@ option {
 	outline: none;
 }
 option:hover:not([disabled]){ background-color: var(--color_eleme); }
-option:focus{ background-color: var(--color_eleme); }
+option:focus-visible{ background-color: var(--color_eleme); }
 option:disabled { opacity: 0.4; }
-option::checkmark { content: ""; }
+option::checkmark { content: " "; }
 
 
 

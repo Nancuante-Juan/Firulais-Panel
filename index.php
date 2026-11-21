@@ -1,10 +1,11 @@
 <?php
 $URI = explode("?", $_SERVER['REQUEST_URI'])[0];
+session_start();
 if ($URI == "/php"){
+	var_dump($_SESSION);
 	phpinfo(); #NOTA: Borrar antes de mandar al profe
 	return;
 }
-session_start();
 require_once "core/DB.php";
 require_once "controllers/sesiones_controller.php";
 DB::establish_connection();
@@ -28,6 +29,8 @@ if (SEX::verificar_login()){
 			require "views/rol/crear_rol.php"; break;
 		case '/anadir_sector':
 			require "views/sector/crear_sector.php"; break;
+		case '/tarea_esp':
+			require "views/tareas/expand_tarea.php"; break;
 
 		################
 		### PROCESOS ###

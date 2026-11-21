@@ -134,6 +134,7 @@ class CONT_roles{
 		if (empty($resul)){ $_SESSION["error"] .= "ERROR: el rol no existe. <br/>"; }
 		if ($_SESSION["error"] != "") { return; }
 		SEX::ver_permiso_y_redigir("rol_empl_editar", intval($resul["rol_sector"]));
+		if ($_SESSION["error"] != "") { return; }
 
 		require_once "models/usuarios_model.php";
 		$resul2 = MOD_usu::usuarios_con_rol($e_id);

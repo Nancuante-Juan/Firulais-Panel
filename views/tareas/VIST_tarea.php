@@ -29,12 +29,15 @@ class VIST_tarea{
 	public static function tarea_item(array $elem): void{
 		echo "
 		<div class='item'>
-			<select>
-				<option value='sin_iniciar'>Sin iniciar</option>
-				<option value='en_proceso'>En proceso...</option>
-				<option value='para_evaluacion'>Para evaluación</option>
-				<option value='completo'>Completo</option>
-			</select>
+			<form class='h grupo'>
+				<select>
+					<option value='sin_iniciar'>Sin iniciar</option>
+					<option value='en_proceso'>En proceso...</option>
+					<option value='para_evaluacion'>Para evaluación</option>
+					<option value='completo'>Completo</option>
+				</select>
+				<button type='submit' class='secundario'><img src='assets/icons/accept.png'></button>
+			</form>
 			<div class='vtext'>
 				<div>".$elem["tar_nombre"]."</div>
 				<div class='texto_peque color_min'>".$elem["tar_descripcion"]."</div>
@@ -43,7 +46,9 @@ class VIST_tarea{
 				<div class='texto_peque color_min'>".$elem["tar_asignado"]."</div>
 				<div class='texto_peque color_min'>".$elem["tar_limite"]."</div>
 			</div>
-			<button type='submit'><img src='assets/icons/edit.png'></button>
+			<form>
+			<button type='submit'><img src='assets/icons/expand.png'></button>
+			</form>
 		</div>";
 	}
 }

@@ -67,7 +67,7 @@ require_once "views/tareas/VIST_tarea.php";
 			<div class="v gap_partes">
 				<div class="h a_cen">
 					<h2 class="w_full">Regresa al trabajo</h2>
-					<a><img src="assets/icons/right.png">Ver todas las tareas</a>
+					<a href="/tareas"><img src="assets/icons/right.png">Ver todas las tareas</a>
 				</div>
 				<div class="lista">
 					<?php

@@ -5,19 +5,20 @@ DROP TABLE roles;
 DROP TABLE sectores;
 DROP TYPE ALCANCE;
 
+-- ENUMS
+CREATE TYPE ALCANCE AS ENUM ('no', 'sector', 'todos');
+CREATE TYPE ESTADO  AS ENUM ('sin_iniciar', 'en_proceso', 'para_evaluacion', 'completo');
+
 -- INIT
 CREATE TABLE sectores (
 	SECT_id      INT PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-	SECT_nombre  VARCHAR(63) NOT NULL,
+	SECT_nombre  VARCHAR(63) NOT NULL UNIQUE,
 	SECT_ubicac  VARCHAR(63)
 );
 
--- permisos de contacto
-CREATE TYPE ALCANCE AS ENUM ('no', 'sector', 'todos');
-
 CREATE TABLE roles (
 	ROL_id      INT PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-	ROL_nombre  VARCHAR(63) NOT NULL,
+	ROL_nombre  VARCHAR(63) NOT NULL UNIQUE,
 	ROL_sector  INT NOT NULL REFERENCES sectores ON DELETE RESTRICT,
 	ROL_empl_editar   ALCANCE,
 	ROL_empl_contacto ALCANCE,
@@ -27,7 +28,7 @@ CREATE TABLE roles (
 
 CREATE TABLE usuarios (
 	USU_id      BIGINT PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-	USU_nombre  VARCHAR(63) NOT NULL,
+	USU_nombre  VARCHAR(63) NOT NULL UNIQUE,
 	USU_contra  VARCHAR(63) NOT NULL,
 	USU_rol     INT NOT NULL REFERENCES roles ON DELETE RESTRICT,
 	USU_nombre_completo VARCHAR(63) NOT NULL,
@@ -44,6 +45,16 @@ CREATE TABLE sesiones (
 	SES_client VARCHAR(129) NOT NULL,
 	SES_expira TIMESTAMP DEFAULT current_timestamp + '1 hour' NOT NULL,
 	SES_usuari BIGINT NOT NULL REFERENCES usuarios ON DELETE CASCADE
+);
+
+CREATE TABLE tareas (
+	TAR_id          BIGINT PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+	TAR_nombre      VARCHAR(63) NOT NULL,
+	TAR_descripcion TEXT,
+	TAR_asignado    BIGINT REFERENCES usuarios ON DELETE SET NULL,
+	TAR_sector      INT REFERENCES sectores ON DELETE RESTRICT,
+	TAR_limite      TIMESTAMP NOT NULL,
+	TAR_estado      ESTADO
 );
 
 INSERT INTO sectores VALUES (

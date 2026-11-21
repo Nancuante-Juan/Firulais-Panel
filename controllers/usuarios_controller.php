@@ -97,6 +97,19 @@ class CONT_usu {
 
 
 
+	public static function listar_solo_sector(int $sect): array{
+		try {
+			$list = MOD_usu::listar_solo_sector($sect);
+			if (empty($list)){
+				$list = [];
+			}
+			return $list;
+		} catch (Exception $e) {
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
+			return [];
+		}
+	}
+
 	public static function listar_por_sector_en_lista(): array{
 		try {
 			$b = "";

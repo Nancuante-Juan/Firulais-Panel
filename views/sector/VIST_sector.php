@@ -1,6 +1,7 @@
 <?php
 require_once $_SERVER['DOCUMENT_ROOT']."/frenos.php";
 require_once "controllers/sesiones_controller.php";
+require_once "controllers/sectores_controller.php";
 
 class VIST_sector{
 
@@ -10,6 +11,20 @@ class VIST_sector{
 			if(!SEX::ver_permiso("rol_empl_editar", $elem["sect_id"])){ continue; }
 			echo "<option value='".$elem["sect_id"]."' ".((string)$elem["sect_id"] == $selected ? "selected":"").">".$elem["sect_nombre"]."</option>";
 			# Si por alguna razón se encuentra con esto y piensa que esta mal exponer el id del sector al cliente... que sepa que la unica razón por la que esto no se corrijió fue por carencia de tiempo, no porque no lo supieramos.
+		}
+	}
+
+	public static function listar_sectores_como_opciones_bien_hecho(string $selected = ""): void{
+		$_SESSION["SECT_REFS"] = [0 => "",];
+		
+		$lista = CONT_sect::listar();
+		foreach ($lista as $elem){
+			if(!SEX::ver_permiso("rol_empl_editar", $elem["sect_id"])){ continue; }
+
+			$rid = UTIL::unrid($_SESSION["SECT_REFS"]); # random id
+			$_SESSION["SECT_REFS"][$rid] = $elem["sect_id"];
+			
+			echo "<option value='".$rid."' ".((string)$elem["sect_id"] == $selected ? "selected":"").">".$elem["sect_nombre"]."</option>";
 		}
 	}
 

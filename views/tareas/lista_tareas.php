@@ -2,7 +2,21 @@
 require_once $_SERVER['DOCUMENT_ROOT']."/frenos.php";
 
 require_once "core/utilidades.php";
+require_once "controllers/sesiones_controller.php";
 require_once "views/tareas/VIST_tarea.php";
+require_once "views/usuarios/VIST_usu.php";
+require_once "views/sector/VIST_sector.php";
+
+if (empty($_SESSION["EDIT_SECT"])){
+	$_SESSION["EDIT_SECT"] = $_SESSION["usuario"]["rol_sector"];
+}
+
+if (!empty($_POST["ver_sector"])){
+	if(key_exists($_POST["ver_sector"], $_SESSION["SECT_REFS"])){
+		$_SESSION["EDIT_SECT"] = $_SESSION["SECT_REFS"][$_POST["ver_sector"]];
+	}
+}
+
 ?>
 <!DOCTYPE html>
 <html>
@@ -40,7 +54,9 @@ require_once "views/tareas/VIST_tarea.php";
 				<input type="text" id="b" name="b" placeholder="Buscar..." value="<?= UTIL::corr($_GET["b"]) ?>" autofocus onFocus="this.select()">
 				<a class="borrar_btn" href="/lista" title="Borrar búsqueda"><img src="assets/icons/backspace.png" alt="Borrar"></a>
 				<select class="autohide" id="t" name="t">
-					<option value="" <?= $_GET["t"]=="" ? "selected":""?>>Buscar por tareas</option>
+					<option value="tar_nombre" <?= $_GET["t"]=="tar_nombre" ? "selected":""?>>Buscar por nombre</option>
+					<option value="tar_descripcion" <?= $_GET["t"]=="tar_descripcion" ? "selected":""?>>Buscar por descripción</option>
+					<option value="usu_nombre_completo" <?= $_GET["t"]=="usu_nombre_completo" ? "selected":""?>>Buscar por c. asignado</option>
 				</select>
 			</form>
 			<script>
@@ -54,7 +70,7 @@ require_once "views/tareas/VIST_tarea.php";
 				function escribio() { deberia_redigir = false; }
 				function cambio_tipo() {
 					if (deberia_redigir){
-						window.location.href = "/lista?b="+b.value+"&t="+t.value;
+						window.location.href = "/tareas?b="+b.value+"&t="+t.value;
 					}
 				}
 				
@@ -64,24 +80,40 @@ require_once "views/tareas/VIST_tarea.php";
 		</div>
 		<div class="view">
 			<div class="content">
-				<h1 class="w_full">Tareas</h1>
+				<div class="h a_cen">
+					<h1 class="w_full">Tareas</h1>
+					<?php if(SEX::perm_es("rol_tare_editar", "todos")): ?>
+					<form action="/tareas" method="post">
+						<select onchange="this.form.submit()" name="ver_sector" id="ver_sector">
+							<?php 
+								$sector = $_SESSION["usuario"]["rol_sector"];
+								if (!empty($_SESSION["EDIT_SECT"])){
+									$sector = $_SESSION["EDIT_SECT"];
+								}
+								VIST_sector::listar_sectores_como_opciones_bien_hecho($sector); 
+							?>
+						</select>
+					</form>
+					<?php endif; ?>
+				</div>
 
 				<form action="anadir_tarea" method="post" class="tarea_rapida">
 					<div class="v nombres">
-						<input type="text" placeholder="Título...">
+						<input type="text" placeholder="Título..." name="tar_nombre" id="tar_nombre">
 						<textarea name="tar_descripcion" id="tar_descripcion" placeholder="Descripción..." rows="3"></textarea>
 					</div>
 					<div class="tools">
-						<input type="date">
-						<select>
-							<option value="">──Compañero──</option>
+						<input type="datetime-local" name="tar_limite" id="tar_limite">
+						<select name="tar_asignado" id="tar_asignado">
+							<option value="" hidden>── Asignar a ──</option>
+							<?php VIST_usu::listar_como_opciones_para_tareas( $_SESSION["EDIT_SECT"] ) ?>
 						</select>
 						<div class="w_full"></div>
 						<button class="primario"><img src="assets/icons/down.png"> Añadir</button>
 					</div>
 				</form>
-
-
+				
+				
 				<div class="lista">
 					<?php
 						VIST_tarea::tarea_item([

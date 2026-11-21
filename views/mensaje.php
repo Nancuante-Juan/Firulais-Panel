@@ -2,14 +2,14 @@
 require_once $_SERVER['DOCUMENT_ROOT']."/frenos.php";
 
 
-	if(empty($_SESSION["error"])){
-		return;
-	}
+if(empty($_SESSION["error"])){
+	return;
+}
 
-	$color = "";
-	if (str_contains($_SESSION["error"], "ERROR"))  {
-		$color = " error";
-	}
+$color = "";
+if (str_contains($_SESSION["error"], "ERROR"))  {
+	$color = " error";
+}
 ?>
 
 <div class="mensaje <?= $color ?>">
@@ -17,4 +17,4 @@ require_once $_SERVER['DOCUMENT_ROOT']."/frenos.php";
 </div>
 
 <?php 	
-	$_SESSION["error"] =  "";
+	$_SESSION["error"] = "";

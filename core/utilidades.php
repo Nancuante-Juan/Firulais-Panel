@@ -122,4 +122,14 @@ class UTIL {
 		$t = str_replace(UTIL::$prohibido,"",$text);
 		return htmlspecialchars($t);
 	}
+
+
+
+	public static function unrid(array $array):int{ # ID irrepetible
+		$id = rand();
+		while (key_exists($id, $array)){
+			$id = rand();
+		}
+		return $id;
+	}
 }
