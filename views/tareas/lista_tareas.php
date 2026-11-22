@@ -119,11 +119,9 @@ $_SESSION["EDIT_TAR"] = -99;
 				<?php endif; ?>
 				
 				
-				<div class="lista">
-					<?php
-						VIST_tarea::listar();
-					?>
-				</div>
+				<?php
+					VIST_tarea::listar();
+				?>
 			</div>
 		</div>
 	</div>

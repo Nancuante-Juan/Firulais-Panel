@@ -29,8 +29,10 @@ if (SEX::verificar_login()){
 			require "views/rol/crear_rol.php"; break;
 		case '/anadir_sector':
 			require "views/sector/crear_sector.php"; break;
-		case '/tarea_esp':
-			require "views/tareas/expand_tarea.php"; break;
+		case '/ver_tarea':
+			require "views/tareas/ver_tarea.php"; break;
+		case '/editar_tarea':
+			require "views/tareas/editar_tarea.php"; break;
 
 		################
 		### PROCESOS ###
@@ -78,6 +80,10 @@ if (SEX::verificar_login()){
 		case '/TRY_anadir_tarea':
 			require_once "controllers/tareas_controller.php";
 			CONT_tar::intentar_crear_modificar_tarea();
+			break;
+		case '/TRY_modestado_tarea':
+			require_once "controllers/tareas_controller.php";
+			CONT_tar::intentar_modificar_estado_tarea();
 			break;
 		default:
 			http_response_code(404);

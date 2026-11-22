@@ -26,10 +26,11 @@ class MOD_tar {
 		DB::$com->execute();
 		return DB::$com->fetchAll();
 	}
-	public static function tarea_especifica (int $id): void {
+	public static function tarea_especifica (int $id): array {
 		DB::preparar("SELECT * FROM tareas WHERE TAR_id = :id LIMIT 1;", "tarea_especifica");
 		DB::$com->bindParam(':id', $id);
 		DB::$com->execute();
+		return DB::$com->fetch();
 	}
 
 
@@ -49,7 +50,7 @@ class MOD_tar {
 
 
 
-	public static function modificar(int $id, string $nomb, string $contra, string $rol, string $nomb_comp, int $dni, int $cuil, int $tel, string $correo, string $entrada, string $salida): void {
+	public static function modificar(int $id, string $nomb, string $desc, int $asig, int $sect, string $limite, string $estado): void {
 		DB::preparar("UPDATE tareas SET
 			TAR_nombre      = :nomb,
 			TAR_descripcion = :desc,
@@ -60,11 +61,22 @@ class MOD_tar {
 			WHERE TAR_id = :id;", "modificar_tareas");
 		DB::$com->bindParam(':id',     $id);
 		DB::$com->bindParam(':nomb',   $nomb);
-		DB::$com->bindParam(':desc',   $contra);
-		DB::$com->bindParam(':asig',   $rol);
-		DB::$com->bindParam(':sect',   $nomb_comp);
-		DB::$com->bindParam(':limite', $dni);
-		DB::$com->bindParam(':estado', $cuil);
+		DB::$com->bindParam(':desc',   $desc);
+		DB::$com->bindParam(':asig',   $asig);
+		DB::$com->bindParam(':sect',   $sect);
+		DB::$com->bindParam(':limite', $limite);
+		DB::$com->bindParam(':estado', $estado);
+		DB::$com->execute();
+	}
+
+
+
+	public static function modificar_estado(int $id, string $estado): void {
+		DB::preparar("UPDATE tareas SET
+			TAR_estado      = :estado
+			WHERE TAR_id = :id;", "modificar_tareas");
+		DB::$com->bindParam(':id',     $id);
+		DB::$com->bindParam(':estado', $estado);
 		DB::$com->execute();
 	}
 

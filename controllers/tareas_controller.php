@@ -90,6 +90,34 @@ class CONT_tar{
 
 
 
+	private static function modificar_estado_tarea():void{
+		$_SESSION["error"] = "";
+
+		
+		$e_id = $_SESSION["TAR_REFS"][$_POST["fuck_hash_id"]];
+		UTIL::revisar_int($e_id, "el ID de la tarea");
+		UTIL::revisar_enum($_POST["tar_estado"], CONT_tar::$estados_posibles, "el estado");
+		if ($_SESSION["error"] != "") { return; }
+
+		
+		$chk_exist = MOD_tar::tarea_especifica($e_id);
+		if (empty($chk_exist)){ $_SESSION["error"] .= "ERROR: la tarea no existe.<br/>"; return; }
+
+		
+		if (!SEX::perm_es("rol_tare_editar", "todos")){
+			if ($_SESSION["usuario"]["rol_sector"] == $chk_exist["tar_sector"]){
+				$_SESSION["error"] .= "ERROR: no tienes acceso a esta tarea.<br/>"; return;
+			}
+		}
+
+		MOD_tar::modificar_estado($e_id, $_POST["tar_estado"]);
+	}
+	public static function intentar_modificar_estado_tarea():void{
+		CONT_tar::modificar_estado_tarea();
+		header('Location:/tareas');
+	}
+
+
 	private static function borrar():void {
 		$_SESSION["error"] = "";
 

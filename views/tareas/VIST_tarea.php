@@ -11,6 +11,7 @@ class VIST_tarea{
 	];
 
 	public static function listar():void{
+		$_SESSION["TAR_REFS"] = [0 => 0,];
 		$lista = CONT_tar::listar_en_lista($_SESSION["EDIT_SECT"]);
 		if ($lista == []){
 			echo "<div class='noresultados tar'><img src='assets/placeholder.jpg'>No hay tareas por hacer</div>";
@@ -30,13 +31,15 @@ class VIST_tarea{
 				$prev_estado = $elem["tar_estado"];
 			}
 			
-			VIST_tarea::tarea_item($elem);
+			$rid = UTIL::unrid($_SESSION["TAR_REFS"]); # random id
+			$_SESSION["TAR_REFS"][$rid] = $elem["tar_id"];
+			VIST_tarea::tarea_item($elem,$rid);
 		}
 		
 		echo "</div></div>";
 	}
 
-	public static function tarea_item(array $elem): void{
+	public static function tarea_item(array $elem, int $rid): void{
 		echo "
 		<div class='item'>
 			<div class='vtext'>
@@ -47,16 +50,18 @@ class VIST_tarea{
 				<div class='texto_peque color_min'>".(empty($elem["usu_nombre_completo"])?"Sin asignar":$elem["usu_nombre_completo"])."</div>
 				<div class='texto_peque color_min'>".UTIL::fecha_hora($elem["tar_limite"])."</div>
 			</div>
-			<form class='h grupo'>
-				<select onchange='this.form.submit()'>
-					<option value='sin_iniciar'>Sin iniciar</option>
-					<option value='en_proceso'>En proceso...</option>
-					<option value='para_evaluacion'>Para evaluación</option>
-					<option value='completo'>Completo</option>
+			<form action='TRY_modestado_tarea' method='post'>
+				<input type='text' value='".$rid."' class='fuckthisshit' name='fuck_hash_id' id='fuck_hash_id'>
+				<select onchange='this.form.submit()' name='tar_estado' id ='tar_estado'>
+					<option value='sin_iniciar' ".     ($elem["tar_estado"]=='sin_iniciar'?"selected":"")     .">Sin iniciar</option>
+					<option value='en_proceso' ".      ($elem["tar_estado"]=='en_proceso'?"selected":"")      .">En proceso...</option>
+					<option value='para_evaluacion' ". ($elem["tar_estado"]=='para_evaluacion'?"selected":"") .">Para evaluación</option>
+					<option value='completo' ".        ($elem["tar_estado"]=='completo'?"selected":"")        .">Completo</option>
 				</select>
 			</form>
-			<form>
-			<button type='submit'><img src='assets/icons/expand.png'></button>
+			<form action='ver_tarea' method='post'>
+				<input type='text' value='".$rid."' class='fuckthisshit' name='fuck_hash_id' id='fuck_hash_id'>
+				<button type='submit'><img src='assets/icons/expand.png'></button>
 			</form>
 		</div>";
 	}
