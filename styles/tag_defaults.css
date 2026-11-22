@@ -93,7 +93,7 @@ input > img, select > img, button > img, a > img {
 
 
 select, ::picker(select) { appearance: base-select; }
-select:open { outline: none; }
+select:open { outline: none; opacity: 1 !important; }
 ::picker(select){
 	border-radius: var(--redondo_normal);
 	border: none;

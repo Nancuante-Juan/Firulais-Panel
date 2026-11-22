@@ -43,7 +43,7 @@ body {
 }
 
 .pantalla.p_tarea{
-	max-width : 60rem;
+	max-width : 55rem;
 }
 
 .cerrar_btn{
@@ -91,7 +91,7 @@ body {
 }
 
 .p_tarea > * > h1 { user-select: text !important; -webkit-user-select: text !important; }
-.lat_izq{ max-width: calc(70% - var(--espacio_margen)); width: 100%; margin-block: -0.4rem; }
+.lat_izq{ max-width: calc(100% - 14rem var(--espacio_margen)); width: 100%; margin-block: -0.4rem; }
 .seccion.desc{ width: 100%; max-height: calc(100vh - var(--margen) * 4 - 2.8rem); overflow-y: auto; overflow-x: hidden; padding-block: 0.4rem; user-select: text; -webkit-user-select: text; }
 .seccion.desc>*{ margin-bottom: 0.8rem;  user-select: text !important; -webkit-user-select: text !important; }
-.seccion.info{ max-width: calc(30%); width: 100%; }
+.seccion.info{ max-width: 14rem; width: 100%; }

@@ -54,7 +54,7 @@ if ($e_dat == []){ $_SESSION["error"] .= "ERROR: la tarea no existe.<br/>"; head
 			<div class="v w_full">
 				<label for="tar_estado">Estado:</label>
 				<form action='TRY_modestado_tarea' method='post' class="h a_cen w_full">
-					<img src="assets/placeholder.jpg" class="icon_sobreizq">
+					<img src="assets/icons/todo.png" class="icon_sobreizq">
 					<select onchange='this.form.submit()' name='tar_estado' id ='tar_estado' class="icon_debajizq w_full">
 						<option value='sin_iniciar'     <?= $e_dat["tar_estado"]=='sin_iniciar'?"selected":""     ?> >Sin iniciar</option>
 						<option value='en_proceso'      <?= $e_dat["tar_estado"]=='en_proceso'?"selected":""      ?> >En proceso...</option>

@@ -103,8 +103,8 @@ $_SESSION["EDIT_TAR"] = -99;
 				<?php if(!SEX::perm_es("rol_tare_editar", "no")): ?>
 				<form action="TRY_anadir_tarea" method="post" class="tarea_rapida">
 					<div class="v nombres">
-						<input type="text" placeholder="Título..." name="tar_nombre" id="tar_nombre" required>
-						<textarea name="tar_descripcion" id="tar_descripcion" placeholder="Descripción..." rows="3"></textarea>
+						<input type="text" placeholder="Título..." name="tar_nombre" id="tar_nombre" required maxlength="62">
+						<textarea name="tar_descripcion" id="tar_descripcion" placeholder="Descripción..." rows="3" maxlength="5999"></textarea>
 					</div>
 					<div class="tools">
 						<input type="datetime-local" name="tar_limite" id="tar_limite" required>
