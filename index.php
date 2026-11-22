@@ -2,7 +2,11 @@
 $URI = explode("?", $_SERVER['REQUEST_URI'])[0];
 session_start();
 if ($URI == "/php"){
-	var_dump($_SESSION);
+	foreach($_SESSION as $key => $value){
+		echo "<b>$key: </b>";
+		var_dump($_SESSION[$key]);
+		echo "<br/>";
+	}
 	phpinfo(); #NOTA: Borrar antes de mandar al profe
 	return;
 }

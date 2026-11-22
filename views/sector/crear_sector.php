@@ -48,7 +48,7 @@ if ($editando){
 <body>
 <div class="filtro">
 <form action="<?= $result_url ?>" method="post" class="pantalla p_sector" autocomplete="off">
-	<div class="h a_cen" style="gap:1.6rem;">
+	<div class="h j_beetw a_cen" style="gap:1.6rem;">
 		<h1 class="w_full"><?= $editando ? "Modificar" : "Añadir"?> sector</h1>
 		<?= $editando ? "<button type='button' class='cerrar_btn' id='dlt_popup_show'><img src='assets/icons/delete.png' alt='Eliminar'></button>" : ""?>
 		<a href="/lista_roles" class="cerrar_btn"><img src="assets/icons/close.png" alt="X Cerrar"></a>

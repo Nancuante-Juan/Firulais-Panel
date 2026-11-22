@@ -2,6 +2,13 @@
 require_once $_SERVER['DOCUMENT_ROOT']."/frenos.php";
 
 include_once("core/walls.php");
+
+foreach($_SESSION as $key => $value){
+	if($key == "error"){ continue; }
+	if($key == "temp_LOGnombre"){ continue; }
+	unset($_SESSION[$key]);
+}
+
 ?>
 
 <!DOCTYPE html>

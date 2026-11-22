@@ -5,6 +5,9 @@ include_once "core/walls.php";
 require_once "controllers/sesiones_controller.php";
 require_once "controllers/tareas_controller.php";
 
+$prev_error = $_SESSION["error"];
+$_SESSION["error"] = "";
+
 if (empty($_POST["fuck_hash_id"])){
 	$_SESSION["error"] .= "ERROR: la tarea no existe.<br/>"; header('Location: /tareas'); return;
 }
@@ -14,13 +17,17 @@ if (!key_exists($_POST["fuck_hash_id"], $_SESSION["TAR_REFS"])){
 $_SESSION["EDIT_TAR"] = $_SESSION["TAR_REFS"][$_POST["fuck_hash_id"]];
 $rid = $_POST["fuck_hash_id"];
 $e_id = $_SESSION["EDIT_TAR"];
-
-$prev_error = $_SESSION["error"];
-$_SESSION["error"] = "";
 UTIL::revisar_int($e_id, "el ID del rol");
 if ($_SESSION["error"] != ""){ header('Location: /tareas'); return; }
 $e_dat = CONT_tar::tarea_compleja_especifica($e_id);
 if ($e_dat == []){ $_SESSION["error"] .= "ERROR: la tarea no existe.<br/>"; header('Location: /tareas'); return; }
+
+if (!SEX::perm_es("rol_tare_editar", "todos")){
+	if ($_SESSION["usuario"]["rol_sector"] == $e_dat["tar_sector"]){
+		$_SESSION["error"] .= "ERROR: no tienes acceso a esta tarea.<br/>"; header('Location: /tareas'); return;
+	}
+}
+
 ?>
 <!DOCTYPE html>
 <html>

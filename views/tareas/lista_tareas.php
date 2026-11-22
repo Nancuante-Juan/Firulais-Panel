@@ -116,6 +116,43 @@ $_SESSION["EDIT_TAR"] = -99;
 						<button class="primario"><img src="assets/icons/down.png"> Añadir</button>
 					</div>
 				</form>
+				
+				<script type="module">
+				import * as almac from "./scripts/almacenamiento.js";
+				import * as util from "./scripts/utilidades.js";
+				
+				const campos = ["tar_nombre", "tar_descripcion", "tar_limite" ];
+				var components = [];
+				
+				function resetear(){
+					for(const elem of campos){
+						almac.borrar_datos(elem + "-99");
+					}
+				}
+				if (<?= json_encode(str_contains($_SESSION["error"], "correctamente")) ?>){ resetear(); }
+				
+				for(const elem of campos){
+					var comp = document.getElementById(elem);
+					components.push(comp);
+					comp.value = util.corr(almac.obtener_datos(elem + "-99", comp.value));
+					comp.addEventListener("input",guardar);
+				}
+				
+				function guardar(){
+					var i = 0;
+					for(const elem of components){
+						almac.guardar_datos(campos[i] + "-99", elem.value);
+						i++;
+					}
+				}
+
+				var desc = document.getElementById("tar_descripcion");
+				desc.addEventListener("input",alargar);
+				function alargar(){
+					desc.style.height = desc.scrollHeight + "px";
+				}
+				alargar();
+				</script>
 				<?php endif; ?>
 				
 				
@@ -126,37 +163,6 @@ $_SESSION["EDIT_TAR"] = -99;
 		</div>
 	</div>
 </div>
-
-
-<script type="module">
-import * as almac from "./scripts/almacenamiento.js";
-import * as util from "./scripts/utilidades.js";
-
-const campos = ["tar_nombre", "tar_descripcion", "tar_limite" ];
-var components = [];
-
-function resetear(){
-	for(const elem of campos){
-		almac.borrar_datos(elem + "-99");
-	}
-}
-if (<?= json_encode(str_contains($_SESSION["error"], "correctamente")) ?>){ resetear(); }
-
-for(const elem of campos){
-	var comp = document.getElementById(elem);
-	components.push(comp);
-	comp.value = util.corr(almac.obtener_datos(elem + "-99", comp.value));
-	comp.addEventListener("input",guardar);
-}
-
-function guardar(){
-	var i = 0;
-	for(const elem of components){
-		almac.guardar_datos(campos[i] + "-99", elem.value);
-		i++;
-	}
-}
-</script>
 
 <div class="username">
 	<?= $_SESSION["usuario"]["usu_nombre_completo"] ?>
