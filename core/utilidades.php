@@ -115,6 +115,10 @@ class UTIL {
 		return date_format(date_create($text),'H:i');
 	}
 
+	public static function fecha_hora(string $text): string{
+		return date_format(date_create($text),'j/n/y H:i');
+	}
+
 
 
 	public static function corr(mixed $text): string{

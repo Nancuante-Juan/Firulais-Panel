@@ -6,7 +6,7 @@ class MOD_tar {
 
 	public static function listar(int $sect): mixed {
 		DB::preparar("SELECT * FROM tareas t
-					JOIN usuarios u ON t.TAR_asignado = u.USU_id
+					LEFT OUTER JOIN usuarios u ON t.TAR_asignado = u.USU_id
 					WHERE TAR_sector = :sect
 					ORDER BY TAR_estado ASC, TAR_limite ASC;",
 					"listar_tareas");
@@ -35,10 +35,12 @@ class MOD_tar {
 
 
 	public static function anadir(string $nomb, string $desc, int $asig, int $sect, string $limite, string $estado) : void{
-		DB::preparar("INSERT INTO tareas VALUES (DEFAULT, :nomb, :desc, :asig, :sect, :limite, :estado);", "anadir_tareas");
+		DB::preparar("INSERT INTO tareas VALUES (DEFAULT, :nomb, :desc, ". ($asig!=0?":asig":"NULL") .", :sect, :limite, :estado);", "anadir_tareas");
 		DB::$com->bindParam(':nomb',   $nomb);
 		DB::$com->bindParam(':desc',   $desc);
-		DB::$com->bindParam(':asig',   $asig);
+		if ($asig != 0){
+			DB::$com->bindParam(':asig',   $asig);
+		}
 		DB::$com->bindParam(':sect',   $sect);
 		DB::$com->bindParam(':limite', $limite);
 		DB::$com->bindParam(':estado', $estado);

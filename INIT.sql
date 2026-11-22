@@ -52,7 +52,7 @@ CREATE TABLE tareas (
 	TAR_nombre      VARCHAR(63) NOT NULL,
 	TAR_descripcion TEXT,
 	TAR_asignado    BIGINT REFERENCES usuarios ON DELETE SET NULL,
-	TAR_sector      INT REFERENCES sectores ON DELETE RESTRICT,
+	TAR_sector      INT NOT NULL REFERENCES sectores ON DELETE RESTRICT,
 	TAR_limite      TIMESTAMP NOT NULL,
 	TAR_estado      ESTADO
 );

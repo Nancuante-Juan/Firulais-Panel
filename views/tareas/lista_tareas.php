@@ -7,7 +7,7 @@ require_once "views/tareas/VIST_tarea.php";
 require_once "views/usuarios/VIST_usu.php";
 require_once "views/sector/VIST_sector.php";
 
-if (empty($_SESSION["EDIT_SECT"])){
+if ((empty($_SESSION["EDIT_SECT"])) || ($_SESSION["EDIT_SECT"] == -99)){
 	$_SESSION["EDIT_SECT"] = $_SESSION["usuario"]["rol_sector"];
 }
 
@@ -16,6 +16,8 @@ if (!empty($_POST["ver_sector"])){
 		$_SESSION["EDIT_SECT"] = $_SESSION["SECT_REFS"][$_POST["ver_sector"]];
 	}
 }
+
+$_SESSION["EDIT_TAR"] = -99;
 
 ?>
 <!DOCTYPE html>
@@ -97,32 +99,29 @@ if (!empty($_POST["ver_sector"])){
 					<?php endif; ?>
 				</div>
 
-				<form action="anadir_tarea" method="post" class="tarea_rapida">
+				
+				<?php if(!SEX::perm_es("rol_tare_editar", "no")): ?>
+				<form action="TRY_anadir_tarea" method="post" class="tarea_rapida">
 					<div class="v nombres">
-						<input type="text" placeholder="Título..." name="tar_nombre" id="tar_nombre">
+						<input type="text" placeholder="Título..." name="tar_nombre" id="tar_nombre" required>
 						<textarea name="tar_descripcion" id="tar_descripcion" placeholder="Descripción..." rows="3"></textarea>
 					</div>
 					<div class="tools">
-						<input type="datetime-local" name="tar_limite" id="tar_limite">
+						<input type="datetime-local" name="tar_limite" id="tar_limite" required>
 						<select name="tar_asignado" id="tar_asignado">
-							<option value="" hidden>── Asignar a ──</option>
+							<option value="">── Sin asignar ──</option>
 							<?php VIST_usu::listar_como_opciones_para_tareas( $_SESSION["EDIT_SECT"] ) ?>
 						</select>
 						<div class="w_full"></div>
 						<button class="primario"><img src="assets/icons/down.png"> Añadir</button>
 					</div>
 				</form>
+				<?php endif; ?>
 				
 				
 				<div class="lista">
 					<?php
-						VIST_tarea::tarea_item([
-							"tar_id" => 5,
-							"tar_nombre" => "Ejemplo",
-							"tar_asignado" => "empleado 1",
-							"tar_limite" => "2026/10/5",
-							"tar_descripcion" => "descripcion"
-						]);
+						VIST_tarea::listar();
 					?>
 				</div>
 			</div>

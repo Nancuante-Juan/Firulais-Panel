@@ -5,7 +5,7 @@ require_once "controllers/sesiones_controller.php";
 class VIST_usu{
 
 	public static function listar_como_opciones_para_tareas(int $sector, string $selected = ""): void{
-		$_SESSION["USU_REFS"] = [0 => "",];
+		$_SESSION["USU_REFS"] = [0 => 0,];
 		$lista_usuarios = CONT_usu::listar_solo_sector($sector);
 
 		foreach ($lista_usuarios as $elem){

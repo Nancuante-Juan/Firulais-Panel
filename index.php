@@ -75,6 +75,10 @@ if (SEX::verificar_login()){
 			require_once "controllers/roles_controller.php";
 			CONT_roles::intentar_borrar_rol();
 			break;
+		case '/TRY_anadir_tarea':
+			require_once "controllers/tareas_controller.php";
+			CONT_tar::intentar_crear_modificar_tarea();
+			break;
 		default:
 			http_response_code(404);
 			$_SESSION["error"] =  "ERROR 404: La página solicitada no existe.";

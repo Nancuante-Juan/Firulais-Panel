@@ -10,7 +10,8 @@ class CONT_tar{
 
 	private static function crearmodificar():void {
 		$_SESSION["error"] = "";
-		if (empty($_SESSION["EDIT_TAR"])) { $_SESSION["error"] .= "ERROR: no se selecciono una tarea que editar.<br/>"; return; }
+		
+		if (empty($_SESSION["EDIT_TAR"])) { $_SESSION["EDIT_TAR"] = -99; }
 		
 		$editando = $_SESSION["EDIT_TAR"] != -99;
 		$e_id = $_SESSION["EDIT_TAR"];
@@ -26,22 +27,27 @@ class CONT_tar{
 			if ($_SESSION["error"] != "") { return; }
 		}
 
+		# DEFAULTS
+		$v_sector = 0;
+		$v_estado = $_POST["tar_estado"];
+		if(key_exists($_POST["tar_sector"],$_SESSION["SECT_REFS"]))
+		{ $v_sector = $_SESSION["SECT_REFS"][$_POST["tar_sector"]]; }
+		else { $v_sector = $_SESSION["EDIT_SECT"]; }
+		if(empty($v_estado)) { $v_estado = 'sin_iniciar'; }
 		
-		SEX::ver_permiso_y_redigir("rol_tare_editar", intval($_POST["tar_sector"]));
+		SEX::ver_permiso_y_redigir("rol_tare_editar", $v_sector);
 		UTIL::revisar_string($_POST["tar_nombre"], "el nombre");
 		UTIL::revisar_string($_POST["tar_descripcion"], "la descripcion", false, 6000);
-		UTIL::revisar_int   ($_POST["tar_asignado"], "el compañero asignado");
-		UTIL::revisar_int   ($_POST["tar_sector"], "el sector");
+		UTIL::revisar_int   ($_POST["tar_asignado"], "el compañero asignado", [], false);
+		UTIL::revisar_int   ($v_sector, "el sector");
 		UTIL::revisar_string($_POST["tar_limite"], "la fecha de finalización");
-		UTIL::revisar_enum  ($_POST["tar_estado"], CONT_tar::$estados_posibles, "el control sobre las tareas");
+		UTIL::revisar_enum  ($v_estado, CONT_tar::$estados_posibles, "el estado");
 
-		if (!key_exists($_POST["tar_asignado"],$_SESSION["USU_REFS"])){
-			 $_SESSION["error"] .= "ERROR: el usuario asignado no existe.<br/>";
+		if (!empty($_POST["tar_asignado"])){
+			if (!key_exists($_POST["tar_asignado"],$_SESSION["USU_REFS"])){
+				$_SESSION["error"] .= "ERROR: el usuario asignado no existe.<br/>";
+			}
 		}
-		if (!key_exists($_POST["tar_sector"],$_SESSION["SECT_REFS"])){
-			 $_SESSION["error"] .= "ERROR: el sector no existe.<br/>";
-		}
-		
 		if ($_SESSION["error"] != "") { return; }
 		
 		try {
@@ -50,20 +56,20 @@ class CONT_tar{
 					$e_id,
 					$_POST["tar_nombre"],
 					$_POST["tar_descripcion"],
-					$_SESSION["USU_REFS"][$_POST["tar_asignado"]],
-					$_SESSION["SECT_REFS"][$_POST["tar_sector"]],
+					intval($_SESSION["USU_REFS"][$_POST["tar_asignado"]]),
+					$v_sector,
 					$_POST["tar_limite"],
-					$_POST["tar_estado"]
+					$v_estado
 				);
 				$_SESSION["error"] = "Se ha modificado la tarea ".$_POST["tar_nombre"]." correctamente :D";
 			} else {
 				MOD_tar::anadir(
 					$_POST["tar_nombre"],
 					$_POST["tar_descripcion"],
-					$_SESSION["USU_REFS"][$_POST["tar_asignado"]],
-					$_SESSION["SECT_REFS"][$_POST["tar_sector"]],
+					intval($_SESSION["USU_REFS"][$_POST["tar_asignado"]]),
+					$v_sector,
 					$_POST["tar_limite"],
-					$_POST["tar_estado"]
+					$v_estado
 				);
 				$_SESSION["error"] = "Se ha creado la tarea ".$_POST["tar_nombre"]." correctamente :D";
 			}
@@ -71,7 +77,7 @@ class CONT_tar{
 			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
 		}
 	}
-	public static function intentar_modificar_tarea():void{
+	public static function intentar_crear_modificar_tarea():void{
 		CONT_tar::crearmodificar();
 		if ($_SESSION["EDIT_TAR"] == -99) {
 			header('Location:/tareas');
