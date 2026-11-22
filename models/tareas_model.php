@@ -16,7 +16,7 @@ class MOD_tar {
 	}
 	public static function buscar(string $busqueda, string $operacion, int $sect): mixed {
 		DB::preparar("SELECT * FROM tareas t
-					JOIN usuarios u ON t.TAR_asignado = u.USU_id
+					LEFT OUTER JOIN usuarios u ON t.TAR_asignado = u.USU_id
 					WHERE ".$operacion." ILIKE (:buscar)
 					AND TAR_sector = :sect
 					ORDER BY TAR_estado ASC, TAR_limite ASC;",
@@ -32,11 +32,23 @@ class MOD_tar {
 		DB::$com->execute();
 		return DB::$com->fetch();
 	}
+	public static function tarea_compleja_especifica (int $id): array {
+		DB::preparar("SELECT * FROM tareas t
+					LEFT OUTER JOIN usuarios u
+					ON t.TAR_asignado = u.USU_id
+					JOIN sectores s
+					ON t.TAR_sector = s.SECT_id
+					WHERE t.TAR_id = :id
+					LIMIT 1;", "tarea_especifica_compleja");
+		DB::$com->bindParam(':id', $id);
+		DB::$com->execute();
+		return DB::$com->fetch();
+	}
 
 
 
 	public static function anadir(string $nomb, string $desc, int $asig, int $sect, string $limite, string $estado) : void{
-		DB::preparar("INSERT INTO tareas VALUES (DEFAULT, :nomb, :desc, ". ($asig!=0?":asig":"NULL") .", :sect, :limite, :estado);", "anadir_tareas");
+		DB::preparar("INSERT INTO tareas VALUES (DEFAULT, :nomb, :desc, ". ($asig!=0?":asig":"NULL") .", :sect, :limite, :estado);", "anadir_tareas".($asig!=0));
 		DB::$com->bindParam(':nomb',   $nomb);
 		DB::$com->bindParam(':desc',   $desc);
 		if ($asig != 0){

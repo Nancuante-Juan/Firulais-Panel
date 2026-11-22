@@ -105,7 +105,7 @@ class CONT_tar{
 
 		
 		if (!SEX::perm_es("rol_tare_editar", "todos")){
-			if ($_SESSION["usuario"]["rol_sector"] == $chk_exist["tar_sector"]){
+			if (!$_SESSION["usuario"]["rol_sector"] == $chk_exist["tar_sector"]){
 				$_SESSION["error"] .= "ERROR: no tienes acceso a esta tarea.<br/>"; return;
 			}
 		}
@@ -200,6 +200,16 @@ class CONT_tar{
 	public static function tarea_especifica(int $r_id):array{
 		try {
 			$resul = MOD_tar::tarea_especifica($r_id);
+			if (empty($resul)) { return []; }
+			return $resul;
+		} catch (Exception $e) {
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
+			return [];
+		}
+	}
+	public static function tarea_compleja_especifica(int $r_id):array{
+		try {
+			$resul = MOD_tar::tarea_compleja_especifica($r_id);
 			if (empty($resul)) { return []; }
 			return $resul;
 		} catch (Exception $e) {

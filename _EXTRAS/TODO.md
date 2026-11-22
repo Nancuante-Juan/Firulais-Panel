@@ -1,2 +1,4 @@
-- Menu de Tareas
-- 
+- Ver tareas
+- Editar tareas
+- Arreglar las vistas
+- Vista Kanban (si hay tiempo)

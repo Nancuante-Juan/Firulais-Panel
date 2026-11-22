@@ -36,13 +36,13 @@ class VIST_tarea{
 			VIST_tarea::tarea_item($elem,$rid);
 		}
 		
-		echo "</div></div>";
+		echo "</div></div>  <div></div><div></div><div></div>";
 	}
 
 	public static function tarea_item(array $elem, int $rid): void{
 		echo "
-		<div class='item'>
-			<div class='vtext'>
+		<div class='item tarea'>
+			<div class='vtext prima'>
 				<div>".$elem["tar_nombre"]."</div>
 				<div class='texto_peque color_min'>".$elem["tar_descripcion"]."</div>
 			</div>
@@ -50,7 +50,7 @@ class VIST_tarea{
 				<div class='texto_peque color_min'>".(empty($elem["usu_nombre_completo"])?"Sin asignar":$elem["usu_nombre_completo"])."</div>
 				<div class='texto_peque color_min'>".UTIL::fecha_hora($elem["tar_limite"])."</div>
 			</div>
-			<form action='TRY_modestado_tarea' method='post'>
+			<form action='TRY_modestado_tarea' class='estado_tarea' method='post'>
 				<input type='text' value='".$rid."' class='fuckthisshit' name='fuck_hash_id' id='fuck_hash_id'>
 				<select onchange='this.form.submit()' name='tar_estado' id ='tar_estado'>
 					<option value='sin_iniciar' ".     ($elem["tar_estado"]=='sin_iniciar'?"selected":"")     .">Sin iniciar</option>
