@@ -23,7 +23,7 @@ $e_dat = CONT_tar::tarea_compleja_especifica($e_id);
 if ($e_dat == []){ $_SESSION["error"] .= "ERROR: la tarea no existe.<br/>"; header('Location: /tareas'); return; }
 
 if (!SEX::perm_es("rol_tare_editar", "todos")){
-	if ($_SESSION["usuario"]["rol_sector"] == $e_dat["tar_sector"]){
+	if ($_SESSION["usuario"]["rol_sector"] != $e_dat["tar_sector"]){
 		$_SESSION["error"] .= "ERROR: no tienes acceso a esta tarea.<br/>"; header('Location: /tareas'); return;
 	}
 }

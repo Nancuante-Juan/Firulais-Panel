@@ -1,7 +1,9 @@
 <?php
 require_once "controllers/tareas_controller.php";
+require_once "controllers/sesiones_controller.php";
 
 class VIST_tarea{
+	public static bool $puede_editar;
 
 	public static array $ests = [
 		'sin_iniciar' => "Sin iniciar",
@@ -13,6 +15,9 @@ class VIST_tarea{
 	public static function listar():void{
 		$_SESSION["TAR_REFS"] = [0 => 0,];
 		$lista = CONT_tar::listar_en_lista($_SESSION["EDIT_SECT"]);
+		
+		VIST_tarea::$puede_editar = (SEX::ver_permiso("rol_tare_editar",$_SESSION["EDIT_SECT"]));
+		
 		if ($lista == []){
 			echo "<div class='noresultados tar'><img src='assets/placeholder.jpg'>No hay tareas por hacer</div>";
 			return;
@@ -59,7 +64,7 @@ class VIST_tarea{
 					<option value='completo' ".        ($elem["tar_estado"]=='completo'?"selected":"")        .">Completo</option>
 				</select>
 			</form>
-			<form action='ver_tarea' method='post'>
+			<form action='". (VIST_tarea::$puede_editar?"editar_tarea":"ver_tarea") ."' method='post'>
 				<input type='text' value='".$rid."' class='fuckthisshit' name='fuck_hash_id' id='fuck_hash_id'>
 				<button type='submit'><img src='assets/icons/expand.png'></button>
 			</form>

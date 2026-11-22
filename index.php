@@ -36,7 +36,7 @@ if (SEX::verificar_login()){
 		case '/ver_tarea':
 			require "views/tareas/ver_tarea.php"; break;
 		case '/editar_tarea':
-			require "views/tareas/editar_tarea.php"; break;
+			require "views/tareas/editar_tareas.php"; break;
 
 		################
 		### PROCESOS ###

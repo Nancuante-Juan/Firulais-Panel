@@ -5,22 +5,26 @@ include_once "core/walls.php";
 require_once "controllers/sesiones_controller.php";
 require_once "controllers/tareas_controller.php";
 
-if (empty($_POST["fuck_hash_id"])){
-	$_SESSION["error"] .= "ERROR: la tarea no existe.<br/>"; header('Location: /tareas'); return;
-}
-if (!key_exists($_POST["fuck_hash_id"], $_SESSION["TAR_REFS"])){
-	$_SESSION["error"] .= "ERROR: la tarea no existe.<br/>"; header('Location: /tareas'); return;
-}
-$_SESSION["EDIT_TAR"] = $_SESSION["TAR_REFS"][$_POST["fuck_hash_id"]];
-$rid = $_POST["fuck_hash_id"];
-$e_id = $_SESSION["EDIT_TAR"];
-
 $prev_error = $_SESSION["error"];
 $_SESSION["error"] = "";
+
+if (!empty($_POST["fuck_hash_id"])){
+	if (!key_exists($_POST["fuck_hash_id"], $_SESSION["TAR_REFS"])){
+		$_SESSION["error"] .= "ERROR: la tarea no existe.<br/>"; header('Location: /tareas'); return;
+	}
+	$_SESSION["EDIT_TAR"] = $_SESSION["TAR_REFS"][$_POST["fuck_hash_id"]];
+}
+if (empty($_SESSION["EDIT_TAR"])){
+	$_SESSION["error"] .= "ERROR: no se seleccionó ninguna tarea para editar.<br/>"; header('Location: /tareas'); return;
+}
+$e_id = $_SESSION["EDIT_TAR"];
 UTIL::revisar_int($e_id, "el ID del rol");
 if ($_SESSION["error"] != ""){ header('Location: /tareas'); return; }
 $e_dat = CONT_tar::tarea_compleja_especifica($e_id);
 if ($e_dat == []){ $_SESSION["error"] .= "ERROR: la tarea no existe.<br/>"; header('Location: /tareas'); return; }
+
+if (!SEX::ver_permiso_y_redigir("rol_tare_editar", $e_dat["tar_sector"])){ return; }
+
 ?>
 <!DOCTYPE html>
 <html>
@@ -33,9 +37,9 @@ if ($e_dat == []){ $_SESSION["error"] .= "ERROR: la tarea no existe.<br/>"; head
 </head>
 <body>
 <div class="filtro">
-<div class="pantalla p_tarea">
+<form action='TRY_modestado_tarea' method='post' class="pantalla p_tarea">
 	<div class="h j_beetw a_cen" style="gap:1.6rem;">
-		<h1><?= $e_dat["tar_nombre"] ?></h1>
+		<h1 class="w_full"><?= $e_dat["tar_nombre"] ?></h1>
 		<a href="/tareas" class="cerrar_btn"><img src="assets/icons/close.png" alt="X Cerrar"></a>
 	</div>
 	<div class="h gap_margen w_full">
@@ -53,13 +57,15 @@ if ($e_dat == []){ $_SESSION["error"] .= "ERROR: la tarea no existe.<br/>"; head
 		<div class="seccion info">
 			<div class="v w_full">
 				<label for="tar_estado">Estado:</label>
-				<img src="assets/icons/todo.png" class="icon_sobreizq">
-				<select onchange='this.form.submit()' name='tar_estado' id ='tar_estado' class="icon_debajizq w_full">
-					<option value='sin_iniciar'     <?= $e_dat["tar_estado"]=='sin_iniciar'?"selected":""     ?> >Sin iniciar</option>
-					<option value='en_proceso'      <?= $e_dat["tar_estado"]=='en_proceso'?"selected":""      ?> >En proceso...</option>
-					<option value='para_evaluacion' <?= $e_dat["tar_estado"]=='para_evaluacion'?"selected":"" ?> >Para evaluación</option>
-					<option value='completo'        <?= $e_dat["tar_estado"]=='completo'?"selected":""        ?> >Completo</option>
-				</select>
+				<div class="h a_cen w_full">
+					<img src="assets/icons/todo.png" class="icon_sobreizq">
+					<select name='tar_estado' id ='tar_estado' class="icon_debajizq w_full">
+						<option value='sin_iniciar'     <?= $e_dat["tar_estado"]=='sin_iniciar'?"selected":""     ?> >Sin iniciar</option>
+						<option value='en_proceso'      <?= $e_dat["tar_estado"]=='en_proceso'?"selected":""      ?> >En proceso...</option>
+						<option value='para_evaluacion' <?= $e_dat["tar_estado"]=='para_evaluacion'?"selected":"" ?> >Para evaluación</option>
+						<option value='completo'        <?= $e_dat["tar_estado"]=='completo'?"selected":""        ?> >Completo</option>
+					</select>
+				</div>
 			</div>
 			<div class="v w_full">
 				<label>Fecha límite:</label>
@@ -82,7 +88,8 @@ if ($e_dat == []){ $_SESSION["error"] .= "ERROR: la tarea no existe.<br/>"; head
 					<div class="elem disabled def_padd w_full icon_debajizq cut_text"><?= $e_dat["sect_nombre"] ?></div>
 				</div>
 			</div>
-			<button type="submit" class="primario">Modificar</button>
+			<div class="h_full"></div>
+			<button class="primario"><img src="assets/icons/accept.png">Modificar</button>
 		</div>
 	</div>
 	<div class="facha">Tarea Tarea Tarea Tarea Tarea</div>
