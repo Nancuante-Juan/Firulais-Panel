@@ -71,34 +71,6 @@ require_once "views/tareas/VIST_tarea.php";
 				</div>
 				<div class="lista">
 					<?php
-						VIST_tarea::tarea_item([
-							"tar_id" => 5,
-							"tar_nombre" => "Ejemplo",
-							"tar_asignado" => "empleado 1",
-							"tar_limite" => "2026/10/5",
-							"tar_descripcion" => "descripcion"
-						]);
-						VIST_tarea::tarea_item([
-							"tar_id" => 5,
-							"tar_nombre" => "Ejemplo",
-							"tar_asignado" => "empleado 1",
-							"tar_limite" => "2026/10/5",
-							"tar_descripcion" => "descripcion"
-						]);
-						VIST_tarea::tarea_item([
-							"tar_id" => 5,
-							"tar_nombre" => "Ejemplo",
-							"tar_asignado" => "empleado 1",
-							"tar_limite" => "2026/10/5",
-							"tar_descripcion" => "descripcion"
-						]);
-						VIST_tarea::tarea_item([
-							"tar_id" => 5,
-							"tar_nombre" => "Ejemplo",
-							"tar_asignado" => "empleado 1",
-							"tar_limite" => "2026/10/5",
-							"tar_descripcion" => "descripcion"
-						]);
 					?>
 				</div>
 			</div>

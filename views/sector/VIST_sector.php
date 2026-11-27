@@ -19,7 +19,7 @@ class VIST_sector{
 		
 		$lista = CONT_sect::listar();
 		foreach ($lista as $elem){
-			if(!SEX::ver_permiso("rol_empl_editar", $elem["sect_id"])){ continue; }
+			if(!SEX::ver_permiso("rol_tare_editar", $elem["sect_id"])){ continue; }
 
 			$rid = -99;
 			if ($reiniciar_rids){

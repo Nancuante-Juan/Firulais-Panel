@@ -9,6 +9,8 @@ class VIST_usu{
 		$lista_usuarios = CONT_usu::listar($sector);
 
 		foreach ($lista_usuarios as $elem){
+			if(!SEX::ver_permiso("rol_tare_editar", $elem["sect_id"])){ continue; }
+			
 			$rid = -99;
 			if ($reiniciar_rids){
 				$rid = UTIL::unrid($_SESSION["USU_REFS"]); # random id

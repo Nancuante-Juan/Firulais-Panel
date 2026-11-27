@@ -87,13 +87,13 @@ if (!SEX::ver_permiso_y_redigir("rol_tare_editar", $e_dat["tar_sector"])){ retur
 				<label for="tar_sector">Sector:</label>
 				<div class="h a_cen">
 					<img src="assets/icons/room.png" class="icon_sobreizq">
-					<select class="icon_debajizq w_full <?= (SEX::perm_es("rol_empl_editar",'sector')?"no_display":"") ?>" name="tar_sector" id="tar_sector" required>
+					<select class="icon_debajizq w_full <?= (SEX::perm_es("rol_tare_editar",'sector')?"no_display":"") ?>" name="tar_sector" id="tar_sector" required>
 						<?php
 							VIST_sector::listar_sectores_como_opciones_bien_hecho($e_dat["tar_sector"], $recargar);
 							VIST_sector::vincular_usuarios_y_sectores($lista_usuarios);
 						?>
 					</select>
-					<div class="elem disabled def_padd w_full icon_debajizq cut_text <?= (SEX::perm_es("rol_empl_editar",'sector')?"":"no_display") ?>"><?= $_SESSION["usuario"]["sect_nombre"] ?></div>
+					<div class="elem disabled def_padd w_full icon_debajizq cut_text <?= (SEX::perm_es("rol_tare_editar",'sector')?"":"no_display") ?>"><?= $_SESSION["usuario"]["sect_nombre"] ?></div>
 				</div>
 			</div>
 			<div class="h_full"></div>
