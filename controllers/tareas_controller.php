@@ -20,7 +20,7 @@ class CONT_tar{
 			UTIL::revisar_int($e_id, "el ID de la tarea");
 			if ($_SESSION["error"] != "") { return; }
 			
-			$chk_exist = MOD_rol::rol_especifico_por_id($e_id);
+			$chk_exist = MOD_tar::tarea_especifica($e_id);
 			if (empty($chk_exist)){ $_SESSION["error"] .= "ERROR: la tarea no existe.<br/>"; }
 		
 			SEX::ver_permiso_y_redigir("rol_tare_editar", intval($chk_exist["tar_sector"]));
@@ -46,6 +46,11 @@ class CONT_tar{
 		if (!empty($_POST["tar_asignado"])){
 			if (!key_exists($_POST["tar_asignado"],$_SESSION["USU_REFS"])){
 				$_SESSION["error"] .= "ERROR: el usuario asignado no existe.<br/>";
+			}
+
+			$usu = CONT_usu::recuperar_usuario($_SESSION["USU_REFS"][$_POST["tar_asignado"]]);
+			if ($usu["rol_sector"] != $v_sector){
+				$_SESSION["error"] .= "ERROR: el usuario no pertenece a este sector.<br/>";
 			}
 		}
 		if ($_SESSION["error"] != "") { return; }
@@ -80,11 +85,11 @@ class CONT_tar{
 	public static function intentar_crear_modificar_tarea():void{
 		CONT_tar::crearmodificar();
 		if ($_SESSION["EDIT_TAR"] == -99) {
-			header('Location:/tareas');
-		} elseif (!str_contains($_SESSION["error"], "ERROR")) {
-			header('Location:/modificar_tarea');
+			header('Location: /tareas');
+		} elseif (str_contains($_SESSION["error"], "ERROR")) {
+			header('Location: /editar_tarea');
 		} else {
-			header('Location:/tareas');
+			header('Location: /tareas');
 		}
 	}
 
@@ -114,7 +119,7 @@ class CONT_tar{
 	}
 	public static function intentar_modificar_estado_tarea():void{
 		CONT_tar::modificar_estado_tarea();
-		header('Location:/tareas');
+		header('Location: /tareas');
 	}
 
 
@@ -128,11 +133,10 @@ class CONT_tar{
 		UTIL::revisar_int($e_id, "el ID de la tarea");
 		if ($_SESSION["error"] != "") { return; }
 		
-		$chk_exist = MOD_rol::rol_especifico_por_id($e_id);
+		$chk_exist = MOD_tar::tarea_especifica($e_id);
 		if (empty($chk_exist)){ $_SESSION["error"] .= "ERROR: la tarea no existe. <br/>"; }
 		if ($_SESSION["error"] != "") { return; }
-		SEX::ver_permiso_y_redigir("rol_tare_editar", intval($chk_exist["tar_sector"]));
-		if ($_SESSION["error"] != "") { return; }
+		if (!SEX::ver_permiso_y_redigir("rol_tare_editar", intval($chk_exist["tar_sector"]))) { return; };
 		
 		try {
 			MOD_tar::borrar( $e_id );
@@ -215,6 +219,14 @@ class CONT_tar{
 		} catch (Exception $e) {
 			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
 			return [];
+		}
+	}
+	
+	public static function desaginar_tareas_de_usuario_que_cambio_sector(int $usu_id){
+		try {
+			MOD_tar::desaginar_tareas_de_usuario_que_cambio_sector($usu_id);
+		} catch (Exception $e) {
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
 		}
 	}
 }

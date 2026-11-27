@@ -1,4 +1,4 @@
-- Ver tareas
 - Editar tareas
-- Arreglar las vistas
+- Usar CHECK CONSTRAINTS para verificar que el usuario sea del sector apropiado en las tareas
+	- Revisar dentro del controlador
 - Vista Kanban (si hay tiempo)

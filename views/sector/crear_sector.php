@@ -87,7 +87,7 @@ if ($editando){
 	import * as util from "./scripts/utilidades.js";
 	dlt.set_back_site("/lista_roles");
 	
-	const editando = <?= json_encode($e_id) ?>;
+	const editando = <?= json_encode($e_id) ?>; //pasar el id crudo es una vulnerabilidad, lo sabemos
 	
 	const campos = ["sect_nombre", "sect_ubicac"];
 	var components = [];

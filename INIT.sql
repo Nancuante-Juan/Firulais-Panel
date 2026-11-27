@@ -1,9 +1,11 @@
 -- RESET
+DROP TABLE tareas;
 DROP TABLE sesiones;
 DROP TABLE usuarios;
 DROP TABLE roles;
 DROP TABLE sectores;
 DROP TYPE ALCANCE;
+DROP TYPE ESTADO;
 
 -- ENUMS
 CREATE TYPE ALCANCE AS ENUM ('no', 'sector', 'todos');
@@ -52,7 +54,7 @@ CREATE TABLE tareas (
 	TAR_nombre      VARCHAR(63) NOT NULL,
 	TAR_descripcion TEXT,
 	TAR_asignado    BIGINT REFERENCES usuarios ON DELETE SET NULL,
-	TAR_sector      INT NOT NULL REFERENCES sectores ON DELETE RESTRICT,
+	TAR_sector      INT NOT NULL REFERENCES sectores ON DELETE CASCADE,
 	TAR_limite      TIMESTAMP NOT NULL,
 	TAR_estado      ESTADO
 );

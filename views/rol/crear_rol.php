@@ -190,7 +190,7 @@ if (SEX::perm_es("rol_empl_editar", 'sector')){
 	import * as util from "./scripts/utilidades.js";
 	dlt.set_back_site("/lista_roles");
 	
-	const editando = <?= json_encode($e_id) ?>;
+	const editando = <?= json_encode($e_id) ?>; //pasar el id crudo es una vulnerabilidad, lo sabemos
 	
 	const campos = ["rol_nombre", "rol_sector", "rol_ctrl_empleados", "rol_gestion_tareas", "rol_estadisticas"];
 	var components = [];

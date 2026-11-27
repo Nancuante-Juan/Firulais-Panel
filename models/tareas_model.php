@@ -66,15 +66,17 @@ class MOD_tar {
 		DB::preparar("UPDATE tareas SET
 			TAR_nombre      = :nomb,
 			TAR_descripcion = :desc,
-			TAR_asignado    = :asig,
+			TAR_asignado    = ". ($asig!=0?":asig":"NULL") .",
 			TAR_sector      = :sect,
 			TAR_limite      = :limite,
 			TAR_estado      = :estado
-			WHERE TAR_id = :id;", "modificar_tareas");
+			WHERE TAR_id = :id;", "modificar_tareas".($asig!=0));
 		DB::$com->bindParam(':id',     $id);
 		DB::$com->bindParam(':nomb',   $nomb);
 		DB::$com->bindParam(':desc',   $desc);
-		DB::$com->bindParam(':asig',   $asig);
+		if ($asig != 0){
+			DB::$com->bindParam(':asig',   $asig);
+		}
 		DB::$com->bindParam(':sect',   $sect);
 		DB::$com->bindParam(':limite', $limite);
 		DB::$com->bindParam(':estado', $estado);
@@ -97,6 +99,14 @@ class MOD_tar {
 	public static function borrar (int $id): void {
 		DB::preparar("DELETE FROM tareas WHERE TAR_id = :id;", "borrar_tarea");
 		DB::$com->bindParam(':id', $id);
+		DB::$com->execute();
+	}
+
+	public static function desaginar_tareas_de_usuario_que_cambio_sector(int $usu_id){
+		DB::preparar("UPDATE tareas SET
+			TAR_asignado = NULL
+			WHERE TAR_asignado = :usu_id;", "desaginar_tareas_de_usuario_que_cambio_sector");
+		DB::$com->bindParam(':usu_id', $usu_id);
 		DB::$com->execute();
 	}
 }

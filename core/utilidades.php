@@ -62,8 +62,8 @@ class UTIL {
 
 	public static function revisar_int (mixed $text, string $tipo, array $longitud = [], bool $es_necesario = true): bool {
 		if (empty($text)){
-			if (!$es_necesario){ 
-				return true; 
+			if (!$es_necesario){
+				return true;
 			}
 
 			$_SESSION["error"] .= "ERROR: ingrese ".$tipo.".<br/>";

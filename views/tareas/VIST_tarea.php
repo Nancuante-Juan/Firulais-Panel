@@ -19,7 +19,7 @@ class VIST_tarea{
 		VIST_tarea::$puede_editar = (SEX::ver_permiso("rol_tare_editar",$_SESSION["EDIT_SECT"]));
 		
 		if ($lista == []){
-			echo "<div class='noresultados tar'><img src='assets/placeholder.jpg'>No hay tareas por hacer</div>";
+			echo "<div class='noresultados tar'><img src='assets/icons/nothing-to-do.png'>No hay tareas por hacer</div>";
 			return;
 		}
 		

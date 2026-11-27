@@ -74,7 +74,7 @@ if (!SEX::perm_es("rol_tare_editar", "todos")){
 			<div class="v w_full">
 				<label>Fecha límite:</label>
 				<div class="h a_cen">
-					<img src="assets/placeholder.jpg" class="icon_sobreizq">
+					<img src="assets/icons/alarm.png" class="icon_sobreizq">
 					<div class="elem disabled def_padd w_full icon_debajizq cut_text"><?= UTIL::fecha_hora($e_dat["tar_limite"]) ?></div>
 				</div>
 			</div>

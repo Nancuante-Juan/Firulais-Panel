@@ -5,7 +5,7 @@ require_once "controllers/sectores_controller.php";
 
 class VIST_sector{
 
-	public static function listar_sectores_como_opciones(string $selected): void{
+	public static function listar_sectores_como_opciones(string $selected = ""): void{
 		$lista = CONT_sect::listar();
 		foreach ($lista as $elem){
 			if(!SEX::ver_permiso("rol_empl_editar", $elem["sect_id"])){ continue; }
@@ -14,15 +14,20 @@ class VIST_sector{
 		}
 	}
 
-	public static function listar_sectores_como_opciones_bien_hecho(string $selected = ""): void{
-		$_SESSION["SECT_REFS"] = [0 => "",];
+	public static function listar_sectores_como_opciones_bien_hecho(string $selected = "", bool $reiniciar_rids = true): void{
+		if ($reiniciar_rids){ $_SESSION["SECT_REFS"] = [0 => "",]; }
 		
 		$lista = CONT_sect::listar();
 		foreach ($lista as $elem){
 			if(!SEX::ver_permiso("rol_empl_editar", $elem["sect_id"])){ continue; }
 
-			$rid = UTIL::unrid($_SESSION["SECT_REFS"]); # random id
-			$_SESSION["SECT_REFS"][$rid] = $elem["sect_id"];
+			$rid = -99;
+			if ($reiniciar_rids){
+				$rid = UTIL::unrid($_SESSION["SECT_REFS"]); # random id
+				$_SESSION["SECT_REFS"][$rid] = $elem["sect_id"];
+			} else {
+				$rid = array_find_key($_SESSION["SECT_REFS"], $elem["sect_id"]);
+			}
 			
 			echo "<option value='".$rid."' ".((string)$elem["sect_id"] == $selected ? "selected":"").">".$elem["sect_nombre"]."</option>";
 		}

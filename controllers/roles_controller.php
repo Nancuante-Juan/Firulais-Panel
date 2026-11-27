@@ -104,6 +104,12 @@ class CONT_roles{
 				$_POST["rol_gestion_tareas"],
 				$_POST["rol_estadisticas"],
 			);
+			if($resul["rol_sector"] != $_POST["rol_sector"]){
+				$usuarios_de_rol = CONT_usu::usu_de_rol($e_id);
+				foreach($usuarios_de_rol as $elem){
+					CONT_tar::desaginar_tareas_de_usuario_que_cambio_sector($elem["usu_id"]);
+				}
+			}
 			$_SESSION["error"] = "Se ha modificado el rol ".$_POST["rol_nombre"]." correctamente :D";
 		} catch (Exception $e) {
 			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;

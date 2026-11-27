@@ -89,7 +89,7 @@
 	border-bottom-left-radius: var(--redondo_gordo);
 	border-bottom-right-radius: var(--redondo_gordo);
 }
-.item>a, .item>*>a, .item>*>*>a, .item>button, .item>*>button, .item>*>*>button, .item>select, .item>*>select, .item>*>*>select { opacity: 0; }
+.item>a, .item>*>a, .item>*>*>a, .item>button, .item>*>button, .item>*>*>button, .item>select, .item>*>select, .item>*>*>select { opacity: 0; transition: 50ms; transition-property: opacity, outline;}
 .item:hover>a, .item:hover>*>a, .item:hover>*>*>a, .item:hover>button, .item:hover>*>button, .item:hover>*>*>button, .item:hover>select, .item:hover>*>select, .item:hover>*>*>select { opacity: 1; }
 .item:focus-within>a, .item:focus-within>*>a, .item:focus-within>*>*>a, .item:focus-within>button, .item:focus-within>*>button, .item:focus-within>*>*>button, .item:focus-within>select, .item:focus-within>*>select, .item:focus-within>*>*>select { opacity: 1; }
 .fuckthisshit { display: none; }
@@ -270,6 +270,9 @@
 	padding-right : var(--espacio_partes);
 	border-radius : var(--redondo_gordo);
 	gap: var(--espacio_partes);
+	outline: solid var(--color_texto) 0rem;
+	transition: 50ms;
+	transition-property: outline-width;
 }
 
 .tarea_rapida > .nombres > textarea {
@@ -280,9 +283,9 @@
 	min-height: 1rem;
 	height: 2.6rem;
 	max-height: 20rem;
-	outline: none;
 	padding: 0;
 	border-radius: 0;
+	outline: none;
 }
 .tarea_rapida > .nombres > input {
 	background-color: #0000;
@@ -297,10 +300,10 @@
 	gap: var(--espacio_partes);
 }
 .tarea_rapida:hover {
-	outline: solid var(--color_texto) 0.1rem;
+	outline-width: 0.1rem;
 }
 .tarea_rapida:focus-within {
-	outline: solid var(--color_texto) 0.2rem;
+	outline-width: 0.2rem;
 }
 
 .container{

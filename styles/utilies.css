@@ -13,7 +13,7 @@
 .j_end {justify-content: end;}
 .a_cen {align-items: center;}
 .a_end {align-items: end;}
-.no_display { display: none; }
+.no_display { display: none !important; }
 
 
 /* MEDIDAS */

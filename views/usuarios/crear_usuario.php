@@ -243,7 +243,7 @@ if (!SEX::ver_permiso_y_redigir("rol_empl_editar", intval($e_dat["rol_sector"]),
 	import * as dlt from "./scripts/delete_popup.js";
 	import * as util from "./scripts/utilidades.js";
 	
-	const editando = <?= json_encode($e_id) ?>;
+	const editando = <?= json_encode($e_id) ?>; //pasar el id crudo es una vulnerabilidad, lo sabemos
 	
 	const campos = ["usu_nomb_comp", "usu_dni", "usu_cuil", "usu_telef", "usu_correo", "usu_nombre", "usu_contra", "usu_sector", "usu_rol", "usu_entrada", "usu_salida"];
 	var components = [];
@@ -318,10 +318,16 @@ if (!SEX::ver_permiso_y_redigir("rol_empl_editar", intval($e_dat["rol_sector"]),
 		}
 
 		var encontro_rol = false;
+		if (!autoseleccionar){ encontro_rol = true; }
 		for (const elem of lista_roles){
 			document.getElementById("rol_id"+elem.rol_id).hidden = !(elem.rol_sector == components[campos.indexOf("usu_sector")].value);
 
-			if (!autoseleccionar){ encontro_rol = true; continue; }
+			if ((document.getElementById("rol_id"+elem.rol_id).hidden === true) && document.getElementById("rol_id"+elem.rol_id).selected === true){
+				document.getElementById("rol_id"+elem.rol_id).selected = true;
+				encontro_rol = false;
+			}
+
+			if (!autoseleccionar){ continue; }
 			if (elem.rol_sector == components[campos.indexOf("usu_sector")].value){
 				if (!encontro_rol){
 					document.getElementById("rol_id"+elem.rol_id).selected = true;

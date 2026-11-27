@@ -3,6 +3,8 @@ require_once $_SERVER['DOCUMENT_ROOT']."/frenos.php";
 
 require_once "models/usuarios_model.php";
 require_once "controllers/sesiones_controller.php";
+require_once "controllers/roles_controller.php";
+require_once "controllers/tareas_controller.php";
 require_once "core/utilidades.php";
 class CONT_usu {
 	private static function comprobar():void{
@@ -16,7 +18,7 @@ class CONT_usu {
 			
 			if (empty($resul)){
 				if ($_POST["nombre_ingresado"] == "ADMIN") {
-					$_SESSION["error"] .= "ERROR: algún pendejo borró la cuenta de ADMIN y ahora no se puede acceder al sistema xd.<br/>";
+					$_SESSION["error"] .= "ERROR: algún pendejo borró la cuenta de ADMIN xd.<br/>";
 					return;
 				}
 				$_SESSION["error"] .= "ERROR: el usuario no existe.<br/>";
@@ -97,9 +99,14 @@ class CONT_usu {
 
 
 
-	public static function listar_solo_sector(int $sect): array{
+	public static function listar(int $sect): array{
 		try {
-			$list = MOD_usu::listar_solo_sector($sect);
+			$list = [];
+			if ($sect != 0){
+				$list = MOD_usu::listar_solo_sector($sect);
+			} else {
+				$list = MOD_usu::listar();
+			}
 			if (empty($list)){
 				$list = [];
 			}
@@ -246,6 +253,10 @@ class CONT_usu {
 					$_POST["usu_salida"],
 				);
 			}
+
+			if($resul["rol_sector"] != CONT_roles::recuperar_rol($_POST["usu_rol"])["rol_sector"]){
+				CONT_tar::desaginar_tareas_de_usuario_que_cambio_sector($e_id);
+			}
 			$_SESSION["error"] = "Se ha modificado al usuario ".$_POST["usu_nomb_comp"]." correctamente :D";
 		} catch (Exception $e) {
 			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
@@ -277,6 +288,19 @@ class CONT_usu {
 			$_SESSION["error"] = "Se ha eliminado al usuario ".$resul["usu_nombre_completo"]." :C";
 		} catch (Exception $e) {
 			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
+		}
+	}
+
+	public static function usu_de_rol(int $rol_id): array{
+		try {
+			$list = MOD_usu::usuarios_con_rol($rol_id);
+			if (empty($list)){
+				$list = [];
+			}
+			return $list;
+		} catch (Exception $e) {
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
+			return [];
 		}
 	}
 }

@@ -1,13 +1,13 @@
 <?php
 $URI = explode("?", $_SERVER['REQUEST_URI'])[0];
 session_start();
-if ($URI == "/php"){
+if ($URI == "/php"){ #NOTA: Borrar antes de mandar al profe
 	foreach($_SESSION as $key => $value){
 		echo "<b>$key: </b>";
 		var_dump($_SESSION[$key]);
 		echo "<br/>";
 	}
-	phpinfo(); #NOTA: Borrar antes de mandar al profe
+	phpinfo();
 	return;
 }
 require_once "core/DB.php";
@@ -88,6 +88,10 @@ if (SEX::verificar_login()){
 		case '/TRY_modestado_tarea':
 			require_once "controllers/tareas_controller.php";
 			CONT_tar::intentar_modificar_estado_tarea();
+			break;
+		case '/TRY_borrar_tarea':
+			require_once "controllers/tareas_controller.php";
+			CONT_tar::intentar_borrar_tarea();
 			break;
 		default:
 			http_response_code(404);
