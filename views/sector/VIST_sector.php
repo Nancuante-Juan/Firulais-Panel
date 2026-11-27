@@ -41,6 +41,7 @@ class VIST_sector{
 		foreach($usuarios as $elem){
 			$usuario = array_search($elem["usu_id"], $_SESSION["USU_REFS"]);
 			$sector = array_search($elem["rol_sector"], $_SESSION["SECT_REFS"]);
+			if (empty($usuario) || empty($sector)){ continue; }
 			$_SESSION["USU_SECT_LINKS"][$usuario] = $sector;
 		}
 	}
