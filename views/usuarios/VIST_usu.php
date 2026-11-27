@@ -17,7 +17,7 @@ class VIST_usu{
 				$rid = array_search($elem["usu_id"], $_SESSION["USU_REFS"]);
 			}
 			
-			echo "<option value='".$rid."' ".
+			echo "<option id='usu_id".$rid."' value='".$rid."' ".
 				((string)$elem["usu_id"] == $selected ? "selected":"").">"
 					.$elem["usu_nombre_completo"].
 				"</option>";

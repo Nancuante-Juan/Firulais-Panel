@@ -299,20 +299,21 @@ if (!SEX::ver_permiso_y_redigir("rol_empl_editar", intval($e_dat["rol_sector"]),
 	/***************/
 	/* SELECCIONES */
 	/***************/
-	components[campos.indexOf("usu_sector")].addEventListener("input",sector_selected);
-	components[campos.indexOf("usu_rol")].addEventListener("input",rol_selected);
+	var comp_sector = components[campos.indexOf("usu_sector")];
+	var comp_rol = components[campos.indexOf("usu_rol")];
+	comp_sector.addEventListener("input",sector_selected);
+	comp_rol.addEventListener("input",rol_selected);
 
 	const lista_roles = <?= json_encode(VIST_rol::$lista_roles) ?>;
 
 	const solo_mismo_sector = <?= json_encode(SEX::perm_es("rol_empl_editar", 'sector')) ?>;
 	if (solo_mismo_sector){
-		components[campos.indexOf("usu_sector")].value = <?= json_encode($_SESSION["usuario"]["rol_sector"]) ?>;
+		comp_sector.value = <?= json_encode($_SESSION["usuario"]["rol_sector"]) ?>;
 	}
 	
 	function sector_selected(autoseleccionar = true){
-		console.log(components[campos.indexOf("usu_sector")].value);
-		components[campos.indexOf("usu_rol")].disabled = components[campos.indexOf("usu_sector")].value === "";
-		if (components[campos.indexOf("usu_sector")].value === "+") {
+		comp_rol.disabled = comp_sector.value === "";
+		if (comp_sector.value === "+") {
 			window.location.href = "/anadir_sector";
 			return;
 		}
@@ -320,17 +321,18 @@ if (!SEX::ver_permiso_y_redigir("rol_empl_editar", intval($e_dat["rol_sector"]),
 		var encontro_rol = false;
 		if (!autoseleccionar){ encontro_rol = true; }
 		for (const elem of lista_roles){
-			document.getElementById("rol_id"+elem.rol_id).hidden = !(elem.rol_sector == components[campos.indexOf("usu_sector")].value);
+			var opt = document.getElementById("rol_id"+elem.rol_id);
+			opt.hidden = !(elem.rol_sector == comp_sector.value);
 
-			if ((document.getElementById("rol_id"+elem.rol_id).hidden === true) && document.getElementById("rol_id"+elem.rol_id).selected === true){
-				document.getElementById("rol_id"+elem.rol_id).selected = true;
+			if (opt.hidden && opt.selected){
+				opt.selected = true;
 				encontro_rol = false;
 			}
 
 			if (!autoseleccionar){ continue; }
-			if (elem.rol_sector == components[campos.indexOf("usu_sector")].value){
+			if (elem.rol_sector == comp_sector.value){
 				if (!encontro_rol){
-					document.getElementById("rol_id"+elem.rol_id).selected = true;
+					opt.selected = true;
 				}
 				encontro_rol = true;
 			}
@@ -338,26 +340,25 @@ if (!SEX::ver_permiso_y_redigir("rol_empl_editar", intval($e_dat["rol_sector"]),
 		if (!encontro_rol){
 			document.getElementById("norolselected").selected = true;
 		}
-		if (components[campos.indexOf("usu_sector")].value == ""){
+		if (comp_sector.value == ""){
 			document.getElementById("sinsector").selected = true;
 		}
 		rol_selected();
 	}
 
 	function rol_selected(){
-		if (components[campos.indexOf("usu_rol")].value === "+") {
+		if (comp_rol.value === "+") {
 			window.location.href = "/anadir_rol";
 			return;
 		}
 
 		var rol = [];
 		for (const elem of lista_roles){
-			if (elem["rol_id"] == components[campos.indexOf("usu_rol")].value){
+			if (elem["rol_id"] == comp_rol.value){
 				rol = elem;
 				break;
 			}
 		}
-		console.log(rol);
 		var perm_info = document.getElementById("perm_info");
 		perm_info.innerHTML = rol.length === 0 ?"No hay un rol seleccionado.":"El usuario podrá:<br/>";
 		if (rol == []){ return; }

@@ -88,7 +88,6 @@ if (!SEX::ver_permiso_y_redigir("rol_tare_editar", $e_dat["tar_sector"])){ retur
 				<div class="h a_cen">
 					<img src="assets/icons/room.png" class="icon_sobreizq">
 					<select class="icon_debajizq w_full <?= (SEX::perm_es("rol_empl_editar",'sector')?"no_display":"") ?>" name="tar_sector" id="tar_sector" required>
-						<option value="" hidden>── Selecciona una opción ──</option>
 						<?php
 							VIST_sector::listar_sectores_como_opciones_bien_hecho($e_dat["tar_sector"], $recargar);
 							VIST_sector::vincular_usuarios_y_sectores($lista_usuarios);
@@ -139,12 +138,41 @@ function guardar(){
 	}
 }
 
+
+
+/***************************/
+/* ALARGAR CAMPOS DE TEXTO */
+/***************************/
 var title = document.getElementById("tar_nombre");
 title.addEventListener("input",alargar);
 function alargar(){
 	title.style.height = title.scrollHeight + "px";
 }
 alargar();
+
+
+
+/***********************/
+/* SELECCIONAR USUARIO */
+/***********************/
+const usu_sect_links = <?= json_encode($_SESSION["USU_SECT_LINKS"]) ?>;
+var comp_tar_asignado = components[campos.indexOf("tar_asignado")];
+var comp_tar_sector = components[campos.indexOf("tar_sector")];
+comp_tar_sector.addEventListener("input", sector_selected);
+var prev_value = tar_sector.value;
+
+function sector_selected(){
+	for (const elem in usu_sect_links){
+		var opt = document.getElementById("usu_id"+elem);
+		opt.hidden = !(usu_sect_links[elem] == comp_tar_sector.value);
+
+		if (prev_value !== tar_sector.value){
+			comp_tar_asignado.value = "";
+			prev_value = tar_sector.value;
+		}
+	}
+}
+sector_selected();
 </script>
 
 <div class="popup ocultar" id="dlt_popup">
