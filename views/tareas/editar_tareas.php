@@ -10,6 +10,8 @@ require_once "views/usuarios/VIST_usu.php";
 $prev_error = $_SESSION["error"];
 $_SESSION["error"] = "";
 
+$recargar = $prev_error == "";
+
 if (!empty($_POST["fuck_hash_id"])){
 	if (!key_exists($_POST["fuck_hash_id"], $_SESSION["TAR_REFS"])){
 		$_SESSION["error"] .= "ERROR: la tarea no existe.<br/>"; header('Location: /tareas'); return;
@@ -77,7 +79,7 @@ if (!SEX::ver_permiso_y_redigir("rol_tare_editar", $e_dat["tar_sector"])){ retur
 					<img src="assets/icons/user.png" class="icon_sobreizq">
 					<select name="tar_asignado" id="tar_asignado" class="icon_debajizq w_full">
 						<option value="" <?= empty($e_dat["tar_asignado"])?"selected":"" ?>>── Sin asignar ──</option>
-						<?php VIST_usu::listar_como_opciones_para_tareas(0,$e_dat["tar_asignado"]) ?>
+						<?php $lista_usuarios = VIST_usu::listar_como_opciones_para_tareas(0,$e_dat["tar_asignado"], $recargar) ?>
 					</select>
 				</div>
 			</div>
@@ -88,7 +90,8 @@ if (!SEX::ver_permiso_y_redigir("rol_tare_editar", $e_dat["tar_sector"])){ retur
 					<select class="icon_debajizq w_full <?= (SEX::perm_es("rol_empl_editar",'sector')?"no_display":"") ?>" name="tar_sector" id="tar_sector" required>
 						<option value="" hidden>── Selecciona una opción ──</option>
 						<?php
-							VIST_sector::listar_sectores_como_opciones_bien_hecho($e_dat["tar_sector"]);
+							VIST_sector::listar_sectores_como_opciones_bien_hecho($e_dat["tar_sector"], $recargar);
+							VIST_sector::vincular_usuarios_y_sectores($lista_usuarios);
 						?>
 					</select>
 					<div class="elem disabled def_padd w_full icon_debajizq cut_text <?= (SEX::perm_es("rol_empl_editar",'sector')?"":"no_display") ?>"><?= $_SESSION["usuario"]["sect_nombre"] ?></div>
@@ -109,7 +112,7 @@ import * as util from "./scripts/utilidades.js";
 import * as dlt from "./scripts/delete_popup.js";
 dlt.set_back_site("/tareas");
 
-const campos = ["tar_nombre", "tar_descripcion", "tar_limite" ];
+const campos = ["tar_nombre", "tar_descripcion", "tar_limite", "tar_asignado", "tar_sector" ];
 var components = [];
 const editando = "32453";
 

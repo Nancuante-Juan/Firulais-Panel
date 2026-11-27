@@ -4,21 +4,27 @@ require_once "controllers/sesiones_controller.php";
 
 class VIST_usu{
 
-	public static function listar_como_opciones_para_tareas(int $sector = 0, mixed $selected = ""): void{
-		$_SESSION["USU_REFS"] = [0 => 0,];
+	public static function listar_como_opciones_para_tareas(int $sector = 0, mixed $selected = "", $reiniciar_rids = true): array{
+		if ($reiniciar_rids){ $_SESSION["USU_REFS"] = [0 => 0,]; }
 		$lista_usuarios = CONT_usu::listar($sector);
 
 		foreach ($lista_usuarios as $elem){
-			$rid = UTIL::unrid($_SESSION["USU_REFS"]); # random id
-			$_SESSION["USU_REFS"][$rid] = $elem["usu_id"];
+			$rid = -99;
+			if ($reiniciar_rids){
+				$rid = UTIL::unrid($_SESSION["USU_REFS"]); # random id
+				$_SESSION["USU_REFS"][$rid] = $elem["usu_id"];
+			} else {
+				$rid = array_search($elem["usu_id"], $_SESSION["USU_REFS"]);
+			}
 			
 			echo "<option value='".$rid."' ".
 				((string)$elem["usu_id"] == $selected ? "selected":"").">"
 					.$elem["usu_nombre_completo"].
 				"</option>";
 		}
+
+		return $lista_usuarios;
 	}
-	
 
 	public static function listar_por_sector(): void{
 		$_SESSION["USU_REFS"] = [0 => "",];

@@ -14,7 +14,7 @@ class VIST_sector{
 		}
 	}
 
-	public static function listar_sectores_como_opciones_bien_hecho(string $selected = "", bool $reiniciar_rids = true): void{
+	public static function listar_sectores_como_opciones_bien_hecho(string $selected = "", bool $reiniciar_rids = true){
 		if ($reiniciar_rids){ $_SESSION["SECT_REFS"] = [0 => "",]; }
 		
 		$lista = CONT_sect::listar();
@@ -26,12 +26,25 @@ class VIST_sector{
 				$rid = UTIL::unrid($_SESSION["SECT_REFS"]); # random id
 				$_SESSION["SECT_REFS"][$rid] = $elem["sect_id"];
 			} else {
-				$rid = array_find_key($_SESSION["SECT_REFS"], $elem["sect_id"]);
+				$rid = array_search($elem["sect_id"], $_SESSION["SECT_REFS"]);
 			}
 			
 			echo "<option value='".$rid."' ".((string)$elem["sect_id"] == $selected ? "selected":"").">".$elem["sect_nombre"]."</option>";
 		}
 	}
+
+
+
+	public static function vincular_usuarios_y_sectores(array $usuarios){
+		$_SESSION["USU_SECT_LINKS"] = [];
+
+		foreach($usuarios as $elem){
+			$usuario = array_search($elem["usu_id"], $_SESSION["USU_REFS"]);
+			$sector = array_search($elem["rol_sector"], $_SESSION["SECT_REFS"]);
+			$_SESSION["USU_SECT_LINKS"][$usuario] = $sector;
+		}
+	}
+
 
 	
 	public static function listar_sectores():void{
