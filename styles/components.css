@@ -194,6 +194,11 @@
 	box-shadow: 0 0 0.4rem 0.4rem var(--color_fond0);
 }
 .mensaje {
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	align-items: center;
+	gap: var(--espacio_partes);
 	background-color: #fff;
 	color: #000;
 	position: fixed;
@@ -205,6 +210,16 @@
 	padding-block:  var(--espacio_paddin);
 	animation: parpadeo 2000ms cubic-bezier(0, 0, 1, 1) normal;
 }
+.mensaje > button {
+	outline: none;
+	padding: 0rem;
+	background-color: #0000;
+	transition: 70ms;
+	transition-property: transform;
+}
+.mensaje>button:hover, .mensaje>button:focus-visible { transform: scale(1.2); }
+.mensaje>button:active { transform: scale(1.1); }
+.mensaje > button > img { height: 1rem; }
 .noresultados {
 	display: flex;
 	flex-direction: column;
