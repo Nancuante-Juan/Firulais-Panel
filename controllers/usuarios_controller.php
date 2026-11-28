@@ -33,7 +33,7 @@ class CONT_usu {
 			SEX::establecer($resul["usu_id"]);
 
 		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".htmlspecialchars($e);
 		}
 	}
 
@@ -86,7 +86,7 @@ class CONT_usu {
 			);
 			$_SESSION["error"] = "Se ha añadido el usuario correctamente :D";
 		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".htmlspecialchars($e);
 		}
 	}
 	
@@ -274,7 +274,7 @@ class CONT_usu {
 			}
 			$_SESSION["error"] = "Se ha modificado al usuario ".$_POST["usu_nomb_comp"]." correctamente :D";
 		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".htmlspecialchars($e);
 		}
 	}
 
@@ -302,7 +302,7 @@ class CONT_usu {
 			MOD_usu::borrar( $e_id );
 			$_SESSION["error"] = "Se ha eliminado al usuario ".$resul["usu_nombre_completo"]." :C";
 		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".htmlspecialchars($e);
 		}
 	}
 

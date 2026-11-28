@@ -20,7 +20,9 @@ if (str_contains($_SESSION["error"], "ERROR"))  {
 ?>
 
 <div id="msg" class="mensaje <?= $color ?>">
-	<?= $_SESSION["error"] ?>
+	<div class="<?= $color ?>">
+		<?= $_SESSION["error"] ?>
+	</div>
 	<button onclick="hide_msg()"><img src="assets/icons/close_black.png"></button>
 	<script>
 	function hide_msg(){

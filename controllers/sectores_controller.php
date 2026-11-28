@@ -28,7 +28,7 @@ class CONT_sect {
 			);
 			$_SESSION["error"] = "Se ha añadido el sector correctamente :D";
 		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".htmlspecialchars($e);
 		}
 	}
 
@@ -71,7 +71,7 @@ class CONT_sect {
 			);
 			$_SESSION["error"] = "Se ha modificado el sector ".$_POST["sect_nombre"]." correctamente :D";
 		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".htmlspecialchars($e);
 		}
 	}
 
@@ -105,7 +105,7 @@ class CONT_sect {
 			MOD_sect::borrar($e_id);
 			$_SESSION["error"] = "Se ha eliminado el sector ".$resul["sect_nombre"]." :C";
 		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".htmlspecialchars($e);
 		}
 	}
 

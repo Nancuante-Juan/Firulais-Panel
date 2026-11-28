@@ -79,7 +79,7 @@ class CONT_tar{
 				$_SESSION["error"] = "Se ha creado la tarea ".$_POST["tar_nombre"]." correctamente :D";
 			}
 		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".htmlspecialchars($e);
 		}
 	}
 	public static function intentar_crear_modificar_tarea():void{
@@ -142,7 +142,7 @@ class CONT_tar{
 			MOD_tar::borrar( $e_id );
 			$_SESSION["error"] = "Se ha eliminado la tarea ".$chk_exist["tar_nombre"]." :C";
 		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".htmlspecialchars($e);
 		}
 	}
 	public static function intentar_borrar_tarea():void {
@@ -226,7 +226,7 @@ class CONT_tar{
 		try {
 			MOD_tar::desaginar_tareas_de_usuario_que_cambio_sector($usu_id);
 		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".htmlspecialchars($e);
 		}
 	}
 }

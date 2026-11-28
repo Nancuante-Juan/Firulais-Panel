@@ -49,7 +49,7 @@ class CONT_roles{
 			);
 			$_SESSION["error"] = "Se ha añadido el rol correctamente :D";
 		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".htmlspecialchars($e);
 		}
 	}
 	public static function intentar_crear_rol():void{
@@ -112,7 +112,7 @@ class CONT_roles{
 			}
 			$_SESSION["error"] = "Se ha modificado el rol ".$_POST["rol_nombre"]." correctamente :D";
 		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".htmlspecialchars($e);
 		}
 	}
 	public static function intentar_modificar_rol():void{
@@ -151,7 +151,7 @@ class CONT_roles{
 			MOD_rol::borrar( $e_id );
 			$_SESSION["error"] = "Se ha eliminado el rol ".$resul["rol_nombre"]." :C";
 		} catch (Exception $e) {
-			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".htmlspecialchars($e);
 		}
 	}
 	public static function intentar_borrar_rol():void {
