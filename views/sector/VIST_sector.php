@@ -86,7 +86,7 @@ class VIST_sector{
 			<div class='vtext tert'>
 				<div class='color_min texto_peque'>".$elem["sect_ubicac"]."</div>
 			</div>
-			<button type='submit'><img src='assets/icons/edit.png'></button>
+			<button type='submit' title='Editar'><img src='assets/icons/edit.png'></button>
 		</form>";
 	}
 
@@ -101,7 +101,7 @@ class VIST_sector{
 				<h2>".$elem["sect_nombre"]."</h2>
 				<div class='color_min texto_peque'>".$elem["sect_ubicac"]."</div>
 			</div>
-			<button type='submit'><img src='assets/icons/edit.png'></button>
+			<button type='submit' title='Editar'><img src='assets/icons/edit.png'></button>
 		</form>";
 	}
 }

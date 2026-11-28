@@ -110,6 +110,7 @@ class CONT_usu {
 			if (empty($list)){
 				$list = [];
 			}
+			$list = CONT_usu::adj_horas($list);
 			return $list;
 		} catch (Exception $e) {
 			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
@@ -165,11 +166,25 @@ class CONT_usu {
 				}
 			}
 			
+			$lista = CONT_usu::adj_horas($lista);
+
 			return $lista;
 		} catch (Exception $e) {
 			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
 			return [];
 		}
+	}
+
+	public static function adj_horas(array $lista){
+		foreach($lista as $key=>$elem){
+			$lista[$key]["x_entrada"]  = UTIL::minus($elem["usu_entrada"]);
+			$lista[$key]["x_salida"]   = UTIL::minus($elem["usu_salida"]);
+			if ($lista[$key]["x_salida"] < $lista[$key]["x_entrada"]){
+				$lista[$key]["x_salida"] += 24*60;
+			}
+			$lista[$key]["x_horas_debidas"] = $lista[$key]["x_salida"] - $lista[$key]["x_entrada"];
+		}
+		return $lista;
 	}
 
 	public static function recuperar_usuario(int $u_id):array{

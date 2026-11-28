@@ -87,7 +87,7 @@ class VIST_rol {
 			<div class='vtext prima'>
 				<div>".$elem["rol_nombre"]."</div>
 			</div>
-			<button type='submit'><img src='assets/icons/edit.png'></button>
+			<button type='submit' title='Editar'><img src='assets/icons/edit.png'></button>
 		</form>";
 	}
 }

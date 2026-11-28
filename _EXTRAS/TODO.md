@@ -15,3 +15,4 @@
 
 - Vista Kanban para las tareas (si hay tiempo)
 - Mejorar la seguridad del editor de usuarios y roles (si hay tiempo)
+- Bloquear la busqueda de usuarios por numero o correo si el usuario no tiene permiso

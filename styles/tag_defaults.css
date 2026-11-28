@@ -28,7 +28,10 @@
 	--color_fond2: #3F3038;
 	--color_eleme: #604C57;
 	--color_error: #b25350;
-	--color_error_osc: #dab777;
+	--color_error_osc:#dab777;
+	--color_verde:    #1ee342;
+	--color_amarillo: #e3d519;
+	--color_rojo:     #df4618;
 	--espacio_margen: 2.5rem;
 	--espacio_partes: 0.8rem;
 	--espacio_simila: 0.2rem;
@@ -162,8 +165,8 @@ img { object-fit: cover; pointer-events: none; }
 }
 
 @keyframes desv_entrada {
-	from  { opacity: 0; }
-	to    { opacity: 1; }
+	from { opacity: 0; }
+	to   { opacity: 1; }
 }
 
 

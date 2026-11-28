@@ -1,12 +1,14 @@
 <?php
 require_once $_SERVER['DOCUMENT_ROOT']."/frenos.php";
 require_once "controllers/sesiones_controller.php";
+require_once "core/utilidades.php";
 
 class VIST_usu{
 
 	public static function listar_como_opciones_para_tareas(int $sector = 0, mixed $selected = "", $reiniciar_rids = true): array{
 		if ($reiniciar_rids){ $_SESSION["USU_REFS"] = [0 => 0,]; }
 		$lista_usuarios = CONT_usu::listar($sector);
+
 
 		foreach ($lista_usuarios as $elem){
 			if(!SEX::ver_permiso("rol_tare_editar", $elem["sect_id"])){ continue; }
@@ -63,6 +65,7 @@ class VIST_usu{
 				$prev_sector = $elem["sect_id"];
 			}
 			
+
 			VIST_usu::user_item($elem, $hash);
 		}
 		
@@ -75,8 +78,23 @@ class VIST_usu{
 		if (SEX::perm_es("rol_empl_contacto",'no')){
 			if($_SESSION["usuario"]["rol_sector"] != $elem["rol_sector"]){ return; }
 		}
+
+		$estado = "Desconectado";
+		$color = "";
+		if(!empty($elem["ses_expira"])){
+			$estado = "Conectado";
+			$color = "bg_verde";
+		} else {
+			$ahora = UTIL::minus(date("H:i:s"));
+			if($ahora >= $elem["x_entrada"] && $ahora <= $elem["x_salida"]){
+				$estado = "Atrasado";
+				$color = "bg_amarillo";
+			}
+		}
+
 		echo "
 		<form class='item user' action='anadir_usuario' method='post'>
+			<div class='dot' title='$estado'><div class='$color'></div></div>
 			<input type='text' value='".$hash."' class='fuckthisshit' name='fuck_hash_id'> 
 			<div class='vtext prima'>
 				<div>".$elem["usu_nombre_completo"]."</div>
@@ -85,7 +103,7 @@ class VIST_usu{
 			<div class='vtext tert'>
 				<div class='texto_peque color_min'>".$elem["rol_nombre"]."</div>
 			</div>
-			<div class='h gap_partes j_end min_w_2+1_bicon'>";
+			<div class='h gap_partes j_end min_w_2+1+1_bicon'>";
 			if(SEX::ver_permiso("rol_empl_contacto",$elem["rol_sector"])){
 				echo "<div class='grupo h'>";
 				if (!empty($elem["usu_tel"])){
@@ -97,7 +115,8 @@ class VIST_usu{
 				echo "</div>";
 			}
 			if(SEX::ver_permiso("rol_empl_editar",$elem["rol_sector"])){
-				echo "<button type='submit'><img src='assets/icons/edit.png'></button>";
+				echo "<button type='submit' title='Estadísticas'><img src='assets/icons/stats.png'></button>";
+				echo "<button type='submit' title='Editar'><img src='assets/icons/edit.png'></button>";
 			}
 		echo "</div></form>";
 	}

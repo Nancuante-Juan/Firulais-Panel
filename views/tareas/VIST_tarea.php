@@ -47,6 +47,7 @@ class VIST_tarea{
 	public static function tarea_item(array $elem, int $rid): void{
 		echo "
 		<div class='item tarea'>
+			<div class='dot' title=''><div class=''></div></div>
 			<div class='vtext prima'>
 				<div>".$elem["tar_nombre"]."</div>
 				<div class='texto_peque color_min'>".$elem["tar_descripcion"]."</div>
@@ -66,7 +67,7 @@ class VIST_tarea{
 			</form>
 			<form action='". (VIST_tarea::$puede_editar?"editar_tarea":"ver_tarea") ."' method='post'>
 				<input type='text' value='".$rid."' class='fuckthisshit' name='fuck_hash_id' id='fuck_hash_id'>
-				<button type='submit'><img src='assets/icons/expand.png'></button>
+				<button type='submit' title='Ver'><img src='assets/icons/expand.png'></button>
 			</form>
 		</div>";
 	}

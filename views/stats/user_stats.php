@@ -94,6 +94,8 @@ require_once "views/tareas/VIST_tarea.php";
 							<div>X</div>
 							<div>J</div>
 							<div>V</div>
+							<div>S</div>
+							<div>D</div>
 						</div>
 					</div>
 				</div>
@@ -119,6 +121,8 @@ require_once "views/tareas/VIST_tarea.php";
 							<div>X</div>
 							<div>J</div>
 							<div>V</div>
+							<div>S</div>
+							<div>D</div>
 						</div>
 					</div>
 				</div>

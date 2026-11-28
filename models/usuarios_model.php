@@ -1,13 +1,16 @@
 <?php
 require_once $_SERVER['DOCUMENT_ROOT']."/frenos.php";
+date_default_timezone_set("America/Argentina/Rio_Gallegos");
 
 require_once("core/DB.php");
 class MOD_usu {
 
 	public static function listar(): mixed {
-		DB::preparar("SELECT * FROM usuarios u
+		DB::preparar("SELECT *
+					FROM usuarios u
 					JOIN roles r ON u.USU_rol = r.ROL_id
 					JOIN sectores s ON r.ROL_sector = s.SECT_id
+					LEFT OUTER JOIN sesiones sex ON sex.SES_usuari = u.USU_id
 					ORDER BY ROL_sector, USU_nombre_completo;",
 					"listar_usuarios");
 		DB::$com->execute();
@@ -17,6 +20,7 @@ class MOD_usu {
 		DB::preparar("SELECT * FROM usuarios u
 					JOIN roles r ON u.USU_rol = r.ROL_id
 					JOIN sectores s ON r.ROL_sector = s.SECT_id
+					LEFT OUTER JOIN sesiones sex ON sex.SES_usuari = u.USU_id
 					WHERE ROL_sector = :sect
 					ORDER BY USU_nombre_completo;",
 					"listar_usuarios_sector");
@@ -31,6 +35,7 @@ class MOD_usu {
 		DB::preparar("SELECT * FROM usuarios u
 					JOIN roles r ON u.USU_rol = r.ROL_id
 					JOIN sectores s ON r.ROL_sector = s.SECT_id
+					LEFT OUTER JOIN sesiones sex ON sex.SES_usuari = u.USU_id
 					WHERE ".$operacion." ILIKE (:buscar)
 					ORDER BY ROL_sector;",
 					"buscar_usuarios".$operacion);
@@ -42,6 +47,7 @@ class MOD_usu {
 		DB::preparar("SELECT * FROM usuarios u
 					JOIN roles r ON u.USU_rol = r.ROL_id
 					JOIN sectores s ON r.ROL_sector = s.SECT_id
+					LEFT OUTER JOIN sesiones sex ON sex.SES_usuari = u.USU_id
 					WHERE CAST(".$operacion." AS VARCHAR(63)) ILIKE (:buscar)
 					ORDER BY ROL_sector;",
 					"buscar_usuarios_num".$operacion);
@@ -53,6 +59,7 @@ class MOD_usu {
 		DB::preparar("SELECT * FROM usuarios u
 					JOIN roles r ON u.USU_rol = r.ROL_id
 					JOIN sectores s ON r.ROL_sector = s.SECT_id
+					LEFT OUTER JOIN sesiones sex ON sex.SES_usuari = u.USU_id
 					WHERE ".$operacion." ILIKE (:buscar)
 					AND ROL_sector = :sect
 					ORDER BY ROL_sector;",
@@ -66,6 +73,7 @@ class MOD_usu {
 		DB::preparar("SELECT * FROM usuarios u
 					JOIN roles r ON u.USU_rol = r.ROL_id
 					JOIN sectores s ON r.ROL_sector = s.SECT_id
+					LEFT OUTER JOIN sesiones sex ON sex.SES_usuari = u.USU_id
 					WHERE CAST(".$operacion." AS VARCHAR(63)) ILIKE (:buscar)
 					AND ROL_sector = :sect
 					ORDER BY ROL_sector;",

@@ -136,4 +136,11 @@ class UTIL {
 		}
 		return $id;
 	}
+
+
+
+	public static function minus(string $text): float{
+		$spli = explode(":",$text);
+		return intval($spli[0])*60 + intval($spli[1]) + intval($spli[2])*0.01;
+	}
 }
