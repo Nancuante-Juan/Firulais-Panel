@@ -28,6 +28,22 @@ if (!SEX::perm_es("rol_tare_editar", "todos")){
 	}
 }
 
+$ests = [
+	"incompleto"      => "INCOMPLETO",
+	'sin_iniciar'     => "Sin iniciar",
+	'en_proceso'      => "En proceso",
+	'para_evaluacion' => "Para evaluación",
+	'completo'        => "Completo"
+];
+
+
+$puede_mod_estado = true;
+if(SEX::perm_es("rol_tare_editar", "no")){
+	if (($e_dat["tar_asignado"] != $_SESSION["usuario"]["usu_id"]) && !empty($e_dat["tar_asignado"])){
+		$puede_mod_estado = false;
+	}
+}
+
 ?>
 <!DOCTYPE html>
 <html>
@@ -50,7 +66,7 @@ if (!SEX::perm_es("rol_tare_editar", "todos")){
 			<div class="apretao arr"><div class="grad_fade"></div></div>
 			<div class="seccion desc">
 				<?php if(empty($e_dat["tar_descripcion"])):?>
-					<i class="color_min"> La tarea no tiene descripción </i>
+					<i class="color_min"> La tarea no tiene descripción. </i>
 				<?php else: ?>
 					<?= str_replace("\n","<br/>",$e_dat["tar_descripcion"]) ?>
 				<?php endif; ?>
@@ -60,16 +76,23 @@ if (!SEX::perm_es("rol_tare_editar", "todos")){
 		<div class="seccion info">
 			<div class="v w_full">
 				<label for="tar_estado">Estado:</label>
-				<form action='TRY_modestado_tarea' method='post' class="h a_cen w_full">
-					<img src="assets/icons/todo.png" class="icon_sobreizq">
-					<select onchange='this.form.submit()' name='tar_estado' id ='tar_estado' class="icon_debajizq w_full">
-						<option value='sin_iniciar'     <?= $e_dat["tar_estado"]=='sin_iniciar'?"selected":""     ?> >Sin iniciar</option>
-						<option value='en_proceso'      <?= $e_dat["tar_estado"]=='en_proceso'?"selected":""      ?> >En proceso...</option>
-						<option value='para_evaluacion' <?= $e_dat["tar_estado"]=='para_evaluacion'?"selected":"" ?> >Para evaluación</option>
-						<option value='completo'        <?= $e_dat["tar_estado"]=='completo'?"selected":""        ?> >Completo</option>
-					</select>
-					<input type='text' value='<?= $rid ?>' class='fuckthisshit' name='fuck_hash_id' id='fuck_hash_id'>
-				</form>
+				<?php if($puede_mod_estado): ?>
+					<form action='TRY_modestado_tarea' method='post' class="h a_cen w_full">
+						<img src="assets/icons/todo.png" class="icon_sobreizq">
+						<select onchange='this.form.submit()' name='tar_estado' id ='tar_estado' class="icon_debajizq w_full">
+							<option value='sin_iniciar'     <?= $e_dat["tar_estado"]=='sin_iniciar'?"selected":""     ?> >Sin iniciar</option>
+							<option value='en_proceso'      <?= $e_dat["tar_estado"]=='en_proceso'?"selected":""      ?> >En proceso...</option>
+							<option value='para_evaluacion' <?= $e_dat["tar_estado"]=='para_evaluacion'?"selected":"" ?> >Para evaluación</option>
+							<option value='completo'        <?= $e_dat["tar_estado"]=='completo'?"selected":""        ?> >Completo</option>
+						</select>
+						<input type='text' value='<?= $rid ?>' class='fuckthisshit' name='fuck_hash_id' id='fuck_hash_id'>
+					</form>
+				<?php else: ?>
+					<div class="h a_cen">
+						<img src="assets/icons/todo.png" class="icon_sobreizq">
+						<div class="elem disabled def_padd w_full icon_debajizq cut_text"><?= $ests[$e_dat["tar_estado"]] ?></div>
+					</div>
+				<?php endif; ?>
 			</div>
 			<div class="v w_full">
 				<label>Fecha límite:</label>

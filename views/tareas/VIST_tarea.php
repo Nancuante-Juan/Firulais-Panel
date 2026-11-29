@@ -14,10 +14,10 @@ class VIST_tarea{
 
 	public static array $ests = [
 		"incompleto"      => "INCOMPLETO",
-		'sin_iniciar' => "Sin iniciar",
-		'en_proceso' => "En proceso",
+		'sin_iniciar'     => "Sin iniciar",
+		'en_proceso'      => "En proceso",
 		'para_evaluacion' => "Para evaluación",
-		'completo' => "Completo"
+		'completo'        => "Completo"
 	];
 
 	public static function listar():void{
@@ -65,6 +65,13 @@ class VIST_tarea{
 		if (($elem["tar_estado"] != "completo") && (time() > UTIL::unixt($elem["tar_limite"]))){
 			$estado_falso = "incompleto";
 		}
+
+		$puede_mod_estado = true;
+		if(SEX::perm_es("rol_tare_editar", "no")){
+			if (($elem["tar_asignado"] != $_SESSION["usuario"]["usu_id"]) && !empty($elem["tar_asignado"])){
+				$puede_mod_estado = false;
+			}
+		}
 		
 		echo "
 		<div class='item tarea'>
@@ -76,8 +83,9 @@ class VIST_tarea{
 			<div class='vtext tert'>
 				<div class='texto_peque color_min'>".(empty($elem["usu_nombre_completo"])?"Sin asignar":$elem["usu_nombre_completo"])."</div>
 				<div class='texto_peque color_min'>".UTIL::fecha_hora($elem["tar_limite"])."</div>
-			</div>
-			<form action='TRY_modestado_tarea' class='estado_tarea' method='post'>
+			</div>";
+		if ($puede_mod_estado){
+			echo "<form action='TRY_modestado_tarea' class='estado_tarea' method='post'>
 				<input type='text' value='".$rid."' class='fuckthisshit' name='fuck_hash_id' id='fuck_hash_id'>
 				<select onchange='this.form.submit()' name='tar_estado' id ='tar_estado'>
 					<option value='sin_iniciar' ".     ($elem["tar_estado"]=='sin_iniciar'?"selected":"")     .">Sin iniciar</option>
@@ -85,8 +93,11 @@ class VIST_tarea{
 					<option value='para_evaluacion' ". ($elem["tar_estado"]=='para_evaluacion'?"selected":"") .">Para evaluación</option>
 					<option value='completo' ".        ($elem["tar_estado"]=='completo'?"selected":"")        .">Completo</option>
 				</select>
-			</form>
-			<form action='". (VIST_tarea::$puede_editar?"editar_tarea":"ver_tarea") ."' method='post'>
+			</form>";
+		} else {
+			echo "<div style='width:var(--cont_select_width);'></div>";
+		}
+		echo "<form action='". (VIST_tarea::$puede_editar?"editar_tarea":"ver_tarea") ."' method='post'>
 				<input type='text' value='".$rid."' class='fuckthisshit' name='fuck_hash_id' id='fuck_hash_id'>
 				<button type='submit' title='Ver'><img src='assets/icons/expand.png'></button>
 			</form>

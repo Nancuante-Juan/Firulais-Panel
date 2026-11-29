@@ -43,14 +43,14 @@ if (!SEX::ver_permiso_y_redigir("rol_tare_editar", $e_dat["tar_sector"])){ retur
 <div class="filtro">
 <form action='TRY_anadir_tarea' method='post' class="pantalla p_tarea editando">
 	<div class="h j_beetw a_cen title" style="gap:1.6rem;">
-		<textarea class="w_full" name="tar_nombre" id="tar_nombre" maxlength="62"><?= $e_dat["tar_nombre"] ?></textarea>
+		<textarea class="w_full" name="tar_nombre" id="tar_nombre" maxlength="62" placeholder="Título..."><?= $e_dat["tar_nombre"] ?></textarea>
 		<button type='button' class='cerrar_btn' id='dlt_popup_show'><img src='assets/icons/delete.png' alt='Eliminar'></button>
 		<a href="/tareas" class="cerrar_btn"><img src="assets/icons/close.png" alt="X Cerrar"></a>
 	</div>
 	<div class="h gap_margen w_full">
 		<div class="v lat_izq editando">
 			<div class="apretao arr"><div class="grad_fade"></div></div>
-			<textarea class="desc" name="tar_descripcion" id="tar_descripcion" maxlength="5999"><?= $e_dat["tar_descripcion"] ?></textarea>
+			<textarea class="desc" name="tar_descripcion" id="tar_descripcion" maxlength="5999" placeholder="Escribe aquí la descripción..."><?= $e_dat["tar_descripcion"] ?></textarea>
 			<div class="apretao aba"><div class="grad_fade"></div></div>
 		</div>
 		<div class="seccion info editando">

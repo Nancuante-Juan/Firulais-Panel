@@ -2,10 +2,18 @@
 require_once $_SERVER['DOCUMENT_ROOT']."/frenos.php";
 
 require_once "models/tareas_model.php";
+require_once "controllers/sesiones_controller.php";
 require_once "core/utilidades.php";
 class CONT_tar{
 	public static array $estados_posibles = ['sin_iniciar', 'en_proceso', 'para_evaluacion', 'completo'];
 	public static array $tipos_de_busq = ['tar_nombre', 'tar_descripcion', 'usu_nombre_completo'];
+
+	public static array $estados_msg = [
+		'sin_iniciar' => "sin iniciar",
+		'en_proceso' => "en proceso..",
+		'para_evaluacion' => "para evaluación",
+		'completo' => "completa"
+	];
 
 
 	private static function crearmodificar():void {
@@ -107,15 +115,26 @@ class CONT_tar{
 		
 		$chk_exist = MOD_tar::tarea_especifica($e_id);
 		if (empty($chk_exist)){ $_SESSION["error"] .= "ERROR: la tarea no existe.<br/>"; return; }
-
-		
 		if (!SEX::perm_es("rol_tare_editar", "todos")){
 			if (!$_SESSION["usuario"]["rol_sector"] == $chk_exist["tar_sector"]){
 				$_SESSION["error"] .= "ERROR: no tienes acceso a esta tarea.<br/>"; return;
 			}
 		}
+		if (SEX::perm_es("rol_tare_editar", "no")){
+			if (($chk_exist["tar_asignado"] != $_SESSION["usuario"]["usu_id"]) && !empty($chk_exist["tar_asignado"])){
+				$_SESSION["error"] .= "ERROR: no puedes modificar tareas de los demás.<br/>"; return;
+			}
+		}
 
-		MOD_tar::modificar_estado($e_id, $_POST["tar_estado"]);
+		try {
+			if (empty($chk_exist["tar_asignado"])){
+				MOD_tar::modificar_asignado($e_id, $_SESSION["usuario"]["usu_id"]);
+			}
+			MOD_tar::modificar_estado($e_id, $_POST["tar_estado"]);
+			$_SESSION["error"] = $chk_exist["tar_nombre"]." se ha marcado como ".CONT_tar::$estados_msg[$_POST["tar_estado"]].".";
+		} catch (Exception $e) {
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".htmlspecialchars($e);
+		}
 	}
 	public static function intentar_modificar_estado_tarea():void{
 		CONT_tar::modificar_estado_tarea();

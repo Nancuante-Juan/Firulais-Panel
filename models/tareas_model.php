@@ -101,10 +101,21 @@ class MOD_tar {
 
 	public static function modificar_estado(int $id, string $estado): void {
 		DB::preparar("UPDATE tareas SET
-			TAR_estado      = :estado
-			WHERE TAR_id = :id;", "modificar_tareas");
+			TAR_estado = :estado
+			WHERE TAR_id = :id;", "modificar_tarea_estado");
 		DB::$com->bindParam(':id',     $id);
 		DB::$com->bindParam(':estado', $estado);
+		DB::$com->execute();
+	}
+
+
+
+	public static function modificar_asignado(int $id, string $asignado): void {
+		DB::preparar("UPDATE tareas SET
+			TAR_asignado = :asig
+			WHERE TAR_id = :id;", "modificar_tarea_asignado");
+		DB::$com->bindParam(':id',     $id);
+		DB::$com->bindParam(':asig', $asignado);
 		DB::$com->execute();
 	}
 
