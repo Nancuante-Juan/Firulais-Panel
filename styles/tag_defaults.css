@@ -126,7 +126,7 @@ label {
 	padding-bottom: var(--espacio_simila);
 }
 
-h1, h2, h3 { margin-top: 0; margin-bottom: 0; }
+h1, h2, h3 { text-rendering: optimizeLegibility; margin-top: 0; margin-bottom: 0; }
 h1 { font-size: 2.4rem; line-height: 2.2rem; font-weight: 700; }
 h2 { font-size: 1.5rem; line-height: 1.4rem; font-weight: 500; }
 

@@ -209,6 +209,7 @@
 	text-orientation: sideways;
 	transform: rotate(-180deg);
 	white-space: nowrap;
+	text-rendering: optimizeLegibility;
 }
 .username {
 	position: fixed;
