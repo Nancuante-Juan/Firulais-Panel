@@ -88,7 +88,7 @@ class VIST_usu{
 			$ahora = UTIL::minus(date("H:i:s"));
 			if($ahora >= $elem["x_entrada"] && $ahora <= $elem["x_salida"]){
 				$estado = "Atrasado";
-				$color = "bg_amarillo";
+				$color = "bg_rojo";
 			}
 		}
 
@@ -98,7 +98,7 @@ class VIST_usu{
 			<input type='text' value='".$hash."' class='fuckthisshit' name='fuck_hash_id'> 
 			<div class='vtext prima'>
 				<div>".$elem["usu_nombre_completo"]."</div>
-				<div class='texto_peque color_min'>".number_format($elem["usu_dni"],0," ", ".")." (".number_format($elem["usu_cuil"],0," ", ".").")</div>
+				<div class='texto_peque color_min'>".number_format($elem["usu_dni"],0,"", ".")." (".number_format($elem["usu_cuil"],0,"", ".").")</div>
 			</div>
 			<div class='vtext tert'>
 				<div class='texto_peque color_min'>".$elem["rol_nombre"]."</div>

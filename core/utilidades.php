@@ -143,4 +143,11 @@ class UTIL {
 		$spli = explode(":",$text);
 		return intval($spli[0])*60 + intval($spli[1]) + intval($spli[2])*0.01;
 	}
+
+	public static function unixt(string $text){
+		$spli = explode(" ",$text);
+		$dia  = explode("-",$spli[0]);
+		$hora = explode(":",$spli[1]);
+		return mktime($hora[0],$hora[1],$hora[2],$dia[1],$dia[2],$dia[0]);
+	}
 }

@@ -103,7 +103,7 @@ require_once "views/tareas/VIST_tarea.php";
 
 			
 			<div class="v gap_partes">
-				<h2>Productividad</h2>
+				<h2>Productividad por jornada</h2>
 				<div class="container">
 					<div class="h">
 						<div class="apretao izq"><div class="grad_fade"></div></div>

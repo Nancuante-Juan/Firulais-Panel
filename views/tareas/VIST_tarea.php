@@ -5,6 +5,7 @@ require_once "controllers/sesiones_controller.php";
 class VIST_tarea{
 	public static bool $puede_editar;
 	public static array $colores = [
+		"incompleto"      => "bg_rojo",
 		"sin_iniciar"     => "",
 		"en_proceso"      => "bg_amarillo",
 		"para_evaluacion" => "bg_cyan",
@@ -12,6 +13,7 @@ class VIST_tarea{
 	];
 
 	public static array $ests = [
+		"incompleto"      => "INCOMPLETO",
 		'sin_iniciar' => "Sin iniciar",
 		'en_proceso' => "En proceso",
 		'para_evaluacion' => "Para evaluación",
@@ -59,9 +61,14 @@ class VIST_tarea{
 	}
 
 	public static function tarea_item(array $elem, int $rid): void{
+		$estado_falso = $elem["tar_estado"];
+		if (($elem["tar_estado"] != "completo") && (time() > UTIL::unixt($elem["tar_limite"]))){
+			$estado_falso = "incompleto";
+		}
+		
 		echo "
 		<div class='item tarea'>
-			<div class='dot' title='".VIST_tarea::$ests[$elem["tar_estado"]]."'><div class='".VIST_tarea::$colores[$elem["tar_estado"]]."'></div></div>
+			<div class='dot' title='".VIST_tarea::$ests[$estado_falso]."'><div class='".VIST_tarea::$colores[$estado_falso]."'></div></div>
 			<div class='vtext prima'>
 				<div>".$elem["tar_nombre"]."</div>
 				<div class='texto_peque color_min'>".$elem["tar_descripcion"]."</div>
