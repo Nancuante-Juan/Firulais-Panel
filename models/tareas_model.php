@@ -5,22 +5,36 @@ require_once("core/DB.php");
 class MOD_tar {
 
 	public static function listar(int $sect): mixed {
-		DB::preparar("SELECT * FROM tareas t
-					LEFT OUTER JOIN usuarios u ON t.TAR_asignado = u.USU_id
-					WHERE TAR_sector = :sect
-					ORDER BY TAR_estado ASC, TAR_limite ASC;",
-					"listar_tareas");
+		$usu = $_SESSION["usuario"]["usu_id"];
+		DB::preparar("
+		SELECT *,
+		(COALESCE((t.TAR_asignado = :usu), FALSE)
+		AND NOT((tar_estado = 'completo')
+		OR (tar_estado = 'para_evaluacion'))) AS x_es_usuario
+		FROM tareas t
+		LEFT OUTER JOIN usuarios u ON t.TAR_asignado = u.USU_id
+		WHERE TAR_sector = :sect
+		ORDER BY x_es_usuario DESC, TAR_estado ASC, TAR_limite ASC;",
+		"listar_tareas");
+		DB::$com->bindParam(':usu', $usu);
 		DB::$com->bindParam(':sect', $sect);
 		DB::$com->execute();
 		return DB::$com->fetchAll();
 	}
 	public static function buscar(string $busqueda, string $operacion, int $sect): mixed {
-		DB::preparar("SELECT * FROM tareas t
-					LEFT OUTER JOIN usuarios u ON t.TAR_asignado = u.USU_id
-					WHERE ".$operacion." ILIKE (:buscar)
-					AND TAR_sector = :sect
-					ORDER BY TAR_estado ASC, TAR_limite ASC;",
-					"buscar_tareas_".$operacion);
+		$usu = $_SESSION["usuario"]["usu_id"];
+		DB::preparar("
+		SELECT *,
+		(COALESCE((t.TAR_asignado = :usu), FALSE)
+		AND NOT((tar_estado = 'completo')
+		OR (tar_estado = 'para_evaluacion'))) AS x_es_usuario
+		FROM tareas t
+		LEFT OUTER JOIN usuarios u ON t.TAR_asignado = u.USU_id
+		WHERE ".$operacion." ILIKE (:buscar)
+		AND TAR_sector = :sect
+		ORDER BY x_es_usuario DESC, TAR_estado ASC, TAR_limite ASC;",
+		"buscar_tareas_".$operacion);
+		DB::$com->bindParam(':usu', $usu);
 		DB::$com->bindParam(':sect', $sect);
 		DB::$com->bindParam(':buscar', $busqueda);
 		DB::$com->execute();

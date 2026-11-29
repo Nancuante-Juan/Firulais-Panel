@@ -81,7 +81,7 @@ $_SESSION["EDIT_TAR"] = -99;
 			</script>
 		</div>
 		<div class="view">
-			<div class="content">
+			<div class="content big_ass_padding">
 				<div class="h a_cen">
 					<h1 class="w_full">Tareas</h1>
 					<?php if(SEX::perm_es("rol_tare_editar", "todos")): ?>

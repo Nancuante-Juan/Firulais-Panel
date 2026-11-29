@@ -4,6 +4,12 @@ require_once "controllers/sesiones_controller.php";
 
 class VIST_tarea{
 	public static bool $puede_editar;
+	public static array $colores = [
+		"sin_iniciar"     => "",
+		"en_proceso"      => "bg_amarillo",
+		"para_evaluacion" => "bg_cyan",
+		"completo"        => "bg_verde"
+	];
 
 	public static array $ests = [
 		'sin_iniciar' => "Sin iniciar",
@@ -22,18 +28,26 @@ class VIST_tarea{
 			echo "<div class='noresultados tar'><img src='assets/icons/nothing-to-do.png'>No hay tareas por hacer</div>";
 			return;
 		}
-		
+
 		$prev_estado = -1;
 		foreach ($lista as $elem){
-			if ($prev_estado != $elem["tar_estado"]){
+			$est = "";
+			$anad_tit = "";
+			if ($elem["tar_estado"] == 'para_evaluacion' || $elem["tar_estado"] == 'completo'){
+				$est = $elem["tar_estado"];
+			}else {
+				$est = $elem["tar_estado"].$elem["x_es_usuario"];
+				$anad_tit = " por ti";
+			}
+			if ($prev_estado != $est){
 				if ($prev_estado != -1){
 					echo "</div></div>";
 				}
 				echo "
 				<div class='v gap_partes'>
-				<h2 class='w_full'>". VIST_tarea::$ests[$elem["tar_estado"]] ."</h2>
+				<h2 class='w_full'>". VIST_tarea::$ests[$elem["tar_estado"]].($elem["x_es_usuario"]?$anad_tit:"")."</h2>
 				<div class='lista'>";
-				$prev_estado = $elem["tar_estado"];
+				$prev_estado = $est;
 			}
 			
 			$rid = UTIL::unrid($_SESSION["TAR_REFS"]); # random id
@@ -41,13 +55,13 @@ class VIST_tarea{
 			VIST_tarea::tarea_item($elem,$rid);
 		}
 		
-		echo "</div></div>  <div></div><div></div><div></div>";
+		echo "</div></div>";
 	}
 
 	public static function tarea_item(array $elem, int $rid): void{
 		echo "
 		<div class='item tarea'>
-			<div class='dot' title=''><div class=''></div></div>
+			<div class='dot' title='".VIST_tarea::$ests[$elem["tar_estado"]]."'><div class='".VIST_tarea::$colores[$elem["tar_estado"]]."'></div></div>
 			<div class='vtext prima'>
 				<div>".$elem["tar_nombre"]."</div>
 				<div class='texto_peque color_min'>".$elem["tar_descripcion"]."</div>

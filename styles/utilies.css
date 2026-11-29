@@ -33,6 +33,7 @@
 	white-space   : nowrap;
 }
 .cut_text { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.big_ass_padding { padding-bottom: 8rem; }
 
 
 /* COLORES */
@@ -41,6 +42,7 @@
 .secundario  { background-color: var(--color_secun); }
 .elem        { background-color: var(--color_eleme); }
 .bg_verde    { background-color: var(--color_verde); }
+.bg_cyan     { background-color: var(--color_cyan); }
 .bg_amarillo { background-color: var(--color_amarillo); }
 .bg_rojo     { background-color: var(--color_rojo); }
 .texto_peque { font-size: var(--texto_peque); }

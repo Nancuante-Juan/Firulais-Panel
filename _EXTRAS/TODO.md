@@ -1,6 +1,5 @@
 - Mostrar si el empleado esta activo o atrasado
 - tareas
-	- Priorizar las tareas asignadas a mi
 	- Los usuario con permiso "no" en las tareas no pueden progresar las tareas de los demas
 	- Llevar un control de las tareas completadas y avanzadas por dia
 - Llevar un control de si el empleado llega atrasado y las horas trabajadas por día

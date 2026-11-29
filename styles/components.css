@@ -108,7 +108,7 @@
 .item.sector > .vtext.prima { max-width: calc(var(--content-w) - var(--cont_3elem_gaps) - var(--cont_tert_width) - var(--cont_1button_width)); }
 .item.tarea>form.estado_tarea { width: var(--cont_select_width); }
 .item.tarea>form.estado_tarea>select { width: calc(100% - var(--espacio_paddin_h) * 2); overflow: hidden; }
-.item.tarea > .vtext.prima { max-width: calc(var(--content-w) - var(--cont_4elem_gaps) - var(--cont_tert_width) - var(--cont_select_width) - var(--cont_1button_width)); }
+.item.tarea > .vtext.prima { max-width: calc(var(--content-w) - 0.4rem - var(--cont_5elem_gaps) - var(--cont_tert_width) - var(--cont_select_width) - var(--cont_1button_width)); }
 
 .header.sector.editable > .v { max-width: calc(var(--content-w) - var(--espacio_partes) - var(--cont_1button_width)); }
 
@@ -133,7 +133,7 @@
 	min-height: 0.4rem;
 	max-height: 2rem;
 	border-radius: 0.2rem;
-	transition: 700ms cubic-bezier(1, -2, 0.7, 1);
+	transition: 700ms cubic-bezier(1, -2, 0.9, 1);
 	transition-property: height;
 }
 .dot:hover > * { height: 1.2rem; }
@@ -258,7 +258,7 @@
 	align-items:   center;
 	justify-content: center;
 }
-.noresultados.tar { height: 50vh; }
+.noresultados.tar { height: 50vh; margin-bottom:-8rem; }
 .noresultados > img { height: 14rem; }
 
 
