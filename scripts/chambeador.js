@@ -15,7 +15,6 @@ onconnect = (e) => {
 	port.onmessage = (e) => {
 		clearTimeout(timer);
 		timer = setTimeout(llamar_a_extender, e.data.tiempo);
-		port.postMessage(e.data.tiempo/1000);
 	};
 };
 
