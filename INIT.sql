@@ -1,4 +1,5 @@
 -- RESET
+DROP TABLE estadisticas;
 DROP TABLE tareas;
 DROP TABLE sesiones;
 DROP TABLE usuarios;
@@ -45,7 +46,8 @@ CREATE TABLE usuarios (
 CREATE TABLE sesiones (
 	SES_id     BIGINT PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
 	SES_client VARCHAR(129) NOT NULL,
-	SES_expira TIMESTAMP DEFAULT current_timestamp + '1 hour' NOT NULL,
+	SES_inicia TIMESTAMP DEFAULT current_timestamp NOT NULL,
+	SES_expira TIMESTAMP DEFAULT (current_timestamp + '10 minute') NOT NULL,
 	SES_usuari BIGINT NOT NULL REFERENCES usuarios ON DELETE CASCADE
 );
 
@@ -56,7 +58,17 @@ CREATE TABLE tareas (
 	TAR_asignado    BIGINT REFERENCES usuarios ON DELETE SET NULL,
 	TAR_sector      INT NOT NULL REFERENCES sectores ON DELETE CASCADE,
 	TAR_limite      TIMESTAMP NOT NULL,
-	TAR_estado      ESTADO
+	TAR_estado      ESTADO,
+	TAR_terminado   DATE
+);
+
+CREATE TABLE estadisticas (
+	STA_dia           DATE NOT NULL,
+	STA_usuario       BIGINT NOT NULL REFERENCES usuarios ON DELETE CASCADE,
+	STA_atraso        SMALLINT NOT NULL,
+	STA_horas_trabaja SMALLINT NOT NULL,
+	STA_horas_debidas SMALLINT NOT NULL,
+	STA_tareas_comp   SMALLINT DEFAULT 0 NOT NULL
 );
 
 INSERT INTO sectores VALUES (

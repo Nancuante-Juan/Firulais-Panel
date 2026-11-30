@@ -1,6 +1,21 @@
 <?php
-$URI = explode("?", $_SERVER['REQUEST_URI'])[0];
+require_once "core/DB.php";
+DB::establish_connection();
 session_start();
+$OP = $_POST["operacion"];
+if (!empty($OP)){
+	switch ($OP) {
+		case "ext_sesion":
+			require_once "controllers/sesiones_controller.php";
+			echo SEX::extender_sesion($_COOKIE["SEX_HASH"]);
+			break;
+	}
+	exit;
+}
+
+
+
+$URI = explode("?", $_SERVER['REQUEST_URI'])[0];
 if ($URI == "/php"){ #NOTA: Borrar antes de mandar al profe
 	foreach($_SESSION as $key => $value){
 		echo "<b>$key: </b>";
@@ -10,12 +25,10 @@ if ($URI == "/php"){ #NOTA: Borrar antes de mandar al profe
 	phpinfo();
 	return;
 }
-require_once "core/DB.php";
+
 require_once "controllers/sesiones_controller.php";
-DB::establish_connection();
-
-
-if (SEX::verificar_login()){
+$inicio_sesion = SEX::verificar_login();
+if ($inicio_sesion){
 	switch ($URI) {
 		case '/':
 			header('Location: /bienvenida'); break;
@@ -94,8 +107,8 @@ if (SEX::verificar_login()){
 			CONT_tar::intentar_borrar_tarea();
 			break;
 		default:
-			http_response_code(404);
 			$_SESSION["error"] =  "ERROR 404: La página solicitada no existe.";
+			http_response_code(404);
 			header('Location: /bienvenida');
 			break;
 	}
@@ -110,9 +123,11 @@ if (SEX::verificar_login()){
 			CONT_usu::intentar_iniciar();
 			break;
 		default:
-			http_response_code(404);
 			$_SESSION["error"] =  "ERROR 404: La página solicitada no existe, o expiro la sesión.";
+			http_response_code(404);
 			header('Location: /');
 			break;
 	}
 }
+
+require_once "al_final_de_todos.php";

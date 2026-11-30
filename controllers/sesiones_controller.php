@@ -3,6 +3,7 @@ require_once $_SERVER['DOCUMENT_ROOT']."/frenos.php";
 
 require_once "models/sesiones_model.php";
 require_once "controllers/usuarios_controller.php";
+require_once "core/utilidades.php";
 
 class SEX {
 	public static array $esta_posibles = ['no', 'sector', 'todos'];
@@ -102,5 +103,26 @@ class SEX {
 			header('Location: /lista');
 		}
 		return $puede;
+	}
+
+
+	public static function tiempo_restante(): float{
+		try {
+			$t = MOD_sex::ver_tiempos($_COOKIE["SEX_HASH"]);
+			return 540 - (time() - UTIL::unixt($t["ses_inicia"]));
+		} catch (Exception $e) {
+			$_SESSION["error"] = "No se pudo acceder a la DB.<br/>".$e;
+			return -999999;
+		}
+	}
+
+	public static function extender_sesion(string $cook) : string{
+		if (empty($cook)){ return "¿Quien eres?"; }
+		try {
+			MOD_sex::extender_sesion($cook);
+			return "Sesión renovada con éxito";
+		} catch (Exception $e) {
+			return "No se pudo acceder a la DB. ".$e;
+		}
 	}
 }

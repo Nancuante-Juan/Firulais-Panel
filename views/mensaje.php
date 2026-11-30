@@ -1,14 +1,6 @@
 <?php
 require_once $_SERVER['DOCUMENT_ROOT']."/frenos.php";
-?>
 
-<noscript>
-	<img src="assets/FP_Logo.svg">
-	<div>Está pagina require de JavaScript para poder funcionar, por favor habilitalo, o has una excepción para esta página.</div> 
-	<div>Si tienes alguna duda consulta a alguien del departamento de informática de la empresa.</div>
-</noscript>
-
-<?php
 if(empty($_SESSION["error"])){
 	return;
 }

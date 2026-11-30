@@ -19,7 +19,6 @@ export function guardar_datos(key, def){
 export function borrar_datos(key){
 	localStorage.removeItem(key);
 }
-
 // REVISA SI ES COMPATIBLE // https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API/Using_the_Web_Storage_API
 function ALMAC_FUNCIONA() {
 	let storage;
@@ -38,4 +37,16 @@ function ALMAC_FUNCIONA() {
 			storage.length !== 0
 		);
 	}
+}
+
+
+
+export function init_cookies(){
+	var cook = {};
+	var todas = document.cookie.split("; ");
+	for (const elem of todas){
+		var temp2 = elem.split("=");
+		cook[temp2[0]] = temp2[1];
+	}
+	return cook;
 }
