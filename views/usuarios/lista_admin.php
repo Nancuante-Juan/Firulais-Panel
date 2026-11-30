@@ -47,11 +47,13 @@ require_once "core/utilidades.php"
 					<option value="usu_nombre_completo" <?= $_GET["t"]=="usu_nombre_completo" ? "selected":""?>>Buscar por nombre completo</option>
 					<option value="usu_nombre" <?= $_GET["t"]=="usu_nombre" ? "selected":""?>>Buscar por nombre de usuario</option>
 					<option value="usu_dni" <?= $_GET["t"]=="usu_dni" ? "selected":""?>>Buscar por DNI</option>
-					<option value="usu_tel" <?= $_GET["t"]=="usu_tel" ? "selected":""?>>Buscar por teléfono</option>
-					<option value="usu_correo" <?= $_GET["t"]=="usu_correo" ? "selected":""?>>Buscar por correo</option>
+					<?php if(!SEX::perm_es("rol_empl_contacto", "no")): ?>
+						<option value="usu_tel" <?= $_GET["t"]=="usu_tel" ? "selected":""?>>Buscar por teléfono</option>
+						<option value="usu_correo" <?= $_GET["t"]=="usu_correo" ? "selected":""?>>Buscar por correo</option>
+					<?php endif; ?>
 					<option value="rol_nombre" <?= $_GET["t"]=="rol_nombre" ? "selected":""?>>Buscar por rol</option>
-					<?php if(SEX::perm_es("rol_empl_editar", "todos")): ?>
-					<option value="sect_nombre" <?= $_GET["t"]=="sect_nombre" ? "selected":""?>>Buscar por sector</option>
+					<?php if(SEX::perm_es("rol_empl_contacto", "todos")): ?>
+						<option value="sect_nombre" <?= $_GET["t"]=="sect_nombre" ? "selected":""?>>Buscar por sector</option>
 					<?php endif; ?>
 				</select>
 			</form>

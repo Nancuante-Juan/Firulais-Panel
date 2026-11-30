@@ -132,12 +132,20 @@ class CONT_usu {
 			$convert = false;
 			if (isset($_GET["t"])){
 				if (!empty($_GET["t"])){
-					$TIPOS = ["usu_nombre_completo","usu_nombre","usu_dni","usu_tel","usu_correo","rol_nombre","sect_nombre"];
+					$TIPOS = [];
+					$TIPOS = ["usu_nombre_completo","usu_nombre","usu_dni","rol_nombre","sect_nombre"];
+					if (!SEX::perm_es("rol_empl_contacto", "no")){
+						$TIPOS[] = ["usu_tel"];
+						$TIPOS[] = ["usu_correo"];
+					}
+					if (SEX::perm_es("rol_empl_contacto", "todos")){
+						$TIPOS[] = ["sect_nombre"];
+					}
 					if (in_array($_GET["t"],$TIPOS)){
 						$t = $_GET["t"];
 					}
 					$TIPOS_NUM = ["usu_dni","usu_tel"];
-					if (in_array($_GET["t"],$TIPOS_NUM)){
+					if (in_array($t,$TIPOS_NUM)){
 						$convert = true;
 					}
 				}
