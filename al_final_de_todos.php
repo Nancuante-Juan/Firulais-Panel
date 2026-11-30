@@ -14,13 +14,9 @@ require_once "controllers/sesiones_controller.php";
 ?>
 
 <script type="module">
-setTimeout(llamar_a_extender, <?= json_encode(SEX::tiempo_restante()) ?> *1000);
-
-function llamar_a_extender(){
-	const xhttp = new XMLHttpRequest();
-	xhttp.open("POST", "meencantaelpene", false);
-	xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
-	xhttp.send("operacion=ext_sesion");
-	setTimeout(llamar_a_extender, 9*60*1000);
-}
+const chambeador = new SharedWorker("scripts/chambeador.js", { extendedLifetime: true });
+chambeador.port.postMessage({ tiempo: ( <?= json_encode(SEX::tiempo_restante()) ?> *1000) });
+chambeador.port.onmessage = (e) => {
+	console.log(e.data);
+};
 </script>
