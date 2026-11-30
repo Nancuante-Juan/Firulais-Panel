@@ -21,6 +21,6 @@ function llamar_a_extender(){
 	xhttp.open("POST", "meencantaelpene", false);
 	xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
 	xhttp.send("operacion=ext_sesion");
-	setTimeout(llamar_a_extender, <?= json_encode(SEX::tiempo_restante()) ?> *1000);
+	setTimeout(llamar_a_extender, 9*60*1000);
 }
 </script>

@@ -109,7 +109,7 @@ class SEX {
 	public static function tiempo_restante(): float{
 		try {
 			$t = MOD_sex::ver_tiempos($_COOKIE["SEX_HASH"]);
-			return 540 - (time() - UTIL::unixt($t["ses_inicia"]));
+			return UTIL::unixt($t["ses_expira"]) - time() - 60;
 		} catch (Exception $e) {
 			$_SESSION["error"] = "No se pudo acceder a la DB.<br/>".$e;
 			return -999999;
