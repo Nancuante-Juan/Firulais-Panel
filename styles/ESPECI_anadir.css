@@ -11,8 +11,8 @@ body {
 	max-height: 100vh;
 	min-width : 100vw;
 	max-width : 100vw;
-	backdrop-filter: saturate(0%) blur(4px) brightness(40%);
-	-webkit-backdrop-filter: saturate(0%) blur(4px) brightness(40%);
+	backdrop-filter: saturate(0%) blur(4px) brightness(35%);
+	-webkit-backdrop-filter: saturate(0%) blur(4px) brightness(35%);
 	display: flex;
 	justify-content: center;
 	align-items: center;

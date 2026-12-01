@@ -29,10 +29,10 @@
 	--color_eleme: #604C57;
 	--color_error: #b25350;
 	--color_error_osc:#dab777;
-	--color_verde:    #1ee342;
-	--color_cyan:     #00ceac;
-	--color_amarillo: #e3d519;
-	--color_rojo:     #df4618;
+	--color_verde:    #31c14b;
+	--color_cyan:     #45c8b2;
+	--color_amarillo: #ccc012;
+	--color_rojo:     #aa361c;
 	--espacio_margen: 2.5rem;
 	--espacio_partes: 0.8rem;
 	--espacio_simila: 0.2rem;
@@ -136,14 +136,20 @@ img { object-fit: cover; pointer-events: none; }
 .progress {
 	display: flex;
 	background-color: var(--color_fond0);
-	border-radius: 0.5rem;
+	border-radius: 0.4rem;
 	width: 100%;
-	height: 1rem;
+	height: 2rem;
+	overflow: hidden;
 }
 .progress > div{
 	background-color: var(--color_secun);
-	border-radius: 0.5rem;
 	height: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-wrap: nowrap;
+	overflow: hidden;
 }
 
 @keyframes parpadeo {

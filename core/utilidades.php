@@ -151,4 +151,8 @@ class UTIL {
 		$hora = explode(":",$basura[0]);
 		return mktime($hora[0],$hora[1],$hora[2],$dia[1],$dia[2],$dia[0]);
 	}
+
+	public static function clamp(int $value, int $min, int $max):int{
+		return min(max($value,$min),$max);
+	}
 }

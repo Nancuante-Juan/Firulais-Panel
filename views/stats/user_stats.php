@@ -3,6 +3,9 @@ require_once $_SERVER['DOCUMENT_ROOT']."/frenos.php";
 
 require_once "core/utilidades.php";
 require_once "views/tareas/VIST_tarea.php";
+require_once "views/stats/VIST_estadisticas.php";
+VIST_sta::refrescar($_SESSION["usuario"]["usu_id"]);
+
 ?>
 <!DOCTYPE html>
 <html>
@@ -44,62 +47,9 @@ require_once "views/tareas/VIST_tarea.php";
 				<a href="/TRY_cerrar_sesion"><img src="assets/icons/exit.png"> Cerrar sesión</a>
 			</div>
 
-			<div class="v gap_partes">
-				<h2>Jornada</h2>
-				<div class="container">
-					<div class="v gap_partes">
-						<div class='v'>
-							Has completado un 10% de tu Jornada.
-							<div class="progress">
-								<div style="width:10%;"></div>
-							</div>
-						</div>
+			<?php VIST_sta::jornada(); ?>
 
-						<div class="v color_min texto_peque">
-							Llegaste 30 minutos tarde.<br/>
-							Te tomaste 20 minutos de descanso.<br/>
-							Te quedan 420 minutos de jornada.<br/>
-						</div>
-					</div>
-				</div>
-			</div>
-
-			<div class="v gap_partes">
-				<div class="h a_cen">
-					<h2 class="w_full">Regresa al trabajo</h2>
-					<a href="/tareas"><img src="assets/icons/right.png">Ver todas las tareas</a>
-				</div>
-				<div class="lista">
-					<?php
-					?>
-				</div>
-			</div>
-
-			<div class="v gap_partes">
-				<h2>Pases</h2>
-				<div class="container">
-					<div class="h">
-						<div class="apretao izq"><div class="grad_fade"></div></div>
-						<div class="calor">
-							<?php
-							for ($i = 1; $i <= 1000; $i++) {
-								echo "<div class='dia'></div>";
-							}
-							?>
-						</div>
-						<div class="apretao der"><div class="grad_fade"></div></div>
-						<div class="dias">
-							<div>L</div>
-							<div>M</div>
-							<div>X</div>
-							<div>J</div>
-							<div>V</div>
-							<div>S</div>
-							<div>D</div>
-						</div>
-					</div>
-				</div>
-			</div>
+			<?php VIST_sta::calor_pases(); ?>
 			
 			<div class="v gap_partes">
 				<h2>Productividad por jornada</h2>
@@ -108,13 +58,14 @@ require_once "views/tareas/VIST_tarea.php";
 						<div class="apretao izq"><div class="grad_fade"></div></div>
 						<div class="calor">
 							<?php
-							for ($i = 1; $i <= 1000; $i++) {
+							for ($i = 1; $i <= 1001; $i++) {
 								echo "<div class='dia'></div>";
 							}
 							?>
 						</div>
 						<div class="apretao der"><div class="grad_fade"></div></div>
 						<div class="dias">
+							<div></div>
 							<div>L</div>
 							<div>M</div>
 							<div>X</div>

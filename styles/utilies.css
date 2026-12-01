@@ -11,6 +11,7 @@
 .j_beetw {justify-content: space-between;}
 .j_cen {justify-content: center;}
 .j_end {justify-content: end;}
+.a_sta {align-items: start;}
 .a_cen {align-items: center;}
 .a_end {align-items: end;}
 .no_display { display: none !important; }

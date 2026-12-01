@@ -72,10 +72,11 @@ class MOD_sta {
 	public static function leer(int $usuario): mixed{
 		DB::preparar("
 		SELECT * FROM estadisticas
-		AND STA_usuario = :usuario;"
+		WHERE STA_usuario = :usuario
+		ORDER BY STA_dia;"
 		, "leer_estadisctica");
 		DB::$com->bindParam(':usuario', $usuario);
 		DB::$com->execute();
-		return DB::$com->fetch();
+		return DB::$com->fetchAll();
 	}
 }

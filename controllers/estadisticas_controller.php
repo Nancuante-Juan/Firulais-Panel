@@ -15,6 +15,16 @@ class CONT_sta{
 			return [];
 		}
 	}
+	public static function leer(int $usu) : array{
+		try{
+			$lista = MOD_sta::leer($usu);
+			if (empty($lista)) { return []; }
+			return $lista;
+		} catch (Exception $e) {
+			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".htmlspecialchars($e);
+			return [];
+		}
+	}
 
 	public static function intentar_crear_estadistica(string $dia = "", int $usu = 0): void{
 		if (empty($_SESSION["usuario"])){
