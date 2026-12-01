@@ -147,7 +147,8 @@ class UTIL {
 	public static function unixt(string $text){
 		$spli = explode(" ",$text);
 		$dia  = explode("-",$spli[0]);
-		$hora = explode(":",$spli[1]);
+		$basura = explode(".",$spli[1]);
+		$hora = explode(":",$basura[0]);
 		return mktime($hora[0],$hora[1],$hora[2],$dia[1],$dia[2],$dia[0]);
 	}
 }

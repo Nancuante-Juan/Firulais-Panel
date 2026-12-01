@@ -18,12 +18,17 @@ class MOD_sex {
 	}
 
 	public static function ver_tiempos (string $hash_cliente) : mixed{
-		DB::preparar("SELECT * FROM sesiones WHERE SES_client = :yo;", "ver_tiempos");
+		DB::preparar("SELECT * FROM sesiones WHERE SES_client = :yo LIMIT 1;", "ver_tiempos");
 		DB::$com->bindParam(':yo', $hash_cliente);
 		DB::$com->execute();
 		return DB::$com->fetch();
 	}
 
+	public static function agarrar_vencidas(): array{
+		DB::preparar("SELECT * FROM sesiones WHERE current_timestamp > SES_expira;" ,"ver_restos_sesiones");
+		DB::$com->execute();
+		return DB::$com->fetchAll();
+	}
 	public static function eliminar_restos(): void{
 		DB::preparar("DELETE FROM sesiones WHERE current_timestamp > SES_expira;" ,"eliminar_restos_sesiones");
 		DB::$com->execute();

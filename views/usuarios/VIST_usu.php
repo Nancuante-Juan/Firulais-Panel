@@ -1,6 +1,7 @@
 <?php
 require_once $_SERVER['DOCUMENT_ROOT']."/frenos.php";
 require_once "controllers/sesiones_controller.php";
+require_once "controllers/estadisticas_controller.php";
 require_once "core/utilidades.php";
 
 class VIST_usu{
@@ -79,6 +80,8 @@ class VIST_usu{
 			if($_SESSION["usuario"]["rol_sector"] != $elem["rol_sector"]){ return; }
 		}
 
+		$stats = CONT_sta::leer_especifico($elem["x_dia_trabajando"], $elem["usu_id"]);
+
 		$estado = "Desconectado";
 		$color = "";
 		if(!empty($elem["ses_expira"])){
@@ -89,6 +92,18 @@ class VIST_usu{
 			if($ahora >= $elem["x_entrada"] && $ahora <= $elem["x_salida"]){
 				$estado = "Atrasado";
 				$color = "bg_rojo";
+			}
+			if ($stats != []){
+				if ($stats["sta_horas_trabaja"] < $stats["sta_horas_debidas"]){
+					$tiempo_faltante = $stats["sta_horas_debidas"]-$stats["sta_horas_trabaja"];
+					$faltante_texto = $tiempo_faltante. " minutos.";
+					if ($tiempo_faltante >= 120){
+						$tiempo_faltante = intval(floor($tiempo_faltante/60));
+						$faltante_texto = "más de ".$tiempo_faltante. " horas.";
+					}
+					$estado = "No cumplio con el horario, le faltaron ".$faltante_texto;
+					$color = "bg_amarillo";
+				}
 			}
 		}
 

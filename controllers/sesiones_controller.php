@@ -12,7 +12,7 @@ class SEX {
 
 	public static function establecer(int $usu_id): void{
 		try {
-			MOD_sex::eliminar_restos();
+			SEX::eliminar_restos();
 			if (MOD_sex::usuario_ya_ingresado($usu_id)){ $_SESSION["error"] = "ERROR: este usuario ya ingresó.<br/>"; return; }
 
 			$hash = hash('sha512', rand());
@@ -23,7 +23,7 @@ class SEX {
 			setcookie("SEX_HASH" , $hash , time()+24*60*60*1); # Dura una hora
 			MOD_sex::anadir($hash, $usu_id);
 		} catch (Exception $e) {
-			$_SESSION["error"] = "No se pudo acceder a la DB.<br/>".$e;
+			$_SESSION["error"] = "No se pudo acceder a la DB.<br/>".htmlspecialchars($e);
 		}
 	}
 
@@ -33,7 +33,7 @@ class SEX {
 		}
 
 		try {
-			MOD_sex::eliminar_restos();
+			SEX::eliminar_restos();
 			$_SESSION["usu_id"] = MOD_sex::comprobar_sesion($_COOKIE["SEX_HASH"]);
 			if ($_SESSION["usu_id"] != -99){
 				$_SESSION["usuario"] = CONT_usu::recuperar_usuario($_SESSION["usu_id"]);
@@ -48,15 +48,28 @@ class SEX {
 
 	public static function cerrar_sesion():void{
 		try {
-			MOD_sex::eliminar_restos();
+			CONT_sta::anadir_horas();
 			MOD_sex::cerrar($_COOKIE["SEX_HASH"]);
+			SEX::eliminar_restos();
 		} catch (Exception $e){
-			$_SESSION["error"] = "No se pudo acceder a la DB.<br/>".$e;
+			$_SESSION["error"] = "No se pudo acceder a la DB.<br/>".htmlspecialchars($e);
 		}
 	}
 	public static function intentar_cerrar_sesion():void{
 		SEX::cerrar_sesion();
 		header('Location: /');
+	}
+
+	public static function eliminar_restos(){
+		$lista = MOD_sex::agarrar_vencidas();
+		foreach ($lista as $elem){
+			CONT_sta::anadir_horas($elem["ses_usuari"]);
+		}
+		try {
+			MOD_sex::eliminar_restos();
+		} catch (Exception $e){
+			$_SESSION["error"] = "No se pudo acceder a la DB.<br/>".htmlspecialchars($e);
+		}
 	}
 
 
@@ -113,7 +126,7 @@ class SEX {
 			$t = MOD_sex::ver_tiempos($_COOKIE["SEX_HASH"]);
 			return UTIL::unixt($t["ses_expira"]) - time() - 60;
 		} catch (Exception $e) {
-			$_SESSION["error"] = "No se pudo acceder a la DB.<br/>".$e;
+			$_SESSION["error"] = "No se pudo acceder a la DB.<br/>".htmlspecialchars($e);
 			return -999999;
 		}
 	}
@@ -121,8 +134,8 @@ class SEX {
 	public static function extender_sesion(string $cook) : string{
 		if (empty($cook)){ return "¿Quien eres?"; }
 		try {
-			MOD_sex::extender_sesion($cook);
 			CONT_sta::anadir_horas();
+			MOD_sex::extender_sesion($cook);
 			return "Sesión renovada con éxito";
 		} catch (Exception $e) {
 			return "No se pudo acceder a la DB. ".$e;

@@ -99,5 +99,5 @@ INSERT INTO usuarios VALUES (
 	NULL,
 	NULL,
 	'00:00',
-	'23:59'
+	'00:00'
 );

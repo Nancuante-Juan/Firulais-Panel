@@ -169,7 +169,12 @@ class MOD_usu {
 
 
 	public static function usuario_complejo_especifico(int $id) : mixed{
-		DB::preparar("SELECT * FROM usuarios u JOIN roles r ON u.USU_rol = r.ROL_id JOIN sectores s ON r.ROL_sector = s.SECT_id WHERE USU_id = :id LIMIT 1;", "listar_usuario_esp");
+		DB::preparar("SELECT * FROM usuarios u
+		JOIN roles r ON u.USU_rol = r.ROL_id
+		JOIN sectores s ON r.ROL_sector = s.SECT_id
+		LEFT OUTER JOIN sesiones sex ON sex.SES_usuari = u.USU_id
+		WHERE USU_id = :id 
+		LIMIT 1;", "listar_usuario_esp");
 		DB::$com->bindParam(':id', $id);
 		DB::$com->execute();
 		return DB::$com->fetch();
