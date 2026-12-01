@@ -79,4 +79,14 @@ class MOD_sta {
 		DB::$com->execute();
 		return DB::$com->fetchAll();
 	}
+
+	public static function promedia (int $usuario){
+		DB::preparar("
+		SELECT AVG(sta_tareas_comp) FROM estadisticas
+		WHERE STA_usuario = :usuario;"
+		, "promedia_estadisticas");
+		DB::$com->bindParam(':usuario', $usuario);
+		DB::$com->execute();
+		return DB::$com->fetch();
+	}
 }

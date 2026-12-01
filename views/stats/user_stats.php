@@ -51,32 +51,7 @@ VIST_sta::refrescar($_SESSION["usuario"]["usu_id"]);
 
 			<?php VIST_sta::calor_pases(); ?>
 			
-			<div class="v gap_partes">
-				<h2>Productividad por jornada</h2>
-				<div class="container">
-					<div class="h">
-						<div class="apretao izq"><div class="grad_fade"></div></div>
-						<div class="calor">
-							<?php
-							for ($i = 1; $i <= 1001; $i++) {
-								echo "<div class='dia'></div>";
-							}
-							?>
-						</div>
-						<div class="apretao der"><div class="grad_fade"></div></div>
-						<div class="dias">
-							<div></div>
-							<div>L</div>
-							<div>M</div>
-							<div>X</div>
-							<div>J</div>
-							<div>V</div>
-							<div>S</div>
-							<div>D</div>
-						</div>
-					</div>
-				</div>
-			</div>
+			<?php VIST_sta::calor_tareas(); ?>
 		</div>
 	</div>
 </div>

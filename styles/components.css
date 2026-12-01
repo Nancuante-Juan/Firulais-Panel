@@ -445,6 +445,12 @@
 	width:  2rem;
 	min-height: 1rem;
 }
+.dia>.punto_tarea{
+	padding: 0;
+	background-color: var(--color_verde);
+	width:  2rem;
+	min-height: 2rem;
+}
 .dia.falso { background-color: #0000; }
 .dia:hover { transform: scale(1.1); }
 .h > .apretao{
