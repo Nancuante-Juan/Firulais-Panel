@@ -3,6 +3,7 @@ require_once $_SERVER['DOCUMENT_ROOT']."/frenos.php";
 
 require_once "models/sesiones_model.php";
 require_once "controllers/usuarios_controller.php";
+require_once "controllers/estadisticas_controller.php";
 require_once "core/utilidades.php";
 
 class SEX {
@@ -19,7 +20,7 @@ class SEX {
 				$hash = hash('sha512', rand()); # por si alinean los planetas y obtienes un hash ya usado (lo que es casi matematicamente imposible pero mejor prevenir que curar);
 			}
 			
-			setcookie("SEX_HASH" , $hash , time()+60*60*1); # Dura una hora
+			setcookie("SEX_HASH" , $hash , time()+24*60*60*1); # Dura una hora
 			MOD_sex::anadir($hash, $usu_id);
 		} catch (Exception $e) {
 			$_SESSION["error"] = "No se pudo acceder a la DB.<br/>".$e;
@@ -36,6 +37,7 @@ class SEX {
 			$_SESSION["usu_id"] = MOD_sex::comprobar_sesion($_COOKIE["SEX_HASH"]);
 			if ($_SESSION["usu_id"] != -99){
 				$_SESSION["usuario"] = CONT_usu::recuperar_usuario($_SESSION["usu_id"]);
+				CONT_sta::intentar_crear_estadistica();
 			}
 			return $_SESSION["usu_id"] == -99?false:true;
 		} catch (Exception $e) {
@@ -120,6 +122,7 @@ class SEX {
 		if (empty($cook)){ return "¿Quien eres?"; }
 		try {
 			MOD_sex::extender_sesion($cook);
+			CONT_sta::anadir_horas();
 			return "Sesión renovada con éxito";
 		} catch (Exception $e) {
 			return "No se pudo acceder a la DB. ".$e;

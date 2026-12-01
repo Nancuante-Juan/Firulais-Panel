@@ -100,7 +100,6 @@ require_once "views/tareas/VIST_tarea.php";
 					</div>
 				</div>
 			</div>
-
 			
 			<div class="v gap_partes">
 				<h2>Productividad por jornada</h2>

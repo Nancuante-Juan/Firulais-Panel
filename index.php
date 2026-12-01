@@ -106,6 +106,10 @@ if ($inicio_sesion){
 			require_once "controllers/tareas_controller.php";
 			CONT_tar::intentar_borrar_tarea();
 			break;
+		case '/TRY_actualizar_estadisticas':
+			require_once "controllers/estadisticas_controller.php";
+			CONT_sta::intentar_actualizar_estadisticas();
+			break;
 		default:
 			$_SESSION["error"] =  "ERROR 404: La página solicitada no existe.";
 			http_response_code(404);

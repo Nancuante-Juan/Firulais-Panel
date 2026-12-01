@@ -62,7 +62,7 @@ class MOD_tar {
 
 
 	public static function anadir(string $nomb, string $desc, int $asig, int $sect, string $limite, string $estado) : void{
-		DB::preparar("INSERT INTO tareas VALUES (DEFAULT, :nomb, :desc, ". ($asig!=0?":asig":"NULL") .", :sect, :limite, :estado);", "anadir_tareas".($asig!=0));
+		DB::preparar("INSERT INTO tareas VALUES (DEFAULT, :nomb, :desc, ". ($asig!=0?":asig":"NULL") .", :sect, :limite, :estado, NULL);", "anadir_tareas".($asig!=0));
 		DB::$com->bindParam(':nomb',   $nomb);
 		DB::$com->bindParam(':desc',   $desc);
 		if ($asig != 0){
@@ -116,6 +116,17 @@ class MOD_tar {
 			WHERE TAR_id = :id;", "modificar_tarea_asignado");
 		DB::$com->bindParam(':id',     $id);
 		DB::$com->bindParam(':asig', $asignado);
+		DB::$com->execute();
+	}
+
+
+
+	public static function modificar_terminado(int $id, mixed $fecha): void {
+		DB::preparar("UPDATE tareas SET
+			TAR_terminado = :fecha
+			WHERE TAR_id = :id;", "modificar_tarea_terminado");
+		DB::$com->bindParam(':id',    $id);
+		DB::$com->bindParam(':fecha', $fecha);
 		DB::$com->execute();
 	}
 

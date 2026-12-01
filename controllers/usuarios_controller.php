@@ -185,12 +185,19 @@ class CONT_usu {
 
 	public static function adj_horas(array $lista){
 		foreach($lista as $key=>$elem){
-			$lista[$key]["x_entrada"]  = UTIL::minus($elem["usu_entrada"]);
-			$lista[$key]["x_salida"]   = UTIL::minus($elem["usu_salida"]);
+			$lista[$key]["x_entrada"]     = UTIL::minus($elem["usu_entrada"]);
+			$lista[$key]["x_salida"]      = UTIL::minus($elem["usu_salida"]);
+			$lista[$key]["x_salida_orig"] = UTIL::minus($elem["usu_salida"]);
 			if ($lista[$key]["x_salida"] < $lista[$key]["x_entrada"]){
 				$lista[$key]["x_salida"] += 24*60;
 			}
 			$lista[$key]["x_horas_debidas"] = $lista[$key]["x_salida"] - $lista[$key]["x_entrada"];
+			$lista[$key]["x_dia_trabajando"] = "";
+			if (($lista[$key]["x_salida_orig"] < $lista[$key]["x_entrada"]) && (UTIL::minus(date("H:i")) < $lista[$key]["x_entrada"])) {
+				$lista[$key]["x_dia_trabajando"] = date("Y-m-d", (time() - 24*60*60));
+			} else {
+				$lista[$key]["x_dia_trabajando"] = date("Y-m-d");
+			}
 		}
 		return $lista;
 	}
@@ -199,7 +206,8 @@ class CONT_usu {
 		try {
 			$resul = MOD_usu::usuario_complejo_especifico($u_id);
 			if (empty($resul)) { return []; }
-			return $resul;
+			$nuevo = CONT_usu::adj_horas([$resul]);
+			return $nuevo[0];
 		} catch (Exception $e) {
 			$_SESSION["error"] = "ERROR: no se pudo acceder a la DB.<br/>".$e;
 			return [];

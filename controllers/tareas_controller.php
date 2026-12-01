@@ -3,6 +3,7 @@ require_once $_SERVER['DOCUMENT_ROOT']."/frenos.php";
 
 require_once "models/tareas_model.php";
 require_once "controllers/sesiones_controller.php";
+require_once "controllers/usuarios_controller.php";
 require_once "core/utilidades.php";
 class CONT_tar{
 	public static array $estados_posibles = ['sin_iniciar', 'en_proceso', 'para_evaluacion', 'completo'];
@@ -24,6 +25,7 @@ class CONT_tar{
 		$editando = $_SESSION["EDIT_TAR"] != -99;
 		$e_id = $_SESSION["EDIT_TAR"];
 
+		$chk_exist = [];
 		if ($editando){
 			UTIL::revisar_int($e_id, "el ID de la tarea");
 			if ($_SESSION["error"] != "") { return; }
@@ -51,12 +53,14 @@ class CONT_tar{
 		UTIL::revisar_string($_POST["tar_limite"], "la fecha de finalización");
 		UTIL::revisar_enum  ($v_estado, CONT_tar::$estados_posibles, "el estado");
 
+		$usuario_id = 0; $usu = [];
 		if (!empty($_POST["tar_asignado"])){
 			if (!key_exists($_POST["tar_asignado"],$_SESSION["USU_REFS"])){
 				$_SESSION["error"] .= "ERROR: el usuario asignado no existe.<br/>";
 			}
 
-			$usu = CONT_usu::recuperar_usuario($_SESSION["USU_REFS"][$_POST["tar_asignado"]]);
+			$usuario_id = intval($_SESSION["USU_REFS"][$_POST["tar_asignado"]]);
+			$usu = CONT_usu::recuperar_usuario($usuario_id);
 			if ($usu["rol_sector"] != $v_sector){
 				$_SESSION["error"] .= "ERROR: el usuario no pertenece a este sector.<br/>";
 			}
@@ -69,17 +73,33 @@ class CONT_tar{
 					$e_id,
 					$_POST["tar_nombre"],
 					$_POST["tar_descripcion"],
-					intval($_SESSION["USU_REFS"][$_POST["tar_asignado"]]),
+					$usuario_id,
 					$v_sector,
 					$_POST["tar_limite"],
 					$v_estado
 				);
+				if ($v_estado == "completo"){
+					if(($v_estado != $chk_exist["tar_estado"]) || ($usuario_id != $chk_exist["tar_asignado"])){
+						if($usuario_id == 0) {
+							MOD_tar::modificar_terminado($e_id, date("Y-m-d"));
+						} else {
+							MOD_tar::modificar_terminado($e_id, $usu["x_dia_trabajando"]);
+							$_SESSION["uo_usuario"] = $usuario_id;
+							$_SESSION["uo_dia"] = $usu["x_dia_trabajando"];
+						}
+						$_SESSION["uo_deberia_actualizar"] = true;
+					}
+				} else if ($chk_exist["tar_estado"] == "completo"){
+					MOD_tar::modificar_terminado($e_id, null);
+					$_SESSION["uo_deberia_actualizar"] = true;
+				}
+				
 				$_SESSION["error"] = "Se ha modificado la tarea ".$_POST["tar_nombre"]." correctamente :D";
 			} else {
 				MOD_tar::anadir(
 					$_POST["tar_nombre"],
 					$_POST["tar_descripcion"],
-					intval($_SESSION["USU_REFS"][$_POST["tar_asignado"]]),
+					$usuario_id,
 					$v_sector,
 					$_POST["tar_limite"],
 					$v_estado
@@ -91,13 +111,20 @@ class CONT_tar{
 		}
 	}
 	public static function intentar_crear_modificar_tarea():void{
+		$_SESSION["uo_usuario"] = 0;
+		$_SESSION["uo_dia"] = "";
+		$_SESSION["uo_deberia_actualizar"] = false;
 		CONT_tar::crearmodificar();
 		if ($_SESSION["EDIT_TAR"] == -99) {
 			header('Location: /tareas');
 		} elseif (str_contains($_SESSION["error"], "ERROR")) {
 			header('Location: /editar_tarea');
 		} else {
-			header('Location: /tareas');
+			if ($_SESSION["uo_deberia_actualizar"] == true){
+				header('Location: /TRY_actualizar_estadisticas');
+			} else {
+				header('Location: /tareas');
+			}
 		}
 	}
 
@@ -127,8 +154,20 @@ class CONT_tar{
 		}
 
 		try {
-			if (empty($chk_exist["tar_asignado"])){
-				MOD_tar::modificar_asignado($e_id, $_SESSION["usuario"]["usu_id"]);
+			$usuario_hecho = $chk_exist["tar_asignado"];
+			if (empty($usuario_hecho)){
+				$usuario_hecho = $_SESSION["usuario"]["usu_id"];
+				MOD_tar::modificar_asignado($e_id, $usuario_hecho);
+			}
+			$usu = CONT_usu::recuperar_usuario($usuario_hecho);
+			if ($_POST["tar_estado"] == "completo"){
+				MOD_tar::modificar_terminado($e_id, $usu["x_dia_trabajando"]);
+				$_SESSION["uo_usuario"] = $usuario_hecho;
+				$_SESSION["uo_dia"] = $usu["x_dia_trabajando"];
+				$_SESSION["uo_deberia_actualizar"] = true;
+			} else if ($chk_exist["tar_estado"] == "completo"){
+				MOD_tar::modificar_terminado($e_id, null);
+				$_SESSION["uo_deberia_actualizar"] = true;
 			}
 			MOD_tar::modificar_estado($e_id, $_POST["tar_estado"]);
 			$_SESSION["error"] = $chk_exist["tar_nombre"]." se ha marcado como ".CONT_tar::$estados_msg[$_POST["tar_estado"]].".";
@@ -137,9 +176,17 @@ class CONT_tar{
 		}
 	}
 	public static function intentar_modificar_estado_tarea():void{
+		$_SESSION["uo_usuario"] = 0;
+		$_SESSION["uo_dia"] = "";
+		$_SESSION["uo_deberia_actualizar"] = false;
 		CONT_tar::modificar_estado_tarea();
-		header('Location: /tareas');
+		if ($_SESSION["uo_deberia_actualizar"] == true){
+			header('Location: /TRY_actualizar_estadisticas');
+		} else {
+			header('Location: /tareas');
+		}
 	}
+
 
 
 	private static function borrar():void {

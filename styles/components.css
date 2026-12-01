@@ -179,6 +179,7 @@
 	align-items: center;
 	gap: var(--espacio_topbar);
 	padding-inline: var(--espacio_topbar);
+	overflow: hidden;
 }
 .topbar > form { display: flex; flex-direction: row; width: 100%; gap: 0.1rem; }
 .topbar > form > input { width: 100%; }
@@ -344,6 +345,11 @@
 	display: flex;
 	flex-direction: row;
 	gap: var(--espacio_partes);
+}
+@media (max-width: 21cm) {
+	.tarea_rapida > .tools {
+		flex-direction: column;
+	}
 }
 .tarea_rapida:hover {
 	outline-width: 0.1rem;
