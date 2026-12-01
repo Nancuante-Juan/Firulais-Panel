@@ -396,10 +396,10 @@ if (!SEX::ver_permiso_y_redigir("rol_empl_editar", intval($e_dat["rol_sector"]),
 
 		switch (pase_editar){
 			case "todos":
-				perm_info.innerHTML += "- Ver y editar el desempeño de todos los usuarios.</br>";
+				perm_info.innerHTML += "- Ver el desempeño de todos los usuarios.</br>";
 				break;
 			case "sector":
-				perm_info.innerHTML += "- Ver y editar el desempeño de los del mismo sector.</br>";
+				perm_info.innerHTML += "- Ver el desempeño de los del mismo sector.</br>";
 				break;
 			case "no":
 				perm_info.innerHTML += "- Solo ver su desempeño propio.</br>";

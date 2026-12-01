@@ -18,28 +18,32 @@ class VIST_sta{
 	}
 
 	public static function jornada():void{
+		if(empty(VIST_sta::$stats_hoy)){
+			echo "<div class='noresultados tar'> <img src='assets/icons/user_not_recognized.png'> El usuario no ha venido.</div>";
+			return;
+		}
 		$tiempo_restante = UTIL::clamp(intval(VIST_sta::$stats_hoy["sta_horas_debidas"]-VIST_sta::$stats_hoy["sta_horas_trabaja"]),0,intval(VIST_sta::$stats_hoy["sta_horas_debidas"]));
 		$tiempo_restante_medida = "minutos";
 		if ($tiempo_restante > 120){
 			$tiempo_restante = intval(floor($tiempo_restante/60));
 			$tiempo_restante_medida = "horas";
 		}
-		$porcentaje = UTIL::clamp(intval((VIST_sta::$stats_hoy["sta_horas_trabaja"]/VIST_sta::$stats_hoy["sta_horas_debidas"])*100),0,100);
+		$porcentaje = UTIL::clamp(intval((VIST_sta::$stats_hoy["sta_horas_trabaja"]/max(VIST_sta::$stats_hoy["sta_horas_debidas"],1))*100),0,100);
 		echo "
 		<div class='v gap_partes'>
 			<h2>Jornada</h2>
 			<div class='container'>
 				<div class='v gap_partes'>
 					<div class='v'>
-						Has completado un $porcentaje% de tu Jornada.
+						Ha completado un $porcentaje% de su Jornada.
 						<div class='progress'>
 							<div style='width:$porcentaje%;'>".($porcentaje>5?$porcentaje."%":"")."</div>
 						</div>
 					</div>
 
 					<div class='v color_min texto_peque'>
-						Llegaste ".VIST_sta::$stats_hoy["sta_atraso"]." minutos tarde.<br/>
-						Te quedan $tiempo_restante $tiempo_restante_medida de jornada.<br/>
+						Llego ".VIST_sta::$stats_hoy["sta_atraso"]." minutos tarde.<br/>
+						Le quedan $tiempo_restante $tiempo_restante_medida de jornada.<br/>
 					</div>
 				</div>
 			</div>
@@ -52,6 +56,9 @@ class VIST_sta{
 
 
 	public static function calor_pases():void{
+		if(empty(VIST_sta::$stats)){
+			return;
+		}
 		echo "<div class='v gap_partes'>
 				<h2>Jornadas</h2>
 				<div class='container'>
@@ -151,6 +158,9 @@ class VIST_sta{
 
 
 	public static function calor_tareas():void{
+		if(empty(VIST_sta::$stats)){
+			return;
+		}
 		echo "<div class='v gap_partes'>
 				<h2>Productividad por jornadas</h2>
 				<div class='container'>

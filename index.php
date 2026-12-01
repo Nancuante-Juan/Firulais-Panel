@@ -16,7 +16,7 @@ if (!empty($OP)){
 
 
 $URI = explode("?", $_SERVER['REQUEST_URI'])[0];
-if ($URI == "/php"){ #NOTA: Borrar antes de mandar al profe
+if ($URI == "/php"){ # NOTA: Borrar antes de mandar al profe
 	foreach($_SESSION as $key => $value){
 		echo "<b>$key: </b>";
 		var_dump($_SESSION[$key]);
@@ -39,6 +39,8 @@ if ($inicio_sesion){
 		case '/tareas':
 			require "views/tareas/lista_tareas.php"; break;
 		case '/bienvenida':
+			require "views/stats/user_stats.php"; break;
+		case '/estadisticas':
 			require "views/stats/user_stats.php"; break;
 		case '/anadir_usuario':
 			require "views/usuarios/crear_usuario.php"; break;

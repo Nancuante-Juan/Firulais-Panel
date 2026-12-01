@@ -108,9 +108,8 @@ class VIST_usu{
 		}
 
 		echo "
-		<form class='item user' action='anadir_usuario' method='post'>
+		<div class='item user'>
 			<div class='dot' title='$estado'><div class='$color'></div></div>
-			<input type='text' value='".$hash."' class='fuckthisshit' name='fuck_hash_id'> 
 			<div class='vtext prima'>
 				<div>".$elem["usu_nombre_completo"]."</div>
 				<div class='texto_peque color_min'>".number_format($elem["usu_dni"],0,"", ".")." (".number_format($elem["usu_cuil"],0,"", ".").")</div>
@@ -129,10 +128,19 @@ class VIST_usu{
 				}
 				echo "</div>";
 			}
-			if(SEX::ver_permiso("rol_empl_editar",$elem["rol_sector"])){
-				echo "<button type='submit' title='Estadísticas'><img src='assets/icons/stats.png'></button>";
-				echo "<button type='submit' title='Editar'><img src='assets/icons/edit.png'></button>";
+			if(SEX::ver_permiso("rol_pase_editar",$elem["rol_sector"])){
+				echo "<form action='estadisticas' method='post'>
+				<input type='text' value='".$hash."' class='fuckthisshit' name='fuck_hash_id'> 
+				<button type='submit' title='Estadísticas'><img src='assets/icons/stats.png'></button>
+				</form>";
+
 			}
-		echo "</div></form>";
+			if(SEX::ver_permiso("rol_empl_editar",$elem["rol_sector"])){
+				echo "<form action='anadir_usuario' method='post'>
+				<input type='text' value='".$hash."' class='fuckthisshit' name='fuck_hash_id'> 
+				<button type='submit' title='Editar'><img src='assets/icons/edit.png'></button>
+				</form>";
+			}
+		echo "</div></div>";
 	}
 }

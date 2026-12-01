@@ -157,11 +157,11 @@ if (SEX::perm_es("rol_empl_editar", 'sector')){
 						<option value="" hidden>── Selecciona una opción ──</option>
 						<?php if (SEX::perm_es("rol_empl_editar", 'todos')): ?>
 						<option value="todos" <?= $e_dat["rol_pase_editar"]=="todos"?"selected":"" ?>>
-							Puede ver y editar el desempeño de todos los empleados
+							Puede ver el desempeño de todos los empleados
 						</option>
 						<?php endif; ?>
 						<option value="sector" <?= $e_dat["rol_pase_editar"]=="sector"?"selected":"" ?>>
-							Puede ver y editar el desempeño de los empleados del mismo sector
+							Puede ver el desempeño de los empleados del mismo sector
 						</option>
 						<option value="no" <?= $e_dat["rol_pase_editar"]=="no"?"selected":"" ?>>
 							Solo puede ver su desempeño propio
