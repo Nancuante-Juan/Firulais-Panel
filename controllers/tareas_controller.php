@@ -40,9 +40,14 @@ class CONT_tar{
 		# DEFAULTS
 		$v_sector = 0;
 		$v_estado = $_POST["tar_estado"];
-		if(key_exists($_POST["tar_sector"],$_SESSION["SECT_REFS"]))
-		{ $v_sector = $_SESSION["SECT_REFS"][$_POST["tar_sector"]]; }
-		else { $v_sector = $_SESSION["EDIT_SECT"]; }
+		if (!empty($_POST["tar_sector"])){
+			if(key_exists($_POST["tar_sector"],$_SESSION["SECT_REFS"]))
+			{ $v_sector = $_SESSION["SECT_REFS"][$_POST["tar_sector"]]; }
+			else { $v_sector = $_SESSION["EDIT_SECT"]; }
+		} else {
+			$v_sector = $_SESSION["usuario"]["rol_sector"];
+		}
+		
 		if(empty($v_estado)) { $v_estado = 'sin_iniciar'; }
 		
 		SEX::ver_permiso_y_redigir("rol_tare_editar", $v_sector);
