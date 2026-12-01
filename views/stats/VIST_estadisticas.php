@@ -173,7 +173,7 @@ class VIST_sta{
 					</div>
 				</div>
 				<div class='v color_min texto_peque'>
-					Primedio de tareas por día: ".VIST_sta::$promedio."
+					Promedio de tareas por día: ".VIST_sta::$promedio."
 				</div>
 			</div>";
 	}
