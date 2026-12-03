@@ -1,69 +1,29 @@
 <h1 align="center"><img src="https://github.com/Carcamo-y-asociados/Firulais-Panel/blob/76ec4ec1f9d20dfbee5e0e15dafd99d0bd17a9df/assets/FP_Logo.svg" width="500" align="center" alt="Firulais Panel"/></h1>
 
-El sistema de gestion de empleados, estilo panel hecho para Firulais S.R.L. desarrollado por Carcamo y Asociados.
-</br>
-</br>
-</br>
+Este software se trata de un sistema de gestión de empleados, permitiendo controlar sus horarios de salida y entrada; las tareas que realizan y su productividad; y su información de contacto (sirviendo como agenda).
 
-
-<p align="center"><i>Desarrollado por:</i></p>
-<p align="center"><img src="https://github.com/Carcamo-y-asociados/Firulais-Panel/blob/76ec4ec1f9d20dfbee5e0e15dafd99d0bd17a9df/assets/CyA_Logo.svg" width="200" align="center"/></p>
-
-# Sistema de permisos (no sé donde ponerlo):
-- Sistema de permisos:
-	- Empleados
-		- Ver todos, contactar y editar todos los empleados
-		- Ver y contactar todos los empleados, solo editar los del sector
-		- Solo ver compañeros del sector y contactarlos
-		- Ver compañeros del sector y NO CONTACTARLOS
-	- Tareas
-		- Ver y editar todas
-		- Ver y editar solo las del sector
-		- Ver y hacer las asignadas por el jefe del sector
-	- Sitema de pases
-		- Ver y editar todo
-		- Ver y editar las del sector
-		- Ver solo el personal
-
-
-
-# Guía temporal para los asociados
-## Descargar la poronga esta:
-Vayan a una carpeta de trabajo:
-```
-cd /carpeta/de/trabajo
-```
-
-
-Descarguen la mierda esta con:
-```
-git clone https://github.com/Carcamo-y-asociados/Firulais-Panel.git
-```
-
-## Como correrse bien rico:
-Descarguen php y postgre: No tengo ni puta idea de como funciona esa mierda en Windows pero asumo que
-```
-winget search php postgresql
-```
-
-El proyecto esta pensado para PHP 8.5 y Postgre 18.6, pero tal vez corra en otras versiones yo que sé, pero en el servidor esas deberían ser las versiones intaladas. Al hacer los servidores acuerdense de documentar TODO, y hacerlo en un formato similar al que yo use.
-
-
-Despues, deberán activar el servidor ¿Cómo? Ni puta idea, no sé usar Windows.
-
-
-Para correrse sobre la pagina: 
-```
-php -S localhost:8000 -c ./config/php_WIN.ini 
-```
-o usen Laragon, hagan lo que se les cante el orto, yo no soy el jefecito.
-
-## Para acceder a la DB:
-Ejecute todos los comandos dentro de [INIT.sql](INIT.sql).
-
-# Quehaseres en [TODO](_EXTRAS/TODO.md)
-
-# Anotaciones y consejos
-- [Cositas importantes](_EXTRAS/COSITAS%20INTERESANTES%20DE%20PHP.md)
-- [Código fuente que nos mando el profe](_EXTRAS/CRUD_PHP.md)
-- [Setup en Arch](_EXTRAS/Setup%20en%20arch.md)
+# Instalación:
+Para poder utilizar el sistema se requiere de instalar PHP y PostgreSQL. 
+Para instalar PHP, primero se debe ingresar a la sección de descargas de la página oficial de PHP: https://www.php.net/downloads.php?os=windows&osvariant= windows-downloads&version=8.5. Una vez en la página, en la parte superior hay tres menús desplegables que permiten seleccionar el sistema operativo, el tipo de instalación y la versión de PHP: se elige “Windows”, “ZIP downloads” y la “versión 8.5”. Se desplaza y hace clic en el botón de “ZIP” en la sección de x64 Non Thread Safe.
+Luego se descomprime el zip y se abre una terminal con permisos de administrador en la carpeta descomprimida y se ejecuta:
+```assoc .php=phpfile```
+Y:
+```ftype phpfile="C:\php\php.exe" -f "%1" -- %~2```
+Una vez configurado PHP, se debe instalar PostgreSQL, este puede ser instalado con simplemente con:
+```winget install -e --id PostgreSQL.PostgreSQL.18```
+Luego se debe ingresar al gestor de base de datos con el comando:
+```psql -U postgres```
+Y se crea un usuario ADMIN, con la contraseña ADMIN1234:
+```CREATE USER ADMIN WITH SUPERUSER PASSWORD ‘ADMIN1234’```
+Y se sale del gestor con:
+```EXIT```
+Luego se crea la base de datos que se va a usar:
+```createdb firulais-panel -O ADMIN```
+Después se debe descargar el proyecto, con: 
+```git clone https://github.com/Nancuante-Juan/Firulais-Panel.git```
+Desde la terminal, se ingresa a la base de datos con:
+```psql firulais-panel -U ADMIN```
+Y luego se copian los comandos dentro del archivo INIT.sql del proyecto descargado para recrear la base de datos. Finalmente, se abre la carpeta del mismo con:
+```cd Firulais-Panel```
+Y se ejecuta el entorno de pruebas con:
+```php -S localhost:8000 -c ./config/php_WIN.ini```
