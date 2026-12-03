@@ -1,5 +1,5 @@
 <?php
-require_once "core/DB.php";
+require_once "core/DB.php";  
 DB::establish_connection();
 session_start();
 $OP = $_POST["operacion"];
